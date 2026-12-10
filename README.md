@@ -31,6 +31,8 @@ python -m http.server 8001 --bind 127.0.0.1
 
 仓库里的 `site/` 使用根相对路径（`/img/...`），只有在域名根路径下才能工作；而 GitHub Pages 的项目站点位于子路径 `/LearningOpenGL/` 下。所以发布前由 `tools/build_pages.py` 把 `site/` 生成为 `dist/`：给所有链接加上该前缀，并补上 `.nojekyll`、`404.html`、`robots.txt`。`dist/` 是构建产物，不进仓库。
 
+需要手动重新部署时（例如修改了 Pages 设置之后）：Actions → Deploy GitHub Pages → Run workflow。
+
 ## 目录结构
 
 ```
