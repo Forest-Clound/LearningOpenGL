@@ -1,0 +1,445 @@
+{
+ "path": "Model-Loading/Model",
+ "blocks": [
+  {
+   "i": 0,
+   "tag": "h1",
+   "kind": "title",
+   "html": "Model"
+  },
+  {
+   "i": 1,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n  Now it is time to get our hands dirty with Assimp and start creating the actual loading and translation code. The goal of this chapter is to create another class that represents a model in its entirety, that is, a model that contains multiple meshes, possibly with multiple textures. A house, that contains a wooden balcony, a tower, and perhaps a swimming pool, could still be loaded as a single model. We'll load the model via Assimp and translate it to multiple <fun>Mesh</fun> objects we've created in the <a href=\"/Model-Loading/Mesh\" target=\"_blank\">previous</a> chapter.\n"
+  },
+  {
+   "i": 2,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n  Without further ado, I present you the class structure of the <fun>Model</fun> class:\n"
+  },
+  {
+   "i": null,
+   "tag": "pre",
+   "kind": "code",
+   "sig": "class Model { public: Model(char *path) { loadModel(path); } void Draw(Shader &shader); private: // model data vector<Mesh> meshes; string directory; void loadModel(string path); void processNode(aiNode *node, const aiScene *scene); Mesh processMesh(aiMesh *mesh, const aiScene *scene); vector<Texture> loadMaterialTextures(aiMaterial *mat, aiTextureType type, string typeName); };"
+  },
+  {
+   "i": 3,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n  The <fun>Model</fun> class contains a vector of <fun>Mesh</fun> objects and requires us to give it a file location in its constructor. It then loads the file right away via the <fun>loadModel</fun> function that is called in the constructor. The private functions are all designed to process a part of Assimp's import routine and we'll cover them shortly. We also store the directory of the file path that we'll later need when loading textures.\n"
+  },
+  {
+   "i": 4,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n  The <fun>Draw</fun> function is nothing special and basically loops over each of the meshes to call their respective <fun>Draw</fun> function:\n"
+  },
+  {
+   "i": null,
+   "tag": "pre",
+   "kind": "code",
+   "sig": "void Draw(Shader &shader) { for(unsigned int i = 0; i < meshes.size(); i++) meshes[i].Draw(shader); }"
+  },
+  {
+   "i": 5,
+   "tag": "h2",
+   "kind": "heading",
+   "html": "Importing a 3D model into OpenGL"
+  },
+  {
+   "i": 6,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n  To import a model and translate it to our own structure, we first need to include the appropriate headers of Assimp:\n"
+  },
+  {
+   "i": null,
+   "tag": "pre",
+   "kind": "code",
+   "sig": "#include <assimp/Importer.hpp> #include <assimp/scene.h> #include <assimp/postprocess.h>"
+  },
+  {
+   "i": 7,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n  The first function we're calling is <fun>loadModel</fun>, that's directly called from the constructor. Within <fun>loadModel</fun>, we use Assimp to load the model into a data structure of Assimp called a <u>scene</u> object. You may remember from the <a href=\"/Model-Loading/Assimp\" target=\"_blank\">first</a> chapter of the model loading series that this is the root object of Assimp's data interface. Once we have the scene object, we can access all the data we need from the loaded model.\n"
+  },
+  {
+   "i": 8,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n  The great thing about Assimp is that it neatly abstracts from all the technical details of loading all the different file formats and does all this with a single one-liner:\n"
+  },
+  {
+   "i": null,
+   "tag": "pre",
+   "kind": "code",
+   "sig": "Assimp::Importer importer; const aiScene *scene = importer.ReadFile(path, aiProcess_Triangulate | aiProcess_FlipUVs);"
+  },
+  {
+   "i": 9,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n  We first declare an <fun>Importer</fun> object from Assimp's namespace and then call its <fun>ReadFile</fun> function. The function expects a file path and several <def>post-processing</def> options as its second argument. Assimp allows us to specify several options that forces Assimp to do extra calculations/operations on the imported data. By setting <var>aiProcess_Triangulate</var> we tell Assimp that if the model does not (entirely) consist of triangles, it should transform all the model's primitive shapes to triangles first. The <var>aiProcess_FlipUVs</var> flips the texture coordinates on the y-axis where necessary during processing (you may remember from the <a href=\"/Getting-started/Textures\" target=\"_blank\">Textures</a> chapter that most images in OpenGL were reversed around the y-axis; this little postprocessing option fixes that for us). A few other useful options are:\n  \n  "
+  },
+  {
+   "i": 10,
+   "tag": "li",
+   "kind": "li",
+   "html": "<var>aiProcess_GenNormals</var>: creates normal vectors for each vertex if the model doesn't contain normal vectors."
+  },
+  {
+   "i": 11,
+   "tag": "li",
+   "kind": "li",
+   "html": "<var>aiProcess_SplitLargeMeshes</var>: splits large meshes into smaller sub-meshes which is useful if your rendering has a maximum number of vertices allowed and can only process smaller meshes."
+  },
+  {
+   "i": 12,
+   "tag": "li",
+   "kind": "li",
+   "html": "<var>aiProcess_OptimizeMeshes</var>: does the reverse by trying to join several meshes into one larger mesh, reducing drawing calls for optimization."
+  },
+  {
+   "i": 13,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n  The complete <fun>loadModel</fun> function is listed here:\n"
+  },
+  {
+   "i": null,
+   "tag": "pre",
+   "kind": "code",
+   "sig": "void loadModel(string path) { Assimp::Importer import; const aiScene *scene = import.ReadFile(path, aiProcess_Triangulate | aiProcess_FlipUVs); if(!scene || scene->mFlags & AI_SCENE_FLAGS_INCOMPLETE || !scene->mRootNode) { cout << \"ERROR::ASSIMP::\" << import.GetErrorString() << endl; return; } directory = path.substr(0, path.find_last_of('/')); processNode(scene->mRootNode, scene); }"
+  },
+  {
+   "i": 14,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n  After we load the model, we check if the scene and the root node of the scene are not null and check one of its flags to see if the returned data is incomplete. If any of these error conditions are met, we report the error retrieved from the importer's <fun>GetErrorString</fun> function and return. We also retrieve the directory path of the given file path.\n"
+  },
+  {
+   "i": 15,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n  If nothing went wrong, we want to process all of the scene's nodes. We pass the first node (root node) to the recursive <fun>processNode</fun> function. Because each node (possibly) contains a set of children we want to first process the node in question, and then continue processing all the node's children and so on. This fits a recursive structure, so we'll be defining a recursive function. A recursive function is a function that does some processing and <def>recursively</def> calls the same function with different parameters until a certain condition is met. In our case the <def>exit condition</def> is met when all nodes have been processed.\n"
+  },
+  {
+   "i": 16,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n  As you may remember from Assimp's structure, each node contains a set of mesh indices where each index points to a specific mesh located in the scene object. We thus want to retrieve these mesh indices, retrieve each mesh, process each mesh, and then do this all again for each of the node's children nodes. The content of the <fun>processNode</fun> function is shown below:\n"
+  },
+  {
+   "i": null,
+   "tag": "pre",
+   "kind": "code",
+   "sig": "void processNode(aiNode *node, const aiScene *scene) { // process all the node's meshes (if any) for(unsigned int i = 0; i < node->mNumMeshes; i++) { aiMesh *mesh = scene->mMeshes[node->mMeshes[i]]; meshes.push_back(processMesh(mesh, scene)); } // then do the same for each of its children for(unsigned int i = 0; i < node->mNumChildren; i++) { processNode(node->mChildren[i], scene); } }"
+  },
+  {
+   "i": 17,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n  We first check each of the node's mesh indices and retrieve the corresponding mesh by indexing the scene's <var>mMeshes</var> array. The returned mesh is then passed to the <fun>processMesh</fun> function that returns a <fun>Mesh</fun> object that we can store in the <var>meshes</var> list/vector. \n"
+  },
+  {
+   "i": 18,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n  Once all the meshes have been processed, we iterate through all of the node's children and call the same <fun>processNode</fun> function for each its children. Once a node no longer has any children, the recursion stops.\n"
+  },
+  {
+   "i": 19,
+   "tag": "note",
+   "kind": "note",
+   "html": "\n  A careful reader may have noticed that we could forget about processing any of the nodes and simply loop through all of the scene's meshes directly, without doing all this complicated stuff with indices. The reason we're doing this is that the initial idea for using nodes like this is that it defines a parent-child relation between meshes. By recursively iterating through these relations, we can define certain meshes to be parents of other meshes.<br/>\n  An example use case for such a system is when you want to translate a car mesh and make sure that all its children (like an engine mesh, a steering wheel mesh, and its tire meshes) translate as well; such a system is easily created using parent-child relations.<br/><br/>\n  Right now however we're not using such a system, but it is generally recommended to stick with this approach for whenever you want extra control over your mesh data. These node-like relations are after all defined by the artists who created the models.\n"
+  },
+  {
+   "i": 20,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n  The next step is to process Assimp's data into the <fun>Mesh</fun> class from the previous chapter.\n"
+  },
+  {
+   "i": 21,
+   "tag": "h3",
+   "kind": "heading",
+   "html": "Assimp to Mesh"
+  },
+  {
+   "i": 22,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n  Translating an <code>aiMesh</code> object to a mesh object of our own is not too difficult. All we need to do, is access each of the mesh's relevant properties and store them in our own object. The general structure of the <fun>processMesh</fun> function then becomes:\n"
+  },
+  {
+   "i": null,
+   "tag": "pre",
+   "kind": "code",
+   "sig": "Mesh processMesh(aiMesh *mesh, const aiScene *scene) { vector<Vertex> vertices; vector<unsigned int> indices; vector<Texture> textures; for(unsigned int i = 0; i < mesh->mNumVertices; i++) { Vertex vertex; // process vertex positions, normals and texture coordinates [...] vertices.push_back(vertex); } // process indices [...] // process material if(mesh->mMaterialIndex >= 0) { [...] } return Mesh(vertices, indices, textures); }"
+  },
+  {
+   "i": 23,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n  Processing a mesh is a 3-part process: retrieve all the vertex data, retrieve the mesh's indices, and finally retrieve the relevant material data. The processed data is stored in one of the <code>3</code> vectors and from those a <fun>Mesh</fun> is created and returned to the function's caller.\n"
+  },
+  {
+   "i": 24,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n  Retrieving the vertex data is pretty simple: we define a <fun>Vertex</fun> struct that we add to the <var>vertices</var> array after each loop iteration. We loop for as much vertices there exist within the mesh (retrieved via <code>mesh-&gt;mNumVertices</code>). Within the iteration we want to fill this struct with all the relevant data. For vertex positions this is done as follows:\n"
+  },
+  {
+   "i": null,
+   "tag": "pre",
+   "kind": "code",
+   "sig": "glm::vec3 vector; vector.x = mesh->mVertices[i].x; vector.y = mesh->mVertices[i].y; vector.z = mesh->mVertices[i].z; vertex.Position = vector;"
+  },
+  {
+   "i": 25,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n  Note that we define a temporary <code>vec3</code> for transferring Assimp's data to. This is necessary as Assimp maintains its own data types for vector, matrices, strings etc. and they don't convert that well to glm's data types.\n"
+  },
+  {
+   "i": 26,
+   "tag": "note",
+   "kind": "note",
+   "html": "\n  Assimp calls their vertex position array <var>mVertices</var> which isn't the most intuitive name.\n"
+  },
+  {
+   "i": 27,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n  The procedure for normals should come as no surprise now:\n"
+  },
+  {
+   "i": null,
+   "tag": "pre",
+   "kind": "code",
+   "sig": "vector.x = mesh->mNormals[i].x; vector.y = mesh->mNormals[i].y; vector.z = mesh->mNormals[i].z; vertex.Normal = vector;"
+  },
+  {
+   "i": 28,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n  Texture coordinates are roughly the same, but Assimp allows a model to have up to 8 different texture coordinates per vertex. We're not going to use 8, we only care about the first set of texture coordinates. We'll also want to check if the mesh actually contains texture coordinates (which may not be always the case):\n"
+  },
+  {
+   "i": null,
+   "tag": "pre",
+   "kind": "code",
+   "sig": "if(mesh->mTextureCoords[0]) // does the mesh contain texture coordinates? { glm::vec2 vec; vec.x = mesh->mTextureCoords[0][i].x; vec.y = mesh->mTextureCoords[0][i].y; vertex.TexCoords = vec; } else vertex.TexCoords = glm::vec2(0.0f, 0.0f);"
+  },
+  {
+   "i": 29,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n  The <var>vertex</var> struct is now completely filled with the required vertex attributes and we can push it to the back of the <var>vertices</var> vector at the end of the iteration. This process is repeated for each of the mesh's vertices. \n"
+  },
+  {
+   "i": 30,
+   "tag": "h3",
+   "kind": "heading",
+   "html": "Indices"
+  },
+  {
+   "i": 31,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n  Assimp's interface defines each mesh as having an array of faces, where each face represents a single primitive, which in our case (due to the <var>aiProcess_Triangulate</var> option) are always triangles. A face contains the indices of the vertices we need to draw in what order for its primitive. So if we iterate over all the faces and store all the face's indices in the <var>indices</var> vector we're all set:\n"
+  },
+  {
+   "i": null,
+   "tag": "pre",
+   "kind": "code",
+   "sig": "for(unsigned int i = 0; i < mesh->mNumFaces; i++) { aiFace face = mesh->mFaces[i]; for(unsigned int j = 0; j < face.mNumIndices; j++) indices.push_back(face.mIndices[j]); }"
+  },
+  {
+   "i": 32,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n  After the outer loop has finished, we now have a complete set of vertices and index data for drawing the mesh via <fun><function id=\"2\">glDrawElements</function></fun>. However, to finish the discussion and to add some detail to the mesh, we want to process the mesh's material as well.\n"
+  },
+  {
+   "i": 33,
+   "tag": "h3",
+   "kind": "heading",
+   "html": "Material"
+  },
+  {
+   "i": 34,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n  Similar to nodes, a mesh only contains an index to a material object. To retrieve the material of a mesh, we need to index the scene's <var>mMaterials</var> array. The mesh's material index is set in its <var>mMaterialIndex</var> property, which we can also query to check if the mesh contains a material or not:\n"
+  },
+  {
+   "i": null,
+   "tag": "pre",
+   "kind": "code",
+   "sig": "if(mesh->mMaterialIndex >= 0) { aiMaterial *material = scene->mMaterials[mesh->mMaterialIndex]; vector<Texture> diffuseMaps = loadMaterialTextures(material, aiTextureType_DIFFUSE, \"texture_diffuse\"); textures.insert(textures.end(), diffuseMaps.begin(), diffuseMaps.end()); vector<Texture> specularMaps = loadMaterialTextures(material, aiTextureType_SPECULAR, \"texture_specular\"); textures.insert(textures.end(), specularMaps.begin(), specularMaps.end()); }"
+  },
+  {
+   "i": 35,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n  We first retrieve the <code>aiMaterial</code> object from the scene's <var>mMaterials</var> array. Then we want to load the mesh's diffuse and/or specular textures. A material object internally stores an array of texture locations for each texture type. The different texture types are all prefixed with <code>aiTextureType_</code>. We use a helper function called <fun>loadMaterialTextures</fun> to retrieve, load, and initialize the textures from the material. The function returns a vector of <fun>Texture</fun> structs that we store at the end of the model's <var>textures</var> vector.\n"
+  },
+  {
+   "i": 36,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n  The <fun>loadMaterialTextures</fun> function iterates over all the texture locations of the given texture type, retrieves the texture's file location and then loads and generates the texture and stores the information in a <fun>Vertex</fun> struct. It looks like this:\n"
+  },
+  {
+   "i": null,
+   "tag": "pre",
+   "kind": "code",
+   "sig": "vector<Texture> loadMaterialTextures(aiMaterial *mat, aiTextureType type, string typeName) { vector<Texture> textures; for(unsigned int i = 0; i < mat->GetTextureCount(type); i++) { aiString str; mat->GetTexture(type, i, &str); Texture texture; texture.id = TextureFromFile(str.C_Str(), directory); texture.type = typeName; texture.path = str; textures.push_back(texture); } return textures; }"
+  },
+  {
+   "i": 37,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n  We first check the amount of textures stored in the material via its <fun>GetTextureCount</fun> function that expects one of the texture types we've given. We retrieve each of the texture's file locations via the <fun>GetTexture</fun> function that stores the result in an <code>aiString</code>. We then use another helper function called <fun>TextureFromFile</fun> that loads a texture (with <code>stb_image.h</code>) for us and returns the texture's ID. You can check the complete code listing at the end for its content if you're not sure how such a function is written.\n"
+  },
+  {
+   "i": 38,
+   "tag": "note",
+   "kind": "note",
+   "html": "\n  Note that we make the assumption that texture file paths in model files are local to the actual model object e.g. in the same directory as the location of the model itself. We can then simply concatenate the texture location string and the directory string we retrieved earlier (in the <fun>loadModel</fun> function) to get the complete texture path (that's why the <fun>GetTexture</fun> function also needs the directory string).<br/><br/>Some models found over the internet use absolute paths for their texture locations, which won't work on each machine. In that case you probably want to manually edit the file to use local paths for the textures (if possible).\n"
+  },
+  {
+   "i": 39,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n  And that is all there is to importing a model with Assimp. \n"
+  },
+  {
+   "i": 40,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n  We're not completely done yet, since there is still a large (but not completely necessary) optimization we want to make. Most scenes re-use several of their textures onto several meshes; think of a house again that has a granite texture for its walls. This texture could also be applied to the floor, its ceilings, the staircase, perhaps a table, and maybe even a small well close by. Loading textures is not a cheap operation and in our current implementation a new texture is loaded and generated for each mesh, even though the exact same texture could have been loaded several times before. This quickly becomes the bottleneck of your model loading implementation.\n"
+  },
+  {
+   "i": 41,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n  So we're going to add one small tweak to the model code by storing all of the loaded textures globally. Wherever we want to load a texture, we first check if it hasn't been loaded already. If so, we take that texture and skip the entire loading routine, saving us a lot of processing power. To be able to compare textures we need to store their path as well:\n"
+  },
+  {
+   "i": null,
+   "tag": "pre",
+   "kind": "code",
+   "sig": "struct Texture { unsigned int id; string type; string path; // we store the path of the texture to compare with other textures };"
+  },
+  {
+   "i": 42,
+   "tag": "p",
+   "kind": "text",
+   "html": ""
+  },
+  {
+   "i": 43,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n  Then we store all the loaded textures in another vector declared at the top of the model's class file as a private variable:\n"
+  },
+  {
+   "i": null,
+   "tag": "pre",
+   "kind": "code",
+   "sig": "vector<Texture> textures_loaded;"
+  },
+  {
+   "i": 44,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n  In the <fun>loadMaterialTextures</fun> function, we want to compare the texture path with all the textures in the <var>textures_loaded</var> vector to see if the current texture path equals any of those. If so, we skip the texture loading/generation part and simply use the located texture struct as the mesh's texture. The (updated) function is shown below:\n"
+  },
+  {
+   "i": null,
+   "tag": "pre",
+   "kind": "code",
+   "sig": "vector<Texture> loadMaterialTextures(aiMaterial *mat, aiTextureType type, string typeName) { vector<Texture> textures; for(unsigned int i = 0; i < mat->GetTextureCount(type); i++) { aiString str; mat->GetTexture(type, i, &str); bool skip = false; for(unsigned int j = 0; j < textures_loaded.size(); j++) { if(std::strcmp(textures_loaded[j].path.data(), str.C_Str()) == 0) { textures.push_back(textures_loaded[j]); skip = true; break; } } if(!skip) { // if texture hasn't been loaded already, load it Texture texture; texture.id = TextureFromFile(str.C_Str(), directory); texture.type = typeName; texture.path = str.C_Str(); textures.push_back(texture); textures_loaded.push_back(texture); // add to loaded textures } } return textures; }"
+  },
+  {
+   "i": 45,
+   "tag": "warning",
+   "kind": "note",
+   "html": "\n  Some versions of Assimp tend to load models quite slow when using the debug version and/or the debug mode of your IDE, so be sure to test it out with release versions as well if you run into slow loading times.\n"
+  },
+  {
+   "i": 46,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n  You can find the complete source code of the <fun>Model</fun> class <a href=\"/code_viewer_gh.php?code=includes/learnopengl/model.h\" target=\"_blank\">here</a>.\n"
+  },
+  {
+   "i": 47,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n  So let's give our implementation a spin by actually importing a model created by genuine artists, not something done by the creative genius that I am. Because I don't want to give myself too much credit, I'll occasionally allow some other artists to join the ranks and this time we're going to load this amazing  <a href=\"https://sketchfab.com/3d-models/survival-guitar-backpack-low-poly-799f8c4511f84fab8c3f12887f7e6b36\" target=\"_blank\">Survival Guitar Backpack</a> by Berk Gedik. I've modified the material and paths a bit so it works directly with the way we've set up the model loading. The model is exported as a <code>.obj</code> file together with a <code>.mtl</code> file that links to the model's diffuse, specular, and normal maps (we'll get to those later). You can download the adjusted model for this chapter <a href=\"/data/models/backpack.zip\" target=\"_blank\">here</a>. Note that there's a few extra texture types we won't be using yet, and that all the textures and the model file(s) should be located in the same directory for the textures to load.\n"
+  },
+  {
+   "i": 48,
+   "tag": "note",
+   "kind": "note",
+   "html": "\n  The modified version of the backpack uses local relative texture paths, and renamed the albedo and metallic textures to diffuse and specular respectively. \n"
+  },
+  {
+   "i": 49,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n  Now, declare a <fun>Model</fun> object and pass in the model's file location. The model should then automatically load and (if there were no errors) render the object in the render loop using its <fun>Draw</fun> function and that is it. No more buffer allocations, attribute pointers, and render commands, just a simple one-liner. If you create a simple set of shaders where the fragment shader only outputs the object's diffuse texture, the result looks a bit like this:\n"
+  },
+  {
+   "i": null,
+   "tag": "img",
+   "kind": "img",
+   "src": "/img/model_loading/model_diffuse.png",
+   "sig": "model_diffuse.png"
+  },
+  {
+   "i": 50,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n  You can find the complete source code <a href=\"/code_viewer_gh.php?code=src/3.model_loading/1.model_loading/model_loading.cpp\" target=\"_blank\">here</a>. Note that we tell <code>stb_image.h</code> to flip textures vertically, if you haven't done so already, before we load the model. Otherwise the textures will look all messed up.\n"
+  },
+  {
+   "i": 51,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n  We can also get more creative and introduce point lights to the render equation as we learned from the <a href=\"/Lighting/Light-casters\" target=\"_blank\">Lighting</a> chapters and together with specular maps get amazing results:\n"
+  },
+  {
+   "i": null,
+   "tag": "img",
+   "kind": "img",
+   "src": "/img/model_loading/model_lighting.png",
+   "sig": "model_lighting.png"
+  },
+  {
+   "i": 52,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n  Even I have to admit that this is maybe a bit more fancy than the containers we've used so far.  \n  Using Assimp you can load tons of models found over the internet. There are quite a few resource websites that offer free 3D models for you to download in several file formats. Do note that some models still won't load properly, have texture paths that won't work, or are simply exported in a format even Assimp can't read. \n"
+  },
+  {
+   "i": 53,
+   "tag": "h2",
+   "kind": "heading",
+   "html": "Further reading"
+  },
+  {
+   "i": 54,
+   "tag": "li",
+   "kind": "li",
+   "html": "<a href=\"https://www.youtube.com/watch?v=4DQquG_o-Ac\" target=\"_blank\">How-To Texture Wavefront (.obj) Models for OpenGL</a>: great video guide by Matthew Early on how to set up 3D models in Blender so they directly work with the current model loader (as the texture setup we've chosen doesn't always work out of the box)."
+  }
+ ]
+}

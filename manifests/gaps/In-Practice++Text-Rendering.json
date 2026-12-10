@@ -1,0 +1,50 @@
+[
+ {
+  "i": 24,
+  "tag": "li",
+  "kind": "li",
+  "html": "<strong>width</strong>: the width (in pixels) of the bitmap accessed via <code>face-&gt;glyph-&gt;bitmap.width</code>."
+ },
+ {
+  "i": 25,
+  "tag": "li",
+  "kind": "li",
+  "html": "<strong>height</strong>: the height (in pixels) of the bitmap accessed via <code>face-&gt;glyph-&gt;bitmap.rows</code>."
+ },
+ {
+  "i": 26,
+  "tag": "li",
+  "kind": "li",
+  "html": "<strong>bearingX</strong>: the horizontal bearing e.g. the horizontal position (in pixels) of the bitmap relative to the origin accessed via <code>face-&gt;glyph-&gt;bitmap_left</code>."
+ },
+ {
+  "i": 27,
+  "tag": "li",
+  "kind": "li",
+  "html": "<strong>bearingY</strong>: the vertical bearing e.g. the vertical position (in pixels) of the bitmap relative to the baseline accessed via <code>face-&gt;glyph-&gt;bitmap_top</code>."
+ },
+ {
+  "i": 28,
+  "tag": "li",
+  "kind": "li",
+  "html": "<strong>advance</strong>: the horizontal advance e.g. the horizontal distance (in 1/64th pixels) from the origin to the origin of the next glyph. Accessed via <code>face-&gt;glyph-&gt;advance.x</code>."
+ },
+ {
+  "i": 59,
+  "tag": "h2",
+  "kind": "heading",
+  "html": "Further reading"
+ },
+ {
+  "i": 60,
+  "tag": "li",
+  "kind": "li",
+  "html": "<a href=\"https://www.websiteplanet.com/blog/best-free-fonts/\" target=\"_blank\">70+ Best Free Fonts for Designers</a>: summarized list of a large group of fonts to use in your project for personal or commercial use."
+ },
+ {
+  "i": 61,
+  "tag": "li",
+  "kind": "li",
+  "html": "<a href=\"https://blog.fantasyonline2.com/blog/devlog-61-pxengine\" target=\"_blank\">Devlog #61 - PxEngine</a>: developers from Fantasy Online 2 talking about their WebGL approach of rendering TTF fonts via signed distance rendering."
+ }
+]

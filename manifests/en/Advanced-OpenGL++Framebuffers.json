@@ -1,0 +1,797 @@
+{
+ "path": "Advanced-OpenGL/Framebuffers",
+ "blocks": [
+  {
+   "i": 0,
+   "tag": "h1",
+   "kind": "title",
+   "html": "Framebuffers"
+  },
+  {
+   "i": 1,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n  So far we've used several types of screen buffers: a color buffer for writing color values, a depth buffer to write and test depth information, and finally a stencil buffer that allows us to discard certain fragments based on some condition. The combination of these buffers is stored somewhere in GPU memory and is called a <def>framebuffer</def>. OpenGL gives us the flexibility to define our own framebuffers and thus define our own color (and optionally a depth and stencil) buffer.  \n"
+  },
+  {
+   "i": 2,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n  The rendering operations we've done so far were all done on top of the render buffers attached to the <def>default framebuffer</def>. The default framebuffer is created and configured when you create your window (GLFW does this for us). By creating our own framebuffer we can get an additional target to render to.\n"
+  },
+  {
+   "i": 3,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n  The application of framebuffers may not immediately make sense, but rendering your scene to a different framebuffer allows us to use that result to create mirrors in a scene, or do cool post-processing effects for example. First we'll discuss how they actually work and then we'll use them by implementing those cool post-processing effects.\n"
+  },
+  {
+   "i": 4,
+   "tag": "h2",
+   "kind": "heading",
+   "html": "Creating a framebuffer"
+  },
+  {
+   "i": 5,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n  Just like any other object in OpenGL we can create a framebuffer object (abbreviated to FBO) by using a function called <fun><function id=\"76\">glGenFramebuffers</function></fun>:\n"
+  },
+  {
+   "i": null,
+   "tag": "pre",
+   "kind": "code",
+   "sig": "unsigned int fbo; glGenFramebuffers(1, &fbo);"
+  },
+  {
+   "i": 6,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n  This pattern of object creation and usage is something we've seen dozens of times now so their usage functions are similar to all the other object's we've seen: first we create a framebuffer object, bind it as the active framebuffer, do some operations, and unbind the framebuffer. To bind the framebuffer we use <fun><function id=\"77\">glBindFramebuffer</function></fun>:\n"
+  },
+  {
+   "i": null,
+   "tag": "pre",
+   "kind": "code",
+   "sig": "glBindFramebuffer(GL_FRAMEBUFFER, fbo);"
+  },
+  {
+   "i": 7,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n  By binding to the <var>GL_FRAMEBUFFER</var> target all the next <em>read</em> and <em>write</em> framebuffer operations will affect the currently bound framebuffer. It is also possible to bind a framebuffer to a read or write target specifically by binding to <var>GL_READ_FRAMEBUFFER</var> or <var>GL_DRAW_FRAMEBUFFER</var> respectively. The framebuffer bound to <var>GL_READ_FRAMEBUFFER</var> is then used for all read operations like <fun><function id=\"78\">glReadPixels</function></fun> and the framebuffer bound to <var>GL_DRAW_FRAMEBUFFER</var> is used as the destination for rendering, clearing and other write operations. Most of the times you won't need to make this distinction though and you generally bind to both with <var>GL_FRAMEBUFFER</var>. \n"
+  },
+  {
+   "i": 8,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n  Unfortunately, we can't use our framebuffer yet because it is not <def>complete</def>. For a framebuffer to be complete the following requirements have to be satisfied: \n"
+  },
+  {
+   "i": 9,
+   "tag": "li",
+   "kind": "li",
+   "html": "We have to attach at least one buffer (color, depth or stencil buffer)."
+  },
+  {
+   "i": 10,
+   "tag": "li",
+   "kind": "li",
+   "html": "There should be at least one color attachment."
+  },
+  {
+   "i": 11,
+   "tag": "li",
+   "kind": "li",
+   "html": "All attachments should be complete as well (reserved memory)."
+  },
+  {
+   "i": 12,
+   "tag": "li",
+   "kind": "li",
+   "html": "Each buffer should have the same number of samples."
+  },
+  {
+   "i": 13,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n  Don't worry if you don't know what samples are, we'll get to those in a <a href=\"/Advanced-OpenGL/Anti-Aliasing\" target=\"_blank\">later</a> chapter.\n"
+  },
+  {
+   "i": 14,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n  From the requirements it should be clear that we need to create some kind of attachment for the framebuffer and attach this attachment to the framebuffer. After we've completed all requirements we can check if we actually successfully completed the framebuffer by calling <fun><function id=\"79\">glCheckFramebufferStatus</function></fun> with <var>GL_FRAMEBUFFER</var>. It then checks the currently bound framebuffer and returns any of <a href=\"https://www.khronos.org/registry/OpenGL-Refpages/gl4/html/%67lCheckFramebufferStatus.xhtml\" target=\"_blank\">these</a> values found in the specification. If it returns <var>GL_FRAMEBUFFER_COMPLETE</var> we're good to go:\n"
+  },
+  {
+   "i": null,
+   "tag": "pre",
+   "kind": "code",
+   "sig": "if(glCheckFramebufferStatus(GL_FRAMEBUFFER) == GL_FRAMEBUFFER_COMPLETE) // execute victory dance"
+  },
+  {
+   "i": 15,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n  All subsequent rendering operations will now render to the attachments of the currently bound framebuffer. Since our framebuffer is not the default framebuffer, the rendering commands will have no impact on the visual output of your window. For this reason it is called <def>off-screen rendering</def> when rendering to a different framebuffer. If you want all rendering operations to have a visual impact again on the main window we need to make the default framebuffer active by binding to <code>0</code>:\n"
+  },
+  {
+   "i": null,
+   "tag": "pre",
+   "kind": "code",
+   "sig": "glBindFramebuffer(GL_FRAMEBUFFER, 0);"
+  },
+  {
+   "i": 16,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n  When we're done with all framebuffer operations, do not forget to delete the framebuffer object:\n"
+  },
+  {
+   "i": null,
+   "tag": "pre",
+   "kind": "code",
+   "sig": "glDeleteFramebuffers(1, &fbo);"
+  },
+  {
+   "i": 17,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n  Now before the completeness check is executed we need to attach one or more attachments to the framebuffer. An <def>attachment</def> is a memory location that can act as a buffer for the framebuffer, think of it as an image. When creating an attachment we have two options to take: textures or <def>renderbuffer</def> objects. \n"
+  },
+  {
+   "i": 18,
+   "tag": "h3",
+   "kind": "heading",
+   "html": "Texture attachments"
+  },
+  {
+   "i": 19,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n  When attaching a texture to a framebuffer, all rendering commands will write to the texture as if it was a normal color/depth or stencil buffer. The advantage of using textures is that the render output is stored inside the texture image that we can then easily use in our shaders.\n"
+  },
+  {
+   "i": 20,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n  Creating a texture for a framebuffer is roughly the same as creating a normal texture:\n"
+  },
+  {
+   "i": null,
+   "tag": "pre",
+   "kind": "code",
+   "sig": "unsigned int texture; glGenTextures(1, &texture); glBindTexture(GL_TEXTURE_2D, texture); glTexImage2D(GL_TEXTURE_2D, 0, GL_RGB, 800, 600, 0, GL_RGB, GL_UNSIGNED_BYTE, NULL); glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR); glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);"
+  },
+  {
+   "i": 21,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n  The main differences here is that we set the dimensions equal to the screen size (although this is not required) and we pass <code>NULL</code> as the texture's <code>data</code> parameter. For this texture, we're only allocating memory and not actually filling it. Filling the texture will happen as soon as we render to the framebuffer. Also note that we do not care about any of the wrapping methods or mipmapping since we won't be needing those in most cases.\n"
+  },
+  {
+   "i": 22,
+   "tag": "note",
+   "kind": "note",
+   "html": "\n If you want to render your whole screen to a texture of a smaller or larger size you need to call <fun><function id=\"22\">glViewport</function></fun> again (before rendering to your framebuffer) with the new dimensions of your texture, otherwise render commands will only fill part of the texture.\n"
+  },
+  {
+   "i": 23,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n  Now that we've created a texture, the last thing we need to do is actually attach it to the framebuffer:\n"
+  },
+  {
+   "i": null,
+   "tag": "pre",
+   "kind": "code",
+   "sig": "glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, texture, 0);"
+  },
+  {
+   "i": 24,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n  The <fun><function id=\"81\">glFrameBufferTexture2D</function></fun> function has the following parameters:\n"
+  },
+  {
+   "i": 25,
+   "tag": "li",
+   "kind": "li",
+   "html": "<code>target</code>: the framebuffer type we're targeting (draw, read or both)."
+  },
+  {
+   "i": 26,
+   "tag": "li",
+   "kind": "li",
+   "html": "<code>attachment</code>: the type of attachment we're going to attach. Right now we're attaching a color attachment. Note that the <code>0</code> at the end suggests we can attach more than 1 color attachment. We'll get to that in a later chapter."
+  },
+  {
+   "i": 27,
+   "tag": "li",
+   "kind": "li",
+   "html": "<code>textarget</code>: the type of the texture you want to attach."
+  },
+  {
+   "i": 28,
+   "tag": "li",
+   "kind": "li",
+   "html": "<code>texture</code>: the actual texture to attach."
+  },
+  {
+   "i": 29,
+   "tag": "li",
+   "kind": "li",
+   "html": "<code>level</code>: the mipmap level. We keep this at <code>0</code>."
+  },
+  {
+   "i": 30,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n  Next to the color attachments we can also attach a depth and a stencil texture to the framebuffer object. To attach a depth attachment we specify the attachment type as <var>GL_DEPTH_ATTACHMENT</var>. Note that the texture's <def>format</def> and <def>internalformat</def> type should then become <var>GL_DEPTH_COMPONENT</var> to reflect the depth buffer's storage format. To attach a stencil buffer you use <var>GL_STENCIL_ATTACHMENT</var> as the second argument and specify the texture's formats as <var>GL_STENCIL_INDEX</var>.\n"
+  },
+  {
+   "i": 31,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n  It is also possible to attach both a depth buffer and a stencil buffer as a single texture. Each 32 bit value of the texture then contains 24 bits of depth information and 8 bits of stencil information. To attach a depth and stencil buffer as one texture we use the <var>GL_DEPTH_STENCIL_ATTACHMENT</var> type and configure the texture's formats to contain combined depth and stencil values. An example of attaching a depth and stencil buffer as one texture to the framebuffer is given below:\n"
+  },
+  {
+   "i": null,
+   "tag": "pre",
+   "kind": "code",
+   "sig": "glTexImage2D( GL_TEXTURE_2D, 0, GL_DEPTH24_STENCIL8, 800, 600, 0, GL_DEPTH_STENCIL, GL_UNSIGNED_INT_24_8, NULL ); glFramebufferTexture2D(GL_FRAMEBUFFER, GL_DEPTH_STENCIL_ATTACHMENT, GL_TEXTURE_2D, texture, 0);"
+  },
+  {
+   "i": 32,
+   "tag": "h3",
+   "kind": "heading",
+   "html": "Renderbuffer object attachments"
+  },
+  {
+   "i": 33,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n<def>Renderbuffer objects</def> were introduced to OpenGL after textures as a possible type of framebuffer attachment, Just like a texture image, a renderbuffer object is an actual buffer e.g. an array of bytes, integers, pixels or whatever. However, a renderbuffer object can not be directly read from. This gives it the added advantage that OpenGL can do a few memory optimizations that can give it a performance edge over textures for off-screen rendering to a framebuffer. \n"
+  },
+  {
+   "i": 34,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n  Renderbuffer objects store all the render data directly into their buffer without any conversions to texture-specific formats, making them faster as a writeable storage medium. You cannot read from them directly, but it is possible to read from them via the slow <fun><function id=\"78\">glReadPixels</function></fun>. This returns a specified area of pixels from the currently bound framebuffer, but not directly from the attachment itself.  \n"
+  },
+  {
+   "i": 35,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n  Because their data is in a native format they are quite fast when writing data or copying data to other buffers. Operations like switching buffers are therefore quite fast when using renderbuffer objects. The <fun><function id=\"24\">glfwSwapBuffers</function></fun> function we've been using at the end of each frame may as well be implemented with renderbuffer objects: we simply write to a renderbuffer image, and swap to the other one at the end. Renderbuffer objects are perfect for these kind of operations. \n"
+  },
+  {
+   "i": 36,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n  Creating a renderbuffer object looks similar to the framebuffer's code:\n"
+  },
+  {
+   "i": null,
+   "tag": "pre",
+   "kind": "code",
+   "sig": "unsigned int rbo; glGenRenderbuffers(1, &rbo);"
+  },
+  {
+   "i": 37,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n  And similarly we want to bind the renderbuffer object so all subsequent renderbuffer operations affect the current <var>rbo</var>:\n"
+  },
+  {
+   "i": null,
+   "tag": "pre",
+   "kind": "code",
+   "sig": "glBindRenderbuffer(GL_RENDERBUFFER, rbo);"
+  },
+  {
+   "i": 38,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n  Since renderbuffer objects are write-only they are often used as depth and stencil attachments, since most of the time we don't really need to read values from them, but we do care about depth and stencil testing. We <strong>need</strong> the depth and stencil values for testing, but don't need to <em>sample</em> these values so a renderbuffer object suits this perfectly. When we're not sampling from these buffers, a renderbuffer object is generally preferred. \n"
+  },
+  {
+   "i": 39,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n  Creating a depth and stencil renderbuffer object is done by calling the <fun><function id=\"88\">glRenderbufferStorage</function></fun> function:\n"
+  },
+  {
+   "i": null,
+   "tag": "pre",
+   "kind": "code",
+   "sig": "glRenderbufferStorage(GL_RENDERBUFFER, GL_DEPTH24_STENCIL8, 800, 600);"
+  },
+  {
+   "i": 40,
+   "tag": "p",
+   "kind": "text",
+   "html": ""
+  },
+  {
+   "i": 41,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n  Creating a renderbuffer object is similar to texture objects, the difference being that this object is specifically designed to be used as a framebuffer attachment, instead of a general purpose data buffer like a texture. Here we've chosen <var>GL_DEPTH24_STENCIL8</var> as the internal format, which holds both the depth and stencil buffer with 24 and 8 bits respectively.\n"
+  },
+  {
+   "i": 42,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n  The last thing left to do is to actually attach the renderbuffer object:\n"
+  },
+  {
+   "i": null,
+   "tag": "pre",
+   "kind": "code",
+   "sig": "glFramebufferRenderbuffer(GL_FRAMEBUFFER, GL_DEPTH_STENCIL_ATTACHMENT, GL_RENDERBUFFER, rbo);"
+  },
+  {
+   "i": 43,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n  Renderbuffer objects can be more efficient for use in your off-screen render projects, but it is important to realize when to use renderbuffer objects and when to use textures. The general rule is that if you never need to sample data from a specific buffer, it is wise to use a renderbuffer object for that specific buffer. If you need to sample data from a specific buffer like colors or depth values, you should use a texture attachment instead. \n"
+  },
+  {
+   "i": 44,
+   "tag": "h2",
+   "kind": "heading",
+   "html": "Rendering to a texture"
+  },
+  {
+   "i": 45,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n  Now that we know how framebuffers (sort of) work it's time to put them to good use. We're going to render the scene into a color texture attached to a framebuffer object we created and then draw this texture over a simple quad that spans the whole screen. The visual output is then exactly the same as without a framebuffer, but this time it's all printed on top of a single quad. Now why is this useful? In the next section we'll see why.\n"
+  },
+  {
+   "i": 46,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n  First thing to do is to create an actual framebuffer object and bind it, this is all relatively straightforward:\n"
+  },
+  {
+   "i": null,
+   "tag": "pre",
+   "kind": "code",
+   "sig": "unsigned int framebuffer; glGenFramebuffers(1, &framebuffer); glBindFramebuffer(GL_FRAMEBUFFER, framebuffer);"
+  },
+  {
+   "i": 47,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n  Next we create a texture image that we attach as a color attachment to the framebuffer. We set the texture's dimensions equal to the width and height of the window and keep its data uninitialized:\n"
+  },
+  {
+   "i": null,
+   "tag": "pre",
+   "kind": "code",
+   "sig": "// generate texture unsigned int textureColorbuffer; glGenTextures(1, &textureColorbuffer); glBindTexture(GL_TEXTURE_2D, textureColorbuffer); glTexImage2D(GL_TEXTURE_2D, 0, GL_RGB, 800, 600, 0, GL_RGB, GL_UNSIGNED_BYTE, NULL); glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR ); glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR); glBindTexture(GL_TEXTURE_2D, 0); // attach it to currently bound framebuffer object glFramebufferTexture2D(GL_FRAMEBUFFER, GL_COLOR_ATTACHMENT0, GL_TEXTURE_2D, textureColorbuffer, 0);"
+  },
+  {
+   "i": 48,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n  We also want to make sure OpenGL is able to do depth testing (and optionally stencil testing) so we have to make sure to add a depth (and stencil) attachment to the framebuffer. Since we'll only be sampling the color buffer and not the other buffers we can create a renderbuffer object for this purpose. \n"
+  },
+  {
+   "i": 49,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n  Creating a renderbuffer object isn't too hard. The only thing we have to remember is that we're creating it as a depth <strong>and</strong> stencil attachment renderbuffer object. We set its <em>internal format</em> to <var>GL_DEPTH24_STENCIL8</var> which is enough precision for our purposes:\n"
+  },
+  {
+   "i": null,
+   "tag": "pre",
+   "kind": "code",
+   "sig": "unsigned int rbo; glGenRenderbuffers(1, &rbo); glBindRenderbuffer(GL_RENDERBUFFER, rbo); glRenderbufferStorage(GL_RENDERBUFFER, GL_DEPTH24_STENCIL8, 800, 600); glBindRenderbuffer(GL_RENDERBUFFER, 0);"
+  },
+  {
+   "i": 50,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n  Once we've allocated enough memory for the renderbuffer object we can unbind the renderbuffer.\n"
+  },
+  {
+   "i": 51,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n  Then, as a final step before we complete the framebuffer, we attach the renderbuffer object to the depth <strong>and</strong> stencil attachment of the framebuffer:\n"
+  },
+  {
+   "i": null,
+   "tag": "pre",
+   "kind": "code",
+   "sig": "glFramebufferRenderbuffer(GL_FRAMEBUFFER, GL_DEPTH_STENCIL_ATTACHMENT, GL_RENDERBUFFER, rbo);"
+  },
+  {
+   "i": 52,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n  Then we want to check if the framebuffer is complete and if it's not, we print an error message.\n"
+  },
+  {
+   "i": null,
+   "tag": "pre",
+   "kind": "code",
+   "sig": "if(glCheckFramebufferStatus(GL_FRAMEBUFFER) != GL_FRAMEBUFFER_COMPLETE) std::cout << \"ERROR::FRAMEBUFFER:: Framebuffer is not complete!\" << std::endl; glBindFramebuffer(GL_FRAMEBUFFER, 0);"
+  },
+  {
+   "i": 53,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n  Be sure to unbind the framebuffer to make sure we're not accidentally rendering to the wrong framebuffer.\n"
+  },
+  {
+   "i": 54,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n  Now that the framebuffer is complete, all we need to do to render to the framebuffer's buffers instead of the default framebuffers is to simply bind the framebuffer object. All subsequent render commands will then influence the currently bound framebuffer. All the depth and stencil operations will also read from the currently bound framebuffer's depth and stencil attachments if they're available. If you were to omit a depth buffer for example, all depth testing operations will no longer work.\n"
+  },
+  {
+   "i": 55,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n  So, to draw the scene to a single texture we'll have to take the following steps:\n"
+  },
+  {
+   "i": 56,
+   "tag": "li",
+   "kind": "li",
+   "html": "Render the scene as usual with the new framebuffer bound as the active framebuffer."
+  },
+  {
+   "i": 57,
+   "tag": "li",
+   "kind": "li",
+   "html": "Bind to the default framebuffer."
+  },
+  {
+   "i": 58,
+   "tag": "li",
+   "kind": "li",
+   "html": "Draw a quad that spans the entire screen with the new framebuffer's color buffer as its texture."
+  },
+  {
+   "i": 59,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n  We'll render the same scene we've used in the <a href=\"/Advanced-OpenGL/Depth-testing\" target=\"_blank\">depth testing</a> chapter, but this time with the old-school <a href=\"/img/textures/container.jpg\" target=\"_blank\">container</a> texture.\n"
+  },
+  {
+   "i": 60,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n  To render the quad we're going to create a fresh set of simple shaders. We're not going to include fancy matrix transformations since we'll be supplying the <a href=\"/code_viewer.php?code=advanced/framebuffers_quad_vertices\" target=\"_blank\">vertex coordinates as normalized device coordinates</a> so we can directly forward them as output of the vertex shader. The vertex shader looks like this:\n"
+  },
+  {
+   "i": null,
+   "tag": "pre",
+   "kind": "code",
+   "sig": "#version 330 core layout (location = 0) in vec2 aPos; layout (location = 1) in vec2 aTexCoords; out vec2 TexCoords; void main() { gl_Position = vec4(aPos.x, aPos.y, 0.0, 1.0); TexCoords = aTexCoords; }"
+  },
+  {
+   "i": 61,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n  Nothing too fancy. The fragment shader is even more basic since the only thing we have to do is sample from a texture:\n"
+  },
+  {
+   "i": null,
+   "tag": "pre",
+   "kind": "code",
+   "sig": "#version 330 core out vec4 FragColor; in vec2 TexCoords; uniform sampler2D screenTexture; void main() { FragColor = texture(screenTexture, TexCoords); }"
+  },
+  {
+   "i": 62,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n  It is then up to you to create and configure a VAO for the screen quad. A single render iteration of the framebuffer procedure has the following structure:\n"
+  },
+  {
+   "i": null,
+   "tag": "pre",
+   "kind": "code",
+   "sig": "// first pass glBindFramebuffer(GL_FRAMEBUFFER, framebuffer); glClearColor(0.1f, 0.1f, 0.1f, 1.0f); glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT); // we're not using the stencil buffer now glEnable(GL_DEPTH_TEST); DrawScene(); // second pass glBindFramebuffer(GL_FRAMEBUFFER, 0); // back to default glClearColor(1.0f, 1.0f, 1.0f, 1.0f); glClear(GL_COLOR_BUFFER_BIT); screenShader.use(); glBindVertexArray(quadVAO); glDisable(GL_DEPTH_TEST); glBindTexture(GL_TEXTURE_2D, textureColorbuffer); glDrawArrays(GL_TRIANGLES, 0, 6);"
+  },
+  {
+   "i": 63,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n  There are a few things to note. First, since each framebuffer we're using has its own set of buffers, we want to clear each of those buffers with the appropriate bits set by calling <fun><function id=\"10\">glClear</function></fun>. Second, when drawing the quad, we're disabling depth testing since we want to make sure the quad always renders in front of everything else; we'll have to enable depth testing again when we draw the normal scene though.\n"
+  },
+  {
+   "i": 64,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n  There are quite some steps that could go wrong here, so if you have no output, try to debug where possible and re-read the relevant sections of the chapter. If everything did work out successfully you'll get a visual result that looks like this:\n"
+  },
+  {
+   "i": null,
+   "tag": "img",
+   "kind": "img",
+   "src": "/img/advanced/framebuffers_screen_texture.png",
+   "sig": "framebuffers_screen_texture.png"
+  },
+  {
+   "i": 65,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n  The left shows the visual output, exactly the same as we've seen in the <a href=\"/Advanced-OpenGL/Depth-testing\" target=\"_blank\">depth testing</a> chapter, but this time rendered on a simple quad. If we render the scene in wireframe it's obvious we've only drawn a single quad in the default framebuffer.\n"
+  },
+  {
+   "i": 66,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n  You can find the source code of the application <a href=\"/code_viewer_gh.php?code=src/4.advanced_opengl/5.1.framebuffers/framebuffers.cpp\" target=\"_blank\">here</a>.\n"
+  },
+  {
+   "i": 67,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n  So what was the use of this again? Well, because we can now freely access each of the pixels of the completely rendered scene as a single texture image, we can create some interesting effects in the fragment shader. \n"
+  },
+  {
+   "i": 68,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n  Now that the entire scene is rendered to a single texture we can create cool <def>post-processing</def> effects by manipulating the scene texture. In this section we'll show you some of the more popular post-processing effects and how you may create your own with some added creativity.\n"
+  },
+  {
+   "i": 69,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n  Let's start with one of the simplest post-processing effects.\n"
+  },
+  {
+   "i": 70,
+   "tag": "h3",
+   "kind": "heading",
+   "html": "Inversion"
+  },
+  {
+   "i": 71,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n  We have access to each of the colors of the render output so it's not so hard to return the inverse of these colors in the fragment shader. We can take the color of the screen texture and inverse it by subtracting it from <code>1.0</code>:\n"
+  },
+  {
+   "i": null,
+   "tag": "pre",
+   "kind": "code",
+   "sig": "void main() { FragColor = vec4(vec3(1.0 - texture(screenTexture, TexCoords)), 1.0); }"
+  },
+  {
+   "i": 72,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n  While inversion is a relatively simple post-processing effect it already creates funky results:\n"
+  },
+  {
+   "i": null,
+   "tag": "img",
+   "kind": "img",
+   "src": "/img/advanced/framebuffers_inverse.png",
+   "sig": "framebuffers_inverse.png"
+  },
+  {
+   "i": 73,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n  The entire scene now has all its colors inversed with a single line of code in the fragment shader. Pretty cool huh?\n"
+  },
+  {
+   "i": 74,
+   "tag": "h3",
+   "kind": "heading",
+   "html": "Grayscale"
+  },
+  {
+   "i": 75,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n  Another interesting effect is to remove all colors from the scene except the white, gray and black colors; effectively grayscaling the entire image. An easy way to do this is by taking all the color components and averaging their results:\n"
+  },
+  {
+   "i": null,
+   "tag": "pre",
+   "kind": "code",
+   "sig": "void main() { FragColor = texture(screenTexture, TexCoords); float average = (FragColor.r + FragColor.g + FragColor.b) / 3.0; FragColor = vec4(average, average, average, 1.0); }"
+  },
+  {
+   "i": 76,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n  This already creates pretty good results, but the human eye tends to be more sensitive to green colors and the least to blue. So to get the most physically accurate results we'll need to use weighted channels:\n"
+  },
+  {
+   "i": null,
+   "tag": "pre",
+   "kind": "code",
+   "sig": "void main() { FragColor = texture(screenTexture, TexCoords); float average = 0.2126 * FragColor.r + 0.7152 * FragColor.g + 0.0722 * FragColor.b; FragColor = vec4(average, average, average, 1.0); }"
+  },
+  {
+   "i": null,
+   "tag": "img",
+   "kind": "img",
+   "src": "/img/advanced/framebuffers_grayscale.png",
+   "sig": "framebuffers_grayscale.png"
+  },
+  {
+   "i": 77,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n  You probably won't notice the difference right away, but with more complicated scenes, such a weighted grayscaling effect tends to be more realistic.\n"
+  },
+  {
+   "i": 78,
+   "tag": "h2",
+   "kind": "heading",
+   "html": "Kernel effects"
+  },
+  {
+   "i": 79,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n  Another advantage about doing post-processing on a single texture image is that we can sample color values from other parts of the texture not specific to that fragment. We could for example take a small area around the current texture coordinate and sample multiple texture values around the current texture value. We can then create interesting effects by combining them in creative ways.\n"
+  },
+  {
+   "i": 80,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n  A <def>kernel</def> (or convolution matrix) is a small matrix-like array of values centered on the current pixel that multiplies surrounding pixel values by its kernel values and adds them all together to form a single value. We're adding a small offset to the texture coordinates in surrounding directions of the current pixel and combine the results based on the kernel. An example of a kernel is given below:\n"
+  },
+  {
+   "i": 81,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n  This kernel takes 8 surrounding pixel values and multiplies them by <code>2</code> and the current pixel by <code>-15</code>. This example kernel multiplies the surrounding pixels by several weights determined in the kernel and balances the result by multiplying the current pixel by a large negative weight.\n"
+  },
+  {
+   "i": 82,
+   "tag": "note",
+   "kind": "note",
+   "html": "\n  Most kernels you'll find over the internet all sum up to <code>1</code> if you add all the weights together. If they don't add up to <code>1</code> it means that the resulting texture color ends up brighter or darker than the original texture value.\n"
+  },
+  {
+   "i": 83,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n  Kernels are an extremely useful tool for post-processing since they're quite easy to use and experiment with, and a lot of examples can be found online. We do have to slightly adapt the fragment shader a bit to actually support kernels. We make the assumption that each kernel we'll be using is a 3x3 kernel (which most kernels are):\n"
+  },
+  {
+   "i": null,
+   "tag": "pre",
+   "kind": "code",
+   "sig": "const float offset = 1.0 / 300.0; void main() { vec2 offsets[9] = vec2[]( vec2(-offset, offset), // top-left vec2( 0.0f, offset), // top-center vec2( offset, offset), // top-right vec2(-offset, 0.0f), // center-left vec2( 0.0f, 0.0f), // center-center vec2( offset, 0.0f), // center-right vec2(-offset, -offset), // bottom-left vec2( 0.0f, -offset), // bottom-center vec2( offset, -offset) // bottom-right ); float kernel[9] = float[]( -1, -1, -1, -1, 9, -1, -1, -1, -1 ); vec3 sampleTex[9]; for(int i = 0; i < 9; i++) { sampleTex[i] = vec3(texture(screenTexture, TexCoords.st + offsets[i])); } vec3 col = vec3(0.0); for(int i = 0; i < 9; i++) col += sampleTex[i] * kernel[i]; FragColor = vec4(col, 1.0); }"
+  },
+  {
+   "i": 84,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n  In the fragment shader we first create an array of 9 <code>vec2</code> offsets for each surrounding texture coordinate. The offset is a constant value that you could customize to your liking. Then we define the kernel, which in this case is a <def>sharpen</def> kernel that sharpens each color value by sampling all surrounding pixels in an interesting way. Lastly, we add each offset to the current texture coordinate when sampling and multiply these texture values with the weighted kernel values that we add together.\n"
+  },
+  {
+   "i": 85,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n  This particular sharpen kernel looks like this:\n"
+  },
+  {
+   "i": null,
+   "tag": "img",
+   "kind": "img",
+   "src": "/img/advanced/framebuffers_sharpen.png",
+   "sig": "framebuffers_sharpen.png"
+  },
+  {
+   "i": 86,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n  This could be the base of some interesting effects where your player may be on a narcotic adventure.\n"
+  },
+  {
+   "i": 87,
+   "tag": "h3",
+   "kind": "heading",
+   "html": "Blur"
+  },
+  {
+   "i": 88,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n  A kernel that creates a <def>blur</def> effect is defined as follows:\n"
+  },
+  {
+   "i": 89,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n  Because all values add up to 16, directly returning the combined sampled colors would result in an extremely bright color so we have to divide each value of the kernel by <code>16</code>. The resulting kernel array then becomes:\n"
+  },
+  {
+   "i": null,
+   "tag": "pre",
+   "kind": "code",
+   "sig": "float kernel[9] = float[]( 1.0 / 16, 2.0 / 16, 1.0 / 16, 2.0 / 16, 4.0 / 16, 2.0 / 16, 1.0 / 16, 2.0 / 16, 1.0 / 16 );"
+  },
+  {
+   "i": 90,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n  By only changing the kernel array in the fragment shader we can completely change the post-processing effect. It now looks something like this:\n"
+  },
+  {
+   "i": null,
+   "tag": "img",
+   "kind": "img",
+   "src": "/img/advanced/framebuffers_blur.png",
+   "sig": "framebuffers_blur.png"
+  },
+  {
+   "i": 91,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n  Such a blur effect creates interesting possibilities. We could vary the blur amount over time to create the effect of someone being drunk, or increase the blur whenever the main character is not wearing glasses. Blurring can also be a useful tool for smoothing color values which we'll see use of in later chapters.\n"
+  },
+  {
+   "i": 92,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n  You can see that once we have such a little kernel implementation in place it is quite easy to create cool post-processing effects. Let's show you a last popular effect to finish this discussion.\n"
+  },
+  {
+   "i": 93,
+   "tag": "h3",
+   "kind": "heading",
+   "html": "Edge detection"
+  },
+  {
+   "i": 94,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n  Below you can find an <def>edge-detection</def> kernel that is similar to the sharpen kernel:\n"
+  },
+  {
+   "i": 95,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n  This kernel highlights all edges and darkens the rest, which is pretty useful when we only care about edges in an image.\n"
+  },
+  {
+   "i": null,
+   "tag": "img",
+   "kind": "img",
+   "src": "/img/advanced/framebuffers_edge_detection.png",
+   "sig": "framebuffers_edge_detection.png"
+  },
+  {
+   "i": 96,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n  It probably does not come as a surprise that kernels like this are used as image-manipulating tools/filters in tools like Photoshop. Because of a graphic card's ability to process fragments with extreme parallel capabilities, we can manipulate images on a per-pixel basis in real-time with relative ease. Image-editing tools therefore tend to use graphics cards for image-processing. \n"
+  },
+  {
+   "i": 97,
+   "tag": "h2",
+   "kind": "heading",
+   "html": "Exercises"
+  },
+  {
+   "i": 98,
+   "tag": "li",
+   "kind": "li",
+   "html": "Can you use framebuffers to create a rear-view mirror? For this you'll have to draw your scene twice: one with the camera rotated 180 degrees and the other as normal. Try to create a small quad at the top of your screen to apply the mirror texture on, something like <a href=\"/img/advanced/framebuffers_mirror.png\" target=\"_blank\">this</a>; <a href=\"/code_viewer_gh.php?code=src/4.advanced_opengl/5.2.framebuffers_exercise1/framebuffers_exercise1.cpp\" target=\"_blank\">solution</a>."
+  },
+  {
+   "i": 99,
+   "tag": "li",
+   "kind": "li",
+   "html": "Play around with the kernel values and create your own interesting post-processing effects. Try searching the internet as well for other interesting kernels."
+  }
+ ]
+}

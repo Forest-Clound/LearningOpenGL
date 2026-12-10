@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>LearnOpenGL - Rendering Sprites</title> <!--<title>Learn OpenGL, extensive tutorial resource for learning Modern OpenGL</title>-->
+<link href="/favicon.ico" rel="shortcut icon" type="image/ico"/>
+<meta content="Learn OpenGL . com provides good and clear modern 3.3+ OpenGL tutorials with clear examples. A great resource to learn modern OpenGL aimed at beginners." name="description"/>
+<meta content="!" name="fragment"/>
+
+<script>
+</script>
+<!--<script async='async' src='https://www.googletagservices.com/tag/js/gpt.js'></script>-->
+<script>
+</script>
+
+
+
+<script>
+        window.ezstandalone = window.ezstandalone || {};
+        ezstandalone.cmd = ezstandalone.cmd || [];
+    </script>
+<!--<script async src="https://media.ethicalads.io/media/client/ethicalads.min.js"></script>-->
+
+<script src="/js/jquery-1.11.0.min.js"></script>
+<script src="/js/hoverintent.js"></script>
+<link href="/layout.css" rel="stylesheet" type="text/css"/>
+<link href="/js/styles/obsidian.css" rel="stylesheet" type="text/css"/>
+<script src="/js/highlight.pack.js"></script>
+<script src="/js/functions.js"></script>
+<script src="/js/mathjax/MathJax.js?config=TeX-AMS_HTML" type="text/javascript"></script>
+<script>
+    // Has to be loaded last due to content bug 
+    MathJax.Hub.Config({
+        TeX: { equationNumbers: { autoNumber: "AMS" } }
+    });
+    </script>
+<script>hljs.initHighlightingOnLoad();</script>
+
+<link href="/lang/lang.css" rel="stylesheet"/><script defer="True" src="/lang/lang.js"></script></head>
+<body data-page="In-Practice/2D-Game/Rendering-Sprites">
+<a href="/">
+<div id="header">
+</div>
+</a>
+<div id="supercontainer">
+<!-- 728x90/320x50 -->
+
+
+<div id="container">
+<div id="loading"></div>
+<script> 
+$(document).ready(function() {
+$('#menu-item4').mousedown(function() { MenuClick(4, true) });
+$('#menu-item48').mousedown(function() { MenuClick(48, true) });
+$('#menu-item56').mousedown(function() { MenuClick(56, true) });
+$('#menu-item63').mousedown(function() { MenuClick(63, true) });
+$('#menu-item100').mousedown(function() { MenuClick(100, true) });
+$('#menu-item102').mousedown(function() { MenuClick(102, true) });
+$('#menu-item113').mousedown(function() { MenuClick(113, true) });
+$('#menu-item116').mousedown(function() { MenuClick(116, true) });
+$('#menu-item78').mousedown(function() { MenuClick(78, true) });
+$('#menu-item81').mousedown(function() { MenuClick(81, true) });
+$('#menu-item85').mousedown(function() { MenuClick(85, true) });
+$('#menu-item125').mousedown(function() { MenuClick(125, true) });
+$('#menu-item128').mousedown(function() { MenuClick(128, true) });
+$('#menu-item129').mousedown(function() { MenuClick(129, true) });
+$('#menu-item133').mousedown(function() { MenuClick(133, true) });
+$('#menu-item134').mousedown(function() { MenuClick(134, true) });
+$('#menu-item138').mousedown(function() { MenuClick(138, true) });
+$('#menu-item142').mousedown(function() { MenuClick(142, true) });
+$('#menu-item143').mousedown(function() { MenuClick(143, true) });
+}); 
+</script>
+<div id="nav">
+<div id="social">
+<a href="https://github.com/JoeyDeVries/LearnOpenGL" target="_blank">
+<img class="social_ico" src="/img/github.png"/>
+</a>
+<a href="https://twitter.com/JoeyDeVriez" target="_blank">
+<img class="social_ico" src="/img/twitter.png"/>
+</a>
+</div>
+<img src="/img/nav-button_bottom-arrow.png" style="display: none"/><ol><li id="Introduction"><a href="/Introduction" id="menu-item1">Introduction </a></li><li id="Getting-started"><span class="closed" id="menu-item4">Getting started </span><ol id="menu-items-of4" style="display:none;"><li id="Getting-started/OpenGL"><a href="/Getting-started/OpenGL" id="menu-item49">OpenGL </a></li><li id="Getting-started/Creating-a-window"><a href="/Getting-started/Creating-a-window" id="menu-item5">Creating a window </a></li><li id="Getting-started/Hello-Window"><a href="/Getting-started/Hello-Window" id="menu-item6">Hello Window </a></li><li id="Getting-started/Hello-Triangle"><a href="/Getting-started/Hello-Triangle" id="menu-item38">Hello Triangle </a></li><li id="Getting-started/Shaders"><a href="/Getting-started/Shaders" id="menu-item39">Shaders </a></li><li id="Getting-started/Textures"><a href="/Getting-started/Textures" id="menu-item40">Textures </a></li><li id="Getting-started/Transformations"><a href="/Getting-started/Transformations" id="menu-item43">Transformations </a></li><li id="Getting-started/Coordinate-Systems"><a href="/Getting-started/Coordinate-Systems" id="menu-item44">Coordinate Systems </a></li><li id="Getting-started/Camera"><a href="/Getting-started/Camera" id="menu-item47">Camera </a></li><li id="Getting-started/Review"><a href="/Getting-started/Review" id="menu-item50">Review </a></li></ol></li><li id="Lighting"><span class="closed" id="menu-item48">Lighting </span><ol id="menu-items-of48" style="display:none;"><li id="Lighting/Colors"><a href="/Lighting/Colors" id="menu-item51">Colors </a></li><li id="Lighting/Basic-Lighting"><a href="/Lighting/Basic-Lighting" id="menu-item52">Basic Lighting </a></li><li id="Lighting/Materials"><a href="/Lighting/Materials" id="menu-item53">Materials </a></li><li id="Lighting/Lighting-maps"><a href="/Lighting/Lighting-maps" id="menu-item54">Lighting maps </a></li><li id="Lighting/Light-casters"><a href="/Lighting/Light-casters" id="menu-item55">Light casters </a></li><li id="Lighting/Multiple-lights"><a href="/Lighting/Multiple-lights" id="menu-item58">Multiple lights </a></li><li id="Lighting/Review"><a href="/Lighting/Review" id="menu-item57">Review </a></li></ol></li><li id="Model-Loading"><span class="closed" id="menu-item56">Model Loading </span><ol id="menu-items-of56" style="display:none;"><li id="Model-Loading/Assimp"><a href="/Model-Loading/Assimp" id="menu-item59">Assimp </a></li><li id="Model-Loading/Mesh"><a href="/Model-Loading/Mesh" id="menu-item60">Mesh </a></li><li id="Model-Loading/Model"><a href="/Model-Loading/Model" id="menu-item61">Model </a></li></ol></li><li id="Advanced-OpenGL"><span class="closed" id="menu-item63">Advanced OpenGL </span><ol id="menu-items-of63" style="display:none;"><li id="Advanced-OpenGL/Depth-testing"><a href="/Advanced-OpenGL/Depth-testing" id="menu-item72">Depth testing </a></li><li id="Advanced-OpenGL/Stencil-testing"><a href="/Advanced-OpenGL/Stencil-testing" id="menu-item73">Stencil testing </a></li><li id="Advanced-OpenGL/Blending"><a href="/Advanced-OpenGL/Blending" id="menu-item74">Blending </a></li><li id="Advanced-OpenGL/Face-culling"><a href="/Advanced-OpenGL/Face-culling" id="menu-item77">Face culling </a></li><li id="Advanced-OpenGL/Framebuffers"><a href="/Advanced-OpenGL/Framebuffers" id="menu-item65">Framebuffers </a></li><li id="Advanced-OpenGL/Cubemaps"><a href="/Advanced-OpenGL/Cubemaps" id="menu-item66">Cubemaps </a></li><li id="Advanced-OpenGL/Advanced-Data"><a href="/Advanced-OpenGL/Advanced-Data" id="menu-item69">Advanced Data </a></li><li id="Advanced-OpenGL/Advanced-GLSL"><a href="/Advanced-OpenGL/Advanced-GLSL" id="menu-item67">Advanced GLSL </a></li><li id="Advanced-OpenGL/Geometry-Shader"><a href="/Advanced-OpenGL/Geometry-Shader" id="menu-item68">Geometry Shader </a></li><li id="Advanced-OpenGL/Instancing"><a href="/Advanced-OpenGL/Instancing" id="menu-item70">Instancing </a></li><li id="Advanced-OpenGL/Anti-Aliasing"><a href="/Advanced-OpenGL/Anti-Aliasing" id="menu-item75">Anti Aliasing </a></li></ol></li><li id="Advanced-Lighting"><span class="closed" id="menu-item100">Advanced Lighting </span><ol id="menu-items-of100" style="display:none;"><li id="Advanced-Lighting/Advanced-Lighting"><a href="/Advanced-Lighting/Advanced-Lighting" id="menu-item101">Advanced Lighting </a></li><li id="Advanced-Lighting/Gamma-Correction"><a href="/Advanced-Lighting/Gamma-Correction" id="menu-item110">Gamma Correction </a></li><li id="Advanced-Lighting/Shadows"><span class="closed" id="menu-item102">Shadows </span><ol id="menu-items-of102" style="display:none;"><li id="Advanced-Lighting/Shadows/Shadow-Mapping"><a href="/Advanced-Lighting/Shadows/Shadow-Mapping" id="menu-item103">Shadow Mapping </a></li><li id="Advanced-Lighting/Shadows/Point-Shadows"><a href="/Advanced-Lighting/Shadows/Point-Shadows" id="menu-item104">Point Shadows </a></li></ol></li><li id="Advanced-Lighting/Normal-Mapping"><a href="/Advanced-Lighting/Normal-Mapping" id="menu-item106">Normal Mapping </a></li><li id="Advanced-Lighting/Parallax-Mapping"><a href="/Advanced-Lighting/Parallax-Mapping" id="menu-item107">Parallax Mapping </a></li><li id="Advanced-Lighting/HDR"><a href="/Advanced-Lighting/HDR" id="menu-item111">HDR </a></li><li id="Advanced-Lighting/Bloom"><a href="/Advanced-Lighting/Bloom" id="menu-item112">Bloom </a></li><li id="Advanced-Lighting/Deferred-Shading"><a href="/Advanced-Lighting/Deferred-Shading" id="menu-item108">Deferred Shading </a></li><li id="Advanced-Lighting/SSAO"><a href="/Advanced-Lighting/SSAO" id="menu-item109">SSAO </a></li></ol></li><li id="PBR"><span class="closed" id="menu-item113">PBR </span><ol id="menu-items-of113" style="display:none;"><li id="PBR/Theory"><a href="/PBR/Theory" id="menu-item114">Theory </a></li><li id="PBR/Lighting"><a href="/PBR/Lighting" id="menu-item115">Lighting </a></li><li id="PBR/IBL"><span class="closed" id="menu-item116">IBL </span><ol id="menu-items-of116" style="display:none;"><li id="PBR/IBL/Diffuse-irradiance"><a href="/PBR/IBL/Diffuse-irradiance" id="menu-item117">Diffuse irradiance </a></li><li id="PBR/IBL/Specular-IBL"><a href="/PBR/IBL/Specular-IBL" id="menu-item118">Specular IBL </a></li></ol></li></ol></li><li id="In-Practice"><span class="closed" id="menu-item78">In Practice </span><ol id="menu-items-of78" style="display:none;"><li id="In-Practice/Debugging"><a href="/In-Practice/Debugging" id="menu-item79">Debugging </a></li><li id="In-Practice/Text-Rendering"><a href="/In-Practice/Text-Rendering" id="menu-item80">Text Rendering </a></li><li id="In-Practice/2D-Game"><span class="closed" id="menu-item81">2D Game </span><ol id="menu-items-of81" style="display:none;"><li id="In-Practice/2D-Game/Breakout"><a href="/In-Practice/2D-Game/Breakout" id="menu-item82">Breakout </a></li><li id="In-Practice/2D-Game/Setting-up"><a href="/In-Practice/2D-Game/Setting-up" id="menu-item88">Setting up </a></li><li id="In-Practice/2D-Game/Rendering-Sprites"><a href="/In-Practice/2D-Game/Rendering-Sprites" id="menu-item83">Rendering Sprites </a></li><li id="In-Practice/2D-Game/Levels"><a href="/In-Practice/2D-Game/Levels" id="menu-item84">Levels </a></li><li id="In-Practice/2D-Game/Collisions"><span class="closed" id="menu-item85">Collisions </span><ol id="menu-items-of85" style="display:none;"><li id="In-Practice/2D-Game/Collisions/Ball"><a href="/In-Practice/2D-Game/Collisions/Ball" id="menu-item95">Ball </a></li><li id="In-Practice/2D-Game/Collisions/Collision-detection"><a href="/In-Practice/2D-Game/Collisions/Collision-detection" id="menu-item96">Collision detection </a></li><li id="In-Practice/2D-Game/Collisions/Collision-resolution"><a href="/In-Practice/2D-Game/Collisions/Collision-resolution" id="menu-item97">Collision resolution </a></li></ol></li><li id="In-Practice/2D-Game/Particles"><a href="/In-Practice/2D-Game/Particles" id="menu-item89">Particles </a></li><li id="In-Practice/2D-Game/Postprocessing"><a href="/In-Practice/2D-Game/Postprocessing" id="menu-item90">Postprocessing </a></li><li id="In-Practice/2D-Game/Powerups"><a href="/In-Practice/2D-Game/Powerups" id="menu-item91">Powerups </a></li><li id="In-Practice/2D-Game/Audio"><a href="/In-Practice/2D-Game/Audio" id="menu-item94">Audio </a></li><li id="In-Practice/2D-Game/Render-text"><a href="/In-Practice/2D-Game/Render-text" id="menu-item92">Render text </a></li><li id="In-Practice/2D-Game/Final-thoughts"><a href="/In-Practice/2D-Game/Final-thoughts" id="menu-item93">Final thoughts </a></li></ol></li></ol></li><li id="Guest-Articles"><span class="closed" id="menu-item125">Guest Articles </span><ol id="menu-items-of125" style="display:none;"><li id="Guest-Articles/How-to-publish"><a href="/Guest-Articles/How-to-publish" id="menu-item126">How to publish </a></li><li id="Guest-Articles/2020"><span class="closed" id="menu-item128">2020 </span><ol id="menu-items-of128" style="display:none;"><li id="Guest-Articles/2020/OIT"><span class="closed" id="menu-item129">OIT </span><ol id="menu-items-of129" style="display:none;"><li id="Guest-Articles/2020/OIT/Introduction"><a href="/Guest-Articles/2020/OIT/Introduction" id="menu-item130">Introduction </a></li><li id="Guest-Articles/2020/OIT/Weighted-Blended"><a href="/Guest-Articles/2020/OIT/Weighted-Blended" id="menu-item132">Weighted Blended </a></li></ol></li><li id="Guest-Articles/2020/Skeletal-Animation"><a href="/Guest-Articles/2020/Skeletal-Animation" id="menu-item131">Skeletal Animation </a></li></ol></li><li id="Guest-Articles/2021"><span class="closed" id="menu-item133">2021 </span><ol id="menu-items-of133" style="display:none;"><li id="Guest-Articles/2021/CSM"><a href="/Guest-Articles/2021/CSM" id="menu-item137">CSM </a></li><li id="Guest-Articles/2021/Scene"><span class="closed" id="menu-item134">Scene </span><ol id="menu-items-of134" style="display:none;"><li id="Guest-Articles/2021/Scene/Scene-Graph"><a href="/Guest-Articles/2021/Scene/Scene-Graph" id="menu-item135">Scene Graph </a></li><li id="Guest-Articles/2021/Scene/Frustum-Culling"><a href="/Guest-Articles/2021/Scene/Frustum-Culling" id="menu-item136">Frustum Culling </a></li></ol></li><li id="Guest-Articles/2021/Tessellation"><span class="closed" id="menu-item138">Tessellation </span><ol id="menu-items-of138" style="display:none;"><li id="Guest-Articles/2021/Tessellation/Height-map"><a href="/Guest-Articles/2021/Tessellation/Height-map" id="menu-item139">Height map </a></li><li id="Guest-Articles/2021/Tessellation/Tessellation"><a href="/Guest-Articles/2021/Tessellation/Tessellation" id="menu-item140">Tessellation </a></li></ol></li><li id="Guest-Articles/2021/DSA"><a href="/Guest-Articles/2021/DSA" id="menu-item141">DSA </a></li></ol></li><li id="Guest-Articles/2022"><span class="closed" id="menu-item142">2022 </span><ol id="menu-items-of142" style="display:none;"><li id="Guest-Articles/2022/Compute-Shaders"><span class="closed" id="menu-item143">Compute Shaders </span><ol id="menu-items-of143" style="display:none;"><li id="Guest-Articles/2022/Compute-Shaders/Introduction"><a href="/Guest-Articles/2022/Compute-Shaders/Introduction" id="menu-item144">Introduction </a></li></ol></li><li id="Guest-Articles/2022/Phys.-Based-Bloom"><a href="/Guest-Articles/2022/Phys.-Based-Bloom" id="menu-item145">Phys. Based Bloom </a></li><li id="Guest-Articles/2022/Area-Lights"><a href="/Guest-Articles/2022/Area-Lights" id="menu-item146">Area Lights </a></li></ol></li></ol></li><li id="Code-repository"><a href="/Code-repository" id="menu-item99">Code repository </a></li><li id="Translations"><a href="/Translations" id="menu-item119">Translations </a></li><li id="Privacy"><a href="/Privacy" id="menu-item147">Privacy </a></li><li id="About"><a href="/About" id="menu-item2">About </a></li></ol> <div id="menu_book">
+<a href="https://geni.us/learnopengl" target="_blank"><img class="clean" src="/book/below_menu.png"/></a>
+</div>
+<div id="donate">
+<a href="https://www.paypal.me/learnopengl/" target="_blank">
+<div id="donate_img"></div>
+<img src="/img/donate_button_hover.png" style="display: none"/>
+</a>
+</div>
+
+
+
+
+
+</div>
+<div id="content">
+<h1 data-blk="0" id="content-title">Rendering Sprites</h1>
+<h1 id="content-url" style="display:none;">In-Practice/2D-Game/Rendering-Sprites</h1>
+<p data-blk="1">
+  To bring some life to the currently black abyss of our game world, we will render sprites to fill the void. A <def>sprite</def> has many definitions, but it's effectively not much more than a 2D image used together with some data to position it in a larger world (e.g. position, rotation, and size). Basically, sprites are the render-able image/texture objects we use in a 2D game.
+</p>
+<p data-blk="2">
+  We can, just like we did in previous chapters, create a 2D shape out of vertex data, pass all data to the GPU, and transform it all by hand. However, in a larger application like this we rather have some abstractions on rendering 2D shapes. If we were to manually define these shapes and transformations for each object, it'll quickly get messy. 
+</p>
+<p data-blk="3">
+  In this chapter we'll define a rendering class that allows us to render a large amount of unique sprites with a minimal amount of code. This way, we're abstracting the gameplay code from the gritty OpenGL rendering code as is commonly done in larger projects. First, we have to set up a proper projection matrix though.
+</p>
+<h2 data-blk="4">2D projection matrix</h2>
+<p data-blk="5">
+  We know from the <a href="/Getting-started/Coordinate-Systems" target="_blank">coordinate systems</a> chapter that a projection matrix converts all view-space coordinates to clip-space (and then to normalized device) coordinates. By generating the appropriate projection matrix we can  work with different coordinates that are easier to work with, compared to directly specifying all coordinates as normalized device coordinates.  
+</p>
+<p data-blk="6">
+  We don't need any perspective applied to the coordinates, since the game is entirely in 2D, so an orthographic projection matrix would suit the rendering quite well. Because an orthographic projection matrix directly transforms all coordinates to normalized device coordinates, we can choose to specify the world coordinates as screen coordinates by defining the projection matrix as follows:
+</p>
+<pre><code>
+glm::mat4 projection = <function id="59">glm::ortho</function>(0.0f, 800.0f, 600.0f, 0.0f, -1.0f, 1.0f);  
+</code></pre>
+<p data-blk="7">
+  The first four arguments specify in order the left, right, bottom, and top part of the projection frustum. This projection matrix transforms all <code>x</code> coordinates between <code>0</code> and <code>800</code> to <code>-1</code> and <code>1</code>, and all <code>y</code> coordinates between <code>0</code> and <code>600</code> to <code>-1</code> and <code>1</code>. Here we specified that the top of the frustum has a <code>y</code> coordinate of <code>0</code>, while the bottom has a <code>y</code> coordinate of <code>600</code>. The result is that the top-left coordinate of the scene will be at (<code>0,0</code>) and the bottom-right part of the screen is at coordinate (<code>800,600</code>), just like screen coordinates; the world-space coordinates directly correspond to the resulting pixel coordinates.
+</p>
+<img alt="Orthographic projection in OpenGL" class="clean" src="/img/in-practice/breakout/projection.png"/>
+<p data-blk="8">
+  This allows us to specify all vertex coordinates equal to the pixel coordinates they end up in on the screen, which is rather intuitive for 2D games.
+</p>
+<h2 data-blk="9">Rendering sprites</h2>
+<p data-blk="10">
+  Rendering an actual sprite shouldn't be too complicated. We create a textured quad that we can transform with a model matrix, after which we project it using the previously defined orthographic projection matrix.
+</p>
+<note data-blk="11">
+  Since Breakout is a single-scene game, there is no need for a view/camera matrix. Using the projection matrix we can directly transform the world-space coordinates to normalized device coordinates.
+</note>
+<p data-blk="12">
+  To transform a sprite, we use the following vertex shader:
+</p>
+<pre><code>
+#version 330 core
+layout (location = 0) in vec4 vertex; // &lt;vec2 position, vec2 texCoords&gt;
+
+out vec2 TexCoords;
+
+uniform mat4 model;
+uniform mat4 projection;
+
+void main()
+{
+    TexCoords = vertex.zw;
+    gl_Position = projection * model * vec4(vertex.xy, 0.0, 1.0);
+}
+</code></pre>
+<p data-blk="13">
+  Note that we store both the position and texture-coordinate data in a single <fun>vec4</fun> variable. Because both the position and texture coordinates contain two floats, we can combine them in a single vertex attribute.
+</p>
+<p data-blk="14">
+  The fragment shader is relatively straightforward as well. We take a texture and a color vector that both affect the final color of the fragment. By having a uniform color vector, we can easily change the color of sprites from the game-code:
+</p>
+<pre><code>
+#version 330 core
+in vec2 TexCoords;
+out vec4 color;
+
+uniform sampler2D image;
+uniform vec3 spriteColor;
+
+void main()
+{    
+    color = vec4(spriteColor, 1.0) * texture(image, TexCoords);
+}  
+</code></pre>
+<p data-blk="15">
+  To make the rendering of sprites more organized, we define a <fun>SpriteRenderer</fun> class that is able to render a sprite with just a single function. Its definition is as follows:
+</p>
+<pre><code>
+class SpriteRenderer
+{
+    public:
+        SpriteRenderer(Shader &amp;shader);
+        ~SpriteRenderer();
+
+        void DrawSprite(Texture2D &amp;texture, glm::vec2 position, 
+            glm::vec2 size = glm::vec2(10.0f, 10.0f), float rotate = 0.0f, 
+            glm::vec3 color = glm::vec3(1.0f));
+    private:
+        Shader       shader; 
+        unsigned int quadVAO;
+
+        void initRenderData();
+};
+</code></pre>
+<p data-blk="16">
+  The <def>SpriteRenderer</def> class hosts a shader object, a single vertex array object, and a render and initialization function. Its constructor takes a shader object that it uses for all future rendering.
+</p>
+<h3 data-blk="17">Initialization</h3>
+<p data-blk="18">
+  First, let's delve into the <fun>initRenderData</fun> function that configures the <var>quadVAO</var>:
+</p>
+<pre><code>
+void SpriteRenderer::initRenderData()
+{
+    // configure VAO/VBO
+    unsigned int VBO;
+    float vertices[] = { 
+        // pos      // tex
+        0.0f, 1.0f, 0.0f, 1.0f,
+        1.0f, 0.0f, 1.0f, 0.0f,
+        0.0f, 0.0f, 0.0f, 0.0f, 
+    
+        0.0f, 1.0f, 0.0f, 1.0f,
+        1.0f, 1.0f, 1.0f, 1.0f,
+        1.0f, 0.0f, 1.0f, 0.0f
+    };
+
+    <function id="33">glGenVertexArrays</function>(1, &amp;this-&gt;quadVAO);
+    <function id="12">glGenBuffers</function>(1, &amp;VBO);
+    
+    <function id="32">glBindBuffer</function>(GL_ARRAY_BUFFER, VBO);
+    <function id="31">glBufferData</function>(GL_ARRAY_BUFFER, sizeof(vertices), vertices, GL_STATIC_DRAW);
+
+    <function id="27">glBindVertexArray</function>(this-&gt;quadVAO);
+    <function id="29"><function id="60">glEnable</function>VertexAttribArray</function>(0);
+    <function id="30">glVertexAttribPointer</function>(0, 4, GL_FLOAT, GL_FALSE, 4 * sizeof(float), (void*)0);
+    <function id="32">glBindBuffer</function>(GL_ARRAY_BUFFER, 0);  
+    <function id="27">glBindVertexArray</function>(0);
+}
+</code></pre>
+<p data-blk="19">
+  Here we first define a set of vertices with (<code>0,0</code>) being the top-left corner of the quad. This means that when we apply translation or scaling transformations on the quad, they're transformed from the top-left position of the quad. This is commonly accepted in 2D graphics and/or GUI systems where elements' positions correspond to the top-left corner of the elements.
+</p>
+<p data-blk="20">
+  Next we simply sent the vertices to the GPU and configure the vertex attributes, which in this case is a single vertex attribute. We only have to define a single VAO for the sprite renderer since all sprites share the same vertex data.
+</p>
+<h3 data-blk="21">Rendering</h3>
+<p data-blk="22">
+  Rendering sprites is not too difficult; we use the sprite renderer's shader, configure a model matrix, and set the relevant uniforms. What is important here is the order of transformations:
+</p>
+<pre><code>
+void SpriteRenderer::DrawSprite(Texture2D &amp;texture, glm::vec2 position, 
+  glm::vec2 size, float rotate, glm::vec3 color)
+{
+    // prepare transformations
+    this-&gt;shader.Use();
+    glm::mat4 model = glm::mat4(1.0f);
+    model = <function id="55">glm::translate</function>(model, glm::vec3(position, 0.0f));  
+
+    model = <function id="55">glm::translate</function>(model, glm::vec3(0.5f * size.x, 0.5f * size.y, 0.0f)); 
+    model = <function id="57">glm::rotate</function>(model, <function id="63">glm::radians</function>(rotate), glm::vec3(0.0f, 0.0f, 1.0f)); 
+    model = <function id="55">glm::translate</function>(model, glm::vec3(-0.5f * size.x, -0.5f * size.y, 0.0f));
+
+    model = <function id="56">glm::scale</function>(model, glm::vec3(size, 1.0f)); 
+  
+    this-&gt;shader.SetMatrix4("model", model);
+    this-&gt;shader.SetVector3f("spriteColor", color);
+  
+    <function id="49">glActiveTexture</function>(GL_TEXTURE0);
+    texture.Bind();
+
+    <function id="27">glBindVertexArray</function>(this-&gt;quadVAO);
+    <function id="1">glDrawArrays</function>(GL_TRIANGLES, 0, 6);
+    <function id="27">glBindVertexArray</function>(0);
+}  
+</code></pre>
+<p data-blk="23">
+  When trying to position objects somewhere in a scene with rotation and scaling transformations, it is advised to first scale, then rotate, and finally translate the object. Because multiplying matrices occurs from right to left, we transform the matrix in reverse order: translate, rotate, and then scale. 
+</p>
+<p data-blk="24">
+  The rotation transformation may still seem a bit daunting. We know from the <a href="/Getting-started/Transformations" target="_blank">transformations</a> chapter that rotations always revolve around the origin (<code>0,0</code>). Because we specified the quad's vertices with (<code>0,0</code>) as the top-left coordinate, all rotations will rotate around this point of (<code>0,0</code>). The <def>origin of rotation</def> is at the top-left of the quad, which produces undesirable results. What we want to do is move the origin of rotation to the center of the quad so the quad neatly rotates around this origin, instead of rotating around the top-left of the quad. We solve this by translating the quad by half its size first, so its center is at coordinate (<code>0,0</code>) before rotating.
+</p>
+<img alt="Properly rotating at the center of origin of the quad" class="clean" src="/img/in-practice/breakout/rotation-origin.png"/>
+<p data-blk="25">
+  Since we first scale the quad, we have to take the size of the sprite into account when translating to the sprite's center, which is why we multiply with the sprite's <var>size</var> vector. Once the rotation transformation is applied, we reverse the previous translation.
+</p>
+<p data-blk="26">
+  Combining all these transformations, we can position, scale, and rotate each sprite in any way we like. Below you can find the complete source code of the sprite renderer:
+</p>
+<ul>
+<li data-blk="27"><strong>SpriteRenderer</strong>: <a href="/code_viewer_gh.php?code=src/7.in_practice/3.2d_game/0.full_source/sprite_renderer.h" target="_blank">header</a>, <a href="/code_viewer_gh.php?code=src/7.in_practice/3.2d_game/0.full_source/sprite_renderer.cpp" target="_blank">code</a> </li>
+</ul>
+<h2 data-blk="28">Hello sprite</h2>
+<p data-blk="29">
+  With the <fun>SpriteRenderer</fun> class we finally have the ability to render actual images to the screen! Let's initialize one within the game code and load our favorite <a href="/img/textures/awesomeface.png" target="_blank">texture</a> while we're at it:
+</p>
+<pre><code>
+SpriteRenderer  *Renderer;
+  
+void Game::Init()
+{
+    // load shaders
+    ResourceManager::LoadShader("shaders/sprite.vs", "shaders/sprite.frag", nullptr, "sprite");
+    // configure shaders
+    glm::mat4 projection = <function id="59">glm::ortho</function>(0.0f, static_cast&lt;float&gt;(this-&gt;Width), 
+        static_cast&lt;float&gt;(this-&gt;Height), 0.0f, -1.0f, 1.0f);
+    ResourceManager::GetShader("sprite").Use().SetInteger("image", 0);
+    ResourceManager::GetShader("sprite").SetMatrix4("projection", projection);
+    // set render-specific controls
+    Renderer = new SpriteRenderer(ResourceManager::GetShader("sprite"));
+    // load textures
+    ResourceManager::LoadTexture("textures/awesomeface.png", true, "face");
+}
+</code></pre>
+<p data-blk="30">
+  Then within the render function we can render our beloved mascot to see if everything works as it should:
+</p>
+<pre><code>
+void Game::Render()
+{
+    Renderer-&gt;DrawSprite(ResourceManager::GetTexture("face"), 
+        glm::vec2(200.0f, 200.0f), glm::vec2(300.0f, 400.0f), 45.0f, glm::vec3(0.0f, 1.0f, 0.0f));
+}  
+</code></pre>
+<p data-blk="31">
+  Here we position the sprite somewhat close to the center of the screen with its height being slightly larger than its width. We also rotate it by 45 degrees and give it a green color. Note that the position we give the sprite equals the top-left vertex of the sprite's quad.
+</p>
+<p data-blk="32">
+  If you did everything right you should get the following output:
+</p>
+<img alt="Image of a rendered sprite using our custom-made OpenGL's SpriteRenderer class" class="clean" src="/img/in-practice/breakout/rendering-sprites.png"/>
+<p data-blk="33">
+  You can find the updated game class's source code <a href="/code_viewer_gh.php?code=src/7.in_practice/3.2d_game/0.full_source/progress/3.game.cpp" target="_blank">here</a>.
+</p>
+<p data-blk="34">
+  Now that we got the render systems working, we can put it to good use in the <a href="/In-Practice/2D-Game/Levels" target="_blank">next</a> chapter where  we'll work on building the game's levels.
+</p> </div>
+<div id="hover">
+        HI
+    </div>
+<!-- 728x90/320x50 sticky footer -->
+
+</div> <!-- container div -->
+</div> <!-- super container div -->
+</body>
+</html>

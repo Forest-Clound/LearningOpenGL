@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>LearnOpenGL - Levels</title> <!--<title>Learn OpenGL, extensive tutorial resource for learning Modern OpenGL</title>-->
+<link href="/favicon.ico" rel="shortcut icon" type="image/ico"/>
+<meta content="Learn OpenGL . com provides good and clear modern 3.3+ OpenGL tutorials with clear examples. A great resource to learn modern OpenGL aimed at beginners." name="description"/>
+<meta content="!" name="fragment"/>
+
+<script>
+</script>
+<!--<script async='async' src='https://www.googletagservices.com/tag/js/gpt.js'></script>-->
+<script>
+</script>
+
+
+
+<script>
+        window.ezstandalone = window.ezstandalone || {};
+        ezstandalone.cmd = ezstandalone.cmd || [];
+    </script>
+<!--<script async src="https://media.ethicalads.io/media/client/ethicalads.min.js"></script>-->
+
+<script src="/js/jquery-1.11.0.min.js"></script>
+<script src="/js/hoverintent.js"></script>
+<link href="/layout.css" rel="stylesheet" type="text/css"/>
+<link href="/js/styles/obsidian.css" rel="stylesheet" type="text/css"/>
+<script src="/js/highlight.pack.js"></script>
+<script src="/js/functions.js"></script>
+<script src="/js/mathjax/MathJax.js?config=TeX-AMS_HTML" type="text/javascript"></script>
+<script>
+    // Has to be loaded last due to content bug 
+    MathJax.Hub.Config({
+        TeX: { equationNumbers: { autoNumber: "AMS" } }
+    });
+    </script>
+<script>hljs.initHighlightingOnLoad();</script>
+
+<link href="/lang/lang.css" rel="stylesheet"/><script defer="True" src="/lang/lang.js"></script></head>
+<body data-page="In-Practice/2D-Game/Levels">
+<a href="/">
+<div id="header">
+</div>
+</a>
+<div id="supercontainer">
+<!-- 728x90/320x50 -->
+
+
+<div id="container">
+<div id="loading"></div>
+<script> 
+$(document).ready(function() {
+$('#menu-item4').mousedown(function() { MenuClick(4, true) });
+$('#menu-item48').mousedown(function() { MenuClick(48, true) });
+$('#menu-item56').mousedown(function() { MenuClick(56, true) });
+$('#menu-item63').mousedown(function() { MenuClick(63, true) });
+$('#menu-item100').mousedown(function() { MenuClick(100, true) });
+$('#menu-item102').mousedown(function() { MenuClick(102, true) });
+$('#menu-item113').mousedown(function() { MenuClick(113, true) });
+$('#menu-item116').mousedown(function() { MenuClick(116, true) });
+$('#menu-item78').mousedown(function() { MenuClick(78, true) });
+$('#menu-item81').mousedown(function() { MenuClick(81, true) });
+$('#menu-item85').mousedown(function() { MenuClick(85, true) });
+$('#menu-item125').mousedown(function() { MenuClick(125, true) });
+$('#menu-item128').mousedown(function() { MenuClick(128, true) });
+$('#menu-item129').mousedown(function() { MenuClick(129, true) });
+$('#menu-item133').mousedown(function() { MenuClick(133, true) });
+$('#menu-item134').mousedown(function() { MenuClick(134, true) });
+$('#menu-item138').mousedown(function() { MenuClick(138, true) });
+$('#menu-item142').mousedown(function() { MenuClick(142, true) });
+$('#menu-item143').mousedown(function() { MenuClick(143, true) });
+}); 
+</script>
+<div id="nav">
+<div id="social">
+<a href="https://github.com/JoeyDeVries/LearnOpenGL" target="_blank">
+<img class="social_ico" src="/img/github.png"/>
+</a>
+<a href="https://twitter.com/JoeyDeVriez" target="_blank">
+<img class="social_ico" src="/img/twitter.png"/>
+</a>
+</div>
+<img src="/img/nav-button_bottom-arrow.png" style="display: none"/><ol><li id="Introduction"><a href="/Introduction" id="menu-item1">Introduction </a></li><li id="Getting-started"><span class="closed" id="menu-item4">Getting started </span><ol id="menu-items-of4" style="display:none;"><li id="Getting-started/OpenGL"><a href="/Getting-started/OpenGL" id="menu-item49">OpenGL </a></li><li id="Getting-started/Creating-a-window"><a href="/Getting-started/Creating-a-window" id="menu-item5">Creating a window </a></li><li id="Getting-started/Hello-Window"><a href="/Getting-started/Hello-Window" id="menu-item6">Hello Window </a></li><li id="Getting-started/Hello-Triangle"><a href="/Getting-started/Hello-Triangle" id="menu-item38">Hello Triangle </a></li><li id="Getting-started/Shaders"><a href="/Getting-started/Shaders" id="menu-item39">Shaders </a></li><li id="Getting-started/Textures"><a href="/Getting-started/Textures" id="menu-item40">Textures </a></li><li id="Getting-started/Transformations"><a href="/Getting-started/Transformations" id="menu-item43">Transformations </a></li><li id="Getting-started/Coordinate-Systems"><a href="/Getting-started/Coordinate-Systems" id="menu-item44">Coordinate Systems </a></li><li id="Getting-started/Camera"><a href="/Getting-started/Camera" id="menu-item47">Camera </a></li><li id="Getting-started/Review"><a href="/Getting-started/Review" id="menu-item50">Review </a></li></ol></li><li id="Lighting"><span class="closed" id="menu-item48">Lighting </span><ol id="menu-items-of48" style="display:none;"><li id="Lighting/Colors"><a href="/Lighting/Colors" id="menu-item51">Colors </a></li><li id="Lighting/Basic-Lighting"><a href="/Lighting/Basic-Lighting" id="menu-item52">Basic Lighting </a></li><li id="Lighting/Materials"><a href="/Lighting/Materials" id="menu-item53">Materials </a></li><li id="Lighting/Lighting-maps"><a href="/Lighting/Lighting-maps" id="menu-item54">Lighting maps </a></li><li id="Lighting/Light-casters"><a href="/Lighting/Light-casters" id="menu-item55">Light casters </a></li><li id="Lighting/Multiple-lights"><a href="/Lighting/Multiple-lights" id="menu-item58">Multiple lights </a></li><li id="Lighting/Review"><a href="/Lighting/Review" id="menu-item57">Review </a></li></ol></li><li id="Model-Loading"><span class="closed" id="menu-item56">Model Loading </span><ol id="menu-items-of56" style="display:none;"><li id="Model-Loading/Assimp"><a href="/Model-Loading/Assimp" id="menu-item59">Assimp </a></li><li id="Model-Loading/Mesh"><a href="/Model-Loading/Mesh" id="menu-item60">Mesh </a></li><li id="Model-Loading/Model"><a href="/Model-Loading/Model" id="menu-item61">Model </a></li></ol></li><li id="Advanced-OpenGL"><span class="closed" id="menu-item63">Advanced OpenGL </span><ol id="menu-items-of63" style="display:none;"><li id="Advanced-OpenGL/Depth-testing"><a href="/Advanced-OpenGL/Depth-testing" id="menu-item72">Depth testing </a></li><li id="Advanced-OpenGL/Stencil-testing"><a href="/Advanced-OpenGL/Stencil-testing" id="menu-item73">Stencil testing </a></li><li id="Advanced-OpenGL/Blending"><a href="/Advanced-OpenGL/Blending" id="menu-item74">Blending </a></li><li id="Advanced-OpenGL/Face-culling"><a href="/Advanced-OpenGL/Face-culling" id="menu-item77">Face culling </a></li><li id="Advanced-OpenGL/Framebuffers"><a href="/Advanced-OpenGL/Framebuffers" id="menu-item65">Framebuffers </a></li><li id="Advanced-OpenGL/Cubemaps"><a href="/Advanced-OpenGL/Cubemaps" id="menu-item66">Cubemaps </a></li><li id="Advanced-OpenGL/Advanced-Data"><a href="/Advanced-OpenGL/Advanced-Data" id="menu-item69">Advanced Data </a></li><li id="Advanced-OpenGL/Advanced-GLSL"><a href="/Advanced-OpenGL/Advanced-GLSL" id="menu-item67">Advanced GLSL </a></li><li id="Advanced-OpenGL/Geometry-Shader"><a href="/Advanced-OpenGL/Geometry-Shader" id="menu-item68">Geometry Shader </a></li><li id="Advanced-OpenGL/Instancing"><a href="/Advanced-OpenGL/Instancing" id="menu-item70">Instancing </a></li><li id="Advanced-OpenGL/Anti-Aliasing"><a href="/Advanced-OpenGL/Anti-Aliasing" id="menu-item75">Anti Aliasing </a></li></ol></li><li id="Advanced-Lighting"><span class="closed" id="menu-item100">Advanced Lighting </span><ol id="menu-items-of100" style="display:none;"><li id="Advanced-Lighting/Advanced-Lighting"><a href="/Advanced-Lighting/Advanced-Lighting" id="menu-item101">Advanced Lighting </a></li><li id="Advanced-Lighting/Gamma-Correction"><a href="/Advanced-Lighting/Gamma-Correction" id="menu-item110">Gamma Correction </a></li><li id="Advanced-Lighting/Shadows"><span class="closed" id="menu-item102">Shadows </span><ol id="menu-items-of102" style="display:none;"><li id="Advanced-Lighting/Shadows/Shadow-Mapping"><a href="/Advanced-Lighting/Shadows/Shadow-Mapping" id="menu-item103">Shadow Mapping </a></li><li id="Advanced-Lighting/Shadows/Point-Shadows"><a href="/Advanced-Lighting/Shadows/Point-Shadows" id="menu-item104">Point Shadows </a></li></ol></li><li id="Advanced-Lighting/Normal-Mapping"><a href="/Advanced-Lighting/Normal-Mapping" id="menu-item106">Normal Mapping </a></li><li id="Advanced-Lighting/Parallax-Mapping"><a href="/Advanced-Lighting/Parallax-Mapping" id="menu-item107">Parallax Mapping </a></li><li id="Advanced-Lighting/HDR"><a href="/Advanced-Lighting/HDR" id="menu-item111">HDR </a></li><li id="Advanced-Lighting/Bloom"><a href="/Advanced-Lighting/Bloom" id="menu-item112">Bloom </a></li><li id="Advanced-Lighting/Deferred-Shading"><a href="/Advanced-Lighting/Deferred-Shading" id="menu-item108">Deferred Shading </a></li><li id="Advanced-Lighting/SSAO"><a href="/Advanced-Lighting/SSAO" id="menu-item109">SSAO </a></li></ol></li><li id="PBR"><span class="closed" id="menu-item113">PBR </span><ol id="menu-items-of113" style="display:none;"><li id="PBR/Theory"><a href="/PBR/Theory" id="menu-item114">Theory </a></li><li id="PBR/Lighting"><a href="/PBR/Lighting" id="menu-item115">Lighting </a></li><li id="PBR/IBL"><span class="closed" id="menu-item116">IBL </span><ol id="menu-items-of116" style="display:none;"><li id="PBR/IBL/Diffuse-irradiance"><a href="/PBR/IBL/Diffuse-irradiance" id="menu-item117">Diffuse irradiance </a></li><li id="PBR/IBL/Specular-IBL"><a href="/PBR/IBL/Specular-IBL" id="menu-item118">Specular IBL </a></li></ol></li></ol></li><li id="In-Practice"><span class="closed" id="menu-item78">In Practice </span><ol id="menu-items-of78" style="display:none;"><li id="In-Practice/Debugging"><a href="/In-Practice/Debugging" id="menu-item79">Debugging </a></li><li id="In-Practice/Text-Rendering"><a href="/In-Practice/Text-Rendering" id="menu-item80">Text Rendering </a></li><li id="In-Practice/2D-Game"><span class="closed" id="menu-item81">2D Game </span><ol id="menu-items-of81" style="display:none;"><li id="In-Practice/2D-Game/Breakout"><a href="/In-Practice/2D-Game/Breakout" id="menu-item82">Breakout </a></li><li id="In-Practice/2D-Game/Setting-up"><a href="/In-Practice/2D-Game/Setting-up" id="menu-item88">Setting up </a></li><li id="In-Practice/2D-Game/Rendering-Sprites"><a href="/In-Practice/2D-Game/Rendering-Sprites" id="menu-item83">Rendering Sprites </a></li><li id="In-Practice/2D-Game/Levels"><a href="/In-Practice/2D-Game/Levels" id="menu-item84">Levels </a></li><li id="In-Practice/2D-Game/Collisions"><span class="closed" id="menu-item85">Collisions </span><ol id="menu-items-of85" style="display:none;"><li id="In-Practice/2D-Game/Collisions/Ball"><a href="/In-Practice/2D-Game/Collisions/Ball" id="menu-item95">Ball </a></li><li id="In-Practice/2D-Game/Collisions/Collision-detection"><a href="/In-Practice/2D-Game/Collisions/Collision-detection" id="menu-item96">Collision detection </a></li><li id="In-Practice/2D-Game/Collisions/Collision-resolution"><a href="/In-Practice/2D-Game/Collisions/Collision-resolution" id="menu-item97">Collision resolution </a></li></ol></li><li id="In-Practice/2D-Game/Particles"><a href="/In-Practice/2D-Game/Particles" id="menu-item89">Particles </a></li><li id="In-Practice/2D-Game/Postprocessing"><a href="/In-Practice/2D-Game/Postprocessing" id="menu-item90">Postprocessing </a></li><li id="In-Practice/2D-Game/Powerups"><a href="/In-Practice/2D-Game/Powerups" id="menu-item91">Powerups </a></li><li id="In-Practice/2D-Game/Audio"><a href="/In-Practice/2D-Game/Audio" id="menu-item94">Audio </a></li><li id="In-Practice/2D-Game/Render-text"><a href="/In-Practice/2D-Game/Render-text" id="menu-item92">Render text </a></li><li id="In-Practice/2D-Game/Final-thoughts"><a href="/In-Practice/2D-Game/Final-thoughts" id="menu-item93">Final thoughts </a></li></ol></li></ol></li><li id="Guest-Articles"><span class="closed" id="menu-item125">Guest Articles </span><ol id="menu-items-of125" style="display:none;"><li id="Guest-Articles/How-to-publish"><a href="/Guest-Articles/How-to-publish" id="menu-item126">How to publish </a></li><li id="Guest-Articles/2020"><span class="closed" id="menu-item128">2020 </span><ol id="menu-items-of128" style="display:none;"><li id="Guest-Articles/2020/OIT"><span class="closed" id="menu-item129">OIT </span><ol id="menu-items-of129" style="display:none;"><li id="Guest-Articles/2020/OIT/Introduction"><a href="/Guest-Articles/2020/OIT/Introduction" id="menu-item130">Introduction </a></li><li id="Guest-Articles/2020/OIT/Weighted-Blended"><a href="/Guest-Articles/2020/OIT/Weighted-Blended" id="menu-item132">Weighted Blended </a></li></ol></li><li id="Guest-Articles/2020/Skeletal-Animation"><a href="/Guest-Articles/2020/Skeletal-Animation" id="menu-item131">Skeletal Animation </a></li></ol></li><li id="Guest-Articles/2021"><span class="closed" id="menu-item133">2021 </span><ol id="menu-items-of133" style="display:none;"><li id="Guest-Articles/2021/CSM"><a href="/Guest-Articles/2021/CSM" id="menu-item137">CSM </a></li><li id="Guest-Articles/2021/Scene"><span class="closed" id="menu-item134">Scene </span><ol id="menu-items-of134" style="display:none;"><li id="Guest-Articles/2021/Scene/Scene-Graph"><a href="/Guest-Articles/2021/Scene/Scene-Graph" id="menu-item135">Scene Graph </a></li><li id="Guest-Articles/2021/Scene/Frustum-Culling"><a href="/Guest-Articles/2021/Scene/Frustum-Culling" id="menu-item136">Frustum Culling </a></li></ol></li><li id="Guest-Articles/2021/Tessellation"><span class="closed" id="menu-item138">Tessellation </span><ol id="menu-items-of138" style="display:none;"><li id="Guest-Articles/2021/Tessellation/Height-map"><a href="/Guest-Articles/2021/Tessellation/Height-map" id="menu-item139">Height map </a></li><li id="Guest-Articles/2021/Tessellation/Tessellation"><a href="/Guest-Articles/2021/Tessellation/Tessellation" id="menu-item140">Tessellation </a></li></ol></li><li id="Guest-Articles/2021/DSA"><a href="/Guest-Articles/2021/DSA" id="menu-item141">DSA </a></li></ol></li><li id="Guest-Articles/2022"><span class="closed" id="menu-item142">2022 </span><ol id="menu-items-of142" style="display:none;"><li id="Guest-Articles/2022/Compute-Shaders"><span class="closed" id="menu-item143">Compute Shaders </span><ol id="menu-items-of143" style="display:none;"><li id="Guest-Articles/2022/Compute-Shaders/Introduction"><a href="/Guest-Articles/2022/Compute-Shaders/Introduction" id="menu-item144">Introduction </a></li></ol></li><li id="Guest-Articles/2022/Phys.-Based-Bloom"><a href="/Guest-Articles/2022/Phys.-Based-Bloom" id="menu-item145">Phys. Based Bloom </a></li><li id="Guest-Articles/2022/Area-Lights"><a href="/Guest-Articles/2022/Area-Lights" id="menu-item146">Area Lights </a></li></ol></li></ol></li><li id="Code-repository"><a href="/Code-repository" id="menu-item99">Code repository </a></li><li id="Translations"><a href="/Translations" id="menu-item119">Translations </a></li><li id="Privacy"><a href="/Privacy" id="menu-item147">Privacy </a></li><li id="About"><a href="/About" id="menu-item2">About </a></li></ol> <div id="menu_book">
+<a href="https://geni.us/learnopengl" target="_blank"><img class="clean" src="/book/below_menu.png"/></a>
+</div>
+<div id="donate">
+<a href="https://www.paypal.me/learnopengl/" target="_blank">
+<div id="donate_img"></div>
+<img src="/img/donate_button_hover.png" style="display: none"/>
+</a>
+</div>
+
+
+
+
+
+</div>
+<div id="content">
+<h1 data-blk="0" id="content-title">Levels</h1>
+<h1 id="content-url" style="display:none;">In-Practice/2D-Game/Levels</h1>
+<p data-blk="1">
+  Breakout is unfortunately not just about a single happy green face, but contains complete levels with a lot of playfully colored bricks. We want these levels to be configurable such that they can support any number of rows and/or columns, we want the levels to have solid bricks (that cannot be destroyed), we want the levels to support multiple brick colors, and we want them to be stored externally in (text) files.
+</p>
+<p data-blk="2">
+  In this chapter we'll briefly walk through the code of a game level object that is used to manage a large amount of bricks. We first have to define what an actual <def>brick</def> is though.
+</p>
+<p data-blk="3">
+  We create a component called a <def>game object</def> that acts as the base representation of an object inside the game. Such a game object holds state data like its position, size, and velocity. It holds a color, a rotation component, whether it is solid and/or destroyed, and it also stores a <fun>Texture2D</fun> variable as its sprite. 
+</p>
+<p data-blk="4">
+  Each object in the game is represented as a <fun>GameObject</fun> or a derivative of this class. You can find the code of the <fun>GameObject</fun> class below:
+</p>
+<ul>
+<li data-blk="5"><strong>GameObject</strong>: <a href="/code_viewer_gh.php?code=src/7.in_practice/3.2d_game/0.full_source/game_object.h" target="_blank">header</a>, <a href="/code_viewer_gh.php?code=src/7.in_practice/3.2d_game/0.full_source/game_object.cpp" target="_blank">code</a> </li>
+</ul>
+<p data-blk="6">
+  A level in Breakout consists entirely of bricks so we can represent a level by exactly that: a collection of bricks. Because a brick requires the same state as a game object, we're going to represent each brick of the level as a <fun>GameObject</fun>. The declaration of the <fun>GameLevel</fun> class then looks as follows:
+</p>
+<pre><code>
+class GameLevel
+{
+public:
+    // level state
+    std::vector&lt;GameObject&gt; Bricks;
+    // constructor
+    GameLevel() { }
+    // loads level from file
+    void Load(const char *file, unsigned int levelWidth, unsigned int levelHeight);
+    // render level
+    void Draw(SpriteRenderer &amp;renderer);
+    // check if the level is completed (all non-solid tiles are destroyed)
+    bool IsCompleted();
+private:
+    // initialize level from tile data
+    void init(std::vector&lt;std::vector&lt;unsigned int&gt;&gt; tileData, 
+              unsigned int levelWidth, unsigned int levelHeight);
+};  
+</code></pre>
+<p data-blk="7">
+  Since a level is loaded from an external (text) file, we need to propose some kind of level structure. Here is an example of what a game level may look like in a text file:
+</p>
+<pre><code>
+1 1 1 1 1 1 
+2 2 0 0 2 2
+3 3 4 4 3 3
+</code></pre>
+<p data-blk="8">
+  A level is stored in a matrix-like structure where each number represents a type of brick, each one separated by a space. Within the level code we can then assign what each number represents. We have chosen the following representation:
+</p>
+<ul>
+<li data-blk="9">A number of 0: no brick, an empty space within the level.</li>
+<li data-blk="10">A number of 1: a solid brick, a brick that cannot be destroyed.</li>
+<li data-blk="11">A number higher than 1: a destroyable brick; each subsequent number only differs in color.</li>
+</ul>
+<p data-blk="12">
+  The example level listed above would, after being processed by <fun>GameLevel</fun>, look like this:
+</p>
+<img alt="Example of a level using the Breakout GameLevel class" class="clean" src="/img/in-practice/breakout/levels-example.png"/>
+<p data-blk="13">
+  The <fun>GameLevel</fun> class uses two functions to generate a level from file. It first loads all the numbers in a two-dimensional vector within its <fun>Load</fun> function that then processes these numbers (to create all game objects) in its <fun>init</fun> function.
+</p>
+<pre><code>
+void GameLevel::Load(const char *file, unsigned int levelWidth, unsigned int levelHeight)
+{
+    // clear old data
+    this-&gt;Bricks.clear();
+    // load from file
+    unsigned int tileCode;
+    GameLevel level;
+    std::string line;
+    std::ifstream fstream(file);
+    std::vector&lt;std::vector&lt;unsigned int&gt;&gt; tileData;
+    if (fstream)
+    {
+        while (std::getline(fstream, line)) // read each line from level file
+        {
+            std::istringstream sstream(line);
+            std::vector&lt;unsigned int&gt; row;
+            while (sstream &gt;&gt; tileCode) // read each word separated by spaces
+                row.push_back(tileCode);
+            tileData.push_back(row);
+        }
+        if (tileData.size() &gt; 0)
+            this-&gt;init(tileData, levelWidth, levelHeight);
+    }
+} 
+</code></pre>
+<p data-blk="14">
+  The loaded <var>tileData</var> is then passed to the game level's <fun>init</fun> function:
+</p>
+<pre><code>
+void GameLevel::init(std::vector&lt;std::vector&lt;unsigned int&gt;&gt; tileData, 
+                     unsigned int lvlWidth, unsigned int lvlHeight)
+{
+    // calculate dimensions
+    unsigned int height = tileData.size();
+    unsigned int width  = tileData[0].size();
+    float unit_width    = lvlWidth / static_cast&lt;float&gt;(width);
+    float unit_height   = lvlHeight / height;
+    // initialize level tiles based on tileData		
+    for (unsigned int y = 0; y &lt; height; ++y)
+    {
+        for (unsigned int x = 0; x &lt; width; ++x)
+        {
+            // check block type from level data (2D level array)
+            if (tileData[y][x] == 1) // solid
+            {
+                glm::vec2 pos(unit_width * x, unit_height * y);
+                glm::vec2 size(unit_width, unit_height);
+                GameObject obj(pos, size, 
+                    ResourceManager::GetTexture("block_solid"), 
+                    glm::vec3(0.8f, 0.8f, 0.7f)
+                );
+                obj.IsSolid = true;
+                this-&gt;Bricks.push_back(obj);
+            }
+            else if (tileData[y][x] &gt; 1)	
+            {
+                glm::vec3 color = glm::vec3(1.0f); // original: white
+                if (tileData[y][x] == 2)
+                    color = glm::vec3(0.2f, 0.6f, 1.0f);
+                else if (tileData[y][x] == 3)
+                    color = glm::vec3(0.0f, 0.7f, 0.0f);
+                else if (tileData[y][x] == 4)
+                    color = glm::vec3(0.8f, 0.8f, 0.4f);
+                else if (tileData[y][x] == 5)
+                    color = glm::vec3(1.0f, 0.5f, 0.0f);
+
+                glm::vec2 pos(unit_width * x, unit_height * y);
+                glm::vec2 size(unit_width, unit_height);
+                this-&gt;Bricks.push_back(
+                    GameObject(pos, size, ResourceManager::GetTexture("block"), color)
+                );
+            }
+        }
+    }  
+}
+</code></pre>
+<p data-blk="15">
+  The <fun>init</fun> function iterates through each of the loaded numbers and adds a <fun>GameObject</fun> to the level's <var>Bricks</var> vector based on the processed number. The size of each brick is automatically calculated (<var>unit_width</var> and <var>unit_height</var>) based on the total number of bricks so that each brick perfectly fits within the screen bounds. 
+</p>
+<p data-blk="16">
+  Here we load the game objects with two new textures, a <a href="/img/in-practice/breakout/textures/block.png" target="_blank">block</a> texture and a <a href="/img/in-practice/breakout/textures/block_solid.png" target="_blank">solid block</a> texture.
+</p>
+<img alt="Image of two types of block textures" src="/img/in-practice/breakout/block-textures.png"/>
+<p data-blk="17">
+  A nice little trick here is that these textures are completely in gray-scale. The effect is that we can neatly manipulate their colors within the game-code by multiplying their grayscale colors with a defined color vector; exactly as we did within the <fun>SpriteRenderer</fun>. This way, customizing the appearance of their colors doesn't look too weird or unbalanced.
+</p>
+<p data-blk="18">
+  The <fun>GameLevel</fun> class also houses a few other functions, like rendering all non-destroyed bricks, or validating if all non-solid bricks are destroyed. You can find the source code of the <fun>GameLevel</fun> class below:
+</p>
+<ul>
+<li data-blk="19"><strong>GameLevel</strong>: <a href="/code_viewer_gh.php?code=src/7.in_practice/3.2d_game/0.full_source/game_level.h" target="_blank">header</a>, <a href="/code_viewer_gh.php?code=src/7.in_practice/3.2d_game/0.full_source/game_level.cpp" target="_blank">code</a> </li>
+</ul>
+<p data-blk="20">
+  The game level class gives us a lot of flexibility since any amount of rows and columns are supported and a user could easily create his/her own levels by modifying the level files. 
+</p>
+<h2 data-blk="21">Within the game</h2>
+<p data-blk="22">
+  We would like to support multiple levels in the Breakout game so we'll have to extend the game class a little by adding a vector that holds variables of type <fun>GameLevel</fun>. We'll also store the currently active level while we're at it:
+</p>
+<pre><code>
+class Game
+{
+    [...]
+    std::vector&lt;GameLevel&gt; Levels;
+    unsigned int           Level;
+    [...]  
+};
+</code></pre>
+<p data-blk="23">
+  This series' version of the Breakout game features a total of 4 levels:
+</p>
+<ul>
+<li data-blk="24"><a href="/code_viewer_gh.php?code=src/7.in_practice/3.2d_game/0.full_source/levels/one.lvl" target="_blank">Standard</a></li>
+<li data-blk="25"><a href="/code_viewer_gh.php?code=src/7.in_practice/3.2d_game/0.full_source/levels/two.lvl" target="_blank">A few small gaps</a></li>
+<li data-blk="26"><a href="/code_viewer_gh.php?code=src/7.in_practice/3.2d_game/0.full_source/levels/three.lvl" target="_blank">Space invader</a></li>
+<li data-blk="27"><a href="/code_viewer_gh.php?code=src/7.in_practice/3.2d_game/0.full_source/levels/four.lvl" target="_blank">Bounce galore</a></li>
+</ul>
+<p data-blk="28">
+  Each of the textures and levels are then initialized within the game class's <fun>Init</fun> function:
+</p>
+<pre><code>
+void Game::Init()
+{
+    [...]
+    // load textures
+    ResourceManager::LoadTexture("textures/background.jpg", false, "background");
+    ResourceManager::LoadTexture("textures/awesomeface.png", true, "face");
+    ResourceManager::LoadTexture("textures/block.png", false, "block");
+    ResourceManager::LoadTexture("textures/block_solid.png", false, "block_solid");
+    // load levels
+    GameLevel one; one.Load("levels/one.lvl", this-&gt;Width, this-&gt;Height / 2);
+    GameLevel two; two.Load("levels/two.lvl", this-&gt;Width, this-&gt;Height / 2);
+    GameLevel three; three.Load("levels/three.lvl", this-&gt;Width, this-&gt;Height / 2);
+    GameLevel four; four.Load("levels/four.lvl", this-&gt;Width, this-&gt;Height / 2);
+    this-&gt;Levels.push_back(one);
+    this-&gt;Levels.push_back(two);
+    this-&gt;Levels.push_back(three);
+    this-&gt;Levels.push_back(four);
+    this-&gt;Level = 0;
+}  
+</code></pre>
+<p data-blk="29">
+  Now all that is left to do, is actually render the level. We accomplish this by calling the currently active level's <fun>Draw</fun> function that in turn calls each <fun>GameObject</fun>'s <fun>Draw</fun> function using the given sprite renderer. Next to the level, we'll also render the scene with a nice <a href="/img/in-practice/breakout/textures/background.jpg" target="_blank">background image</a> (courtesy of Tenha):
+</p>
+<pre><code>
+void Game::Render()
+{
+    if(this-&gt;State == GAME_ACTIVE)
+    {
+        // draw background
+        Renderer-&gt;DrawSprite(ResourceManager::GetTexture("background"), 
+            glm::vec2(0.0f, 0.0f), glm::vec2(this-&gt;Width, this-&gt;Height), 0.0f
+        );
+        // draw level
+        this-&gt;Levels[this-&gt;Level].Draw(*Renderer);
+    }
+}
+</code></pre>
+<p data-blk="30">
+  The result is then a nicely rendered level that really starts to make the game feel more alive:
+</p>
+<img alt="Level in OpenGL breakout" class="clean" src="/img/in-practice/breakout/levels.png"/>
+<h3 data-blk="31">The player paddle</h3>
+<p data-blk="32">
+  While we're at it, we may just as well introduce a paddle at the bottom of the scene that is controlled by the player. The paddle only allows for horizontal movement and whenever it touches any of the scene's edges, its movement should halt. For the player paddle we're going to use the <a href="/img/in-practice/breakout/textures/paddle.png" target="_blank">following</a> texture:
+</p>
+<img alt="Texture image if a paddle in OpenGL breakout" class="clean" src="/img/in-practice/breakout/textures/paddle.png" style="width:256px;height:auto;"/>
+<p data-blk="33">
+  A paddle object will have a position, a size, and a sprite texture, so it makes sense to define the paddle as a <fun>GameObject</fun> as well:
+</p>
+<pre><code>
+// Initial size of the player paddle
+const glm::vec2 PLAYER_SIZE(100.0f, 20.0f);
+// Initial velocity of the player paddle
+const float PLAYER_VELOCITY(500.0f);
+
+GameObject      *Player;
+  
+void Game::Init()
+{
+    [...]    
+    ResourceManager::LoadTexture("textures/paddle.png", true, "paddle");
+    [...]
+    glm::vec2 playerPos = glm::vec2(
+        this-&gt;Width / 2.0f - PLAYER_SIZE.x / 2.0f, 
+        this-&gt;Height - PLAYER_SIZE.y
+    );
+    Player = new GameObject(playerPos, PLAYER_SIZE, ResourceManager::GetTexture("paddle"));
+}
+</code></pre>
+<p data-blk="34">
+  Here we defined several constant values that define the paddle's size and speed. Within the Game's <fun>Init</fun> function we calculate the starting position of the paddle within the scene. We make sure the player paddle's center is aligned with the horizontal center of the scene.
+</p>
+<p data-blk="35">
+  With the player paddle initialized, we also need to add a statement to the Game's <fun>Render</fun> function:
+</p>
+<pre><code>
+Player-&gt;Draw(*Renderer);  
+</code></pre>
+<p data-blk="36">
+  If you'd start the game now, you would not only see the level, but also a fancy player paddle aligned to the bottom edge of the scene. As of now, it doesn't really do anything so we're going to delve into the Game's <fun>ProcessInput</fun> function to horizontally move the paddle whenever the user presses the <var>A</var> or <var>D</var> key:
+</p>
+<pre><code>
+void Game::ProcessInput(float dt)
+{
+    if (this-&gt;State == GAME_ACTIVE)
+    {
+        float velocity = PLAYER_VELOCITY * dt;
+        // move playerboard
+        if (this-&gt;Keys[GLFW_KEY_A])
+        {
+            if (Player-&gt;Position.x &gt;= 0.0f)
+                Player-&gt;Position.x -= velocity;
+        }
+        if (this-&gt;Keys[GLFW_KEY_D])
+        {
+            if (Player-&gt;Position.x &lt;= this-&gt;Width - Player-&gt;Size.x)
+                Player-&gt;Position.x += velocity;
+        }
+    }
+} 
+</code></pre>
+<p data-blk="37">
+  Here we move the player paddle either in the left or right direction based on which key the user pressed (note how we multiply the velocity with the <def>deltatime</def> variable). If the paddle's <code>x</code> value would be less than <code>0</code> it would've moved outside the left edge, so we only move the paddle to the left if the paddle's <code>x</code> value is higher than the left edge's <code>x</code> position (<code>0.0</code>). We do the same for when the paddle breaches the right edge, but we have to compare the right edge's position with the right edge of the paddle (subtract the paddle's width from the right edge's <code>x</code> position).
+</p>
+<p data-blk="38">
+  Now running the game gives us a player paddle that we can move all across the bottom edge:
+</p>
+<img alt="Image of OpenGL breakout now with player paddle" class="clean" src="/img/in-practice/breakout/levels-player.png"/>
+<p data-blk="39">
+  You can find the updated code of the Game class here:
+</p>
+<ul>
+<li data-blk="40"><strong>Game</strong>: <a href="/code_viewer_gh.php?code=src/7.in_practice/3.2d_game/0.full_source/progress/4.game.h" target="_blank">header</a>, <a href="/code_viewer_gh.php?code=src/7.in_practice/3.2d_game/0.full_source/progress/4.game.cpp" target="_blank">code</a> </li>
+</ul> </div>
+<div id="hover">
+        HI
+    </div>
+<!-- 728x90/320x50 sticky footer -->
+
+</div> <!-- container div -->
+</div> <!-- super container div -->
+</body>
+</html>

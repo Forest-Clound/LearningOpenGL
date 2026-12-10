@@ -1,0 +1,11 @@
+{
+ "blocks": {
+  "12": "<var>GL_REPEAT</var>：纹理的默认环绕方式，重复纹理图像。",
+  "13": "<var>GL_MIRRORED_REPEAT</var>：与 <var>GL_REPEAT</var> 类似，但每次重复时对图像做镜像。",
+  "14": "<var>GL_CLAMP_TO_EDGE</var>：将坐标约束在 <code>0</code> 到 <code>1</code> 之间。超出的坐标会被钳制到边缘，形成拉伸的边缘图案。",
+  "15": "<var>GL_CLAMP_TO_BORDER</var>：超出范围的坐标将使用用户指定的边框颜色。",
+  "33": "<var>GL_LINEAR_MIPMAP_NEAREST</var>：取最近的 mipmap 层级，并在该层级上使用线性插值进行采样。",
+  "36": "就像纹理过滤一样，我们可以使用 <fun><function id=\"15\">glTexParameter</function>i</fun> 将过滤方式设置为上述 4 种方法之一：",
+  "37": "一个常见的错误是把 mipmap 过滤选项设置为放大过滤。这不会有任何效果，因为 mipmap 主要用于纹理被缩小的情况：纹理放大并不使用 mipmap，为其设置 mipmap 过滤选项只会产生 OpenGL 的 <var>GL_INVALID_ENUM</var> 错误码。"
+ }
+}

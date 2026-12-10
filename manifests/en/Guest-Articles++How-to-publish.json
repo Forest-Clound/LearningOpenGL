@@ -1,0 +1,311 @@
+{
+ "path": "Guest-Articles/How-to-publish",
+ "blocks": [
+  {
+   "i": 0,
+   "tag": "h1",
+   "kind": "title",
+   "html": "How to publish"
+  },
+  {
+   "i": 1,
+   "tag": "p",
+   "kind": "text",
+   "html": "\nIf you'd like to write your own article and have it published on LearnOpenGL for everyone to read you can send over your article to me by <a href=\"mailto:joey.d.vries@gmail.com\">e-mail</a>. By having interested readers publish their own articles on LearnOpenGL I hope this website will be more than just an online book, but a more centralized knowledge platform for everything OpenGL.\n"
+  },
+  {
+   "i": 2,
+   "tag": "warning",
+   "kind": "note",
+   "html": "\n  I've been extremely busy lately and expect to be busy for a while so I'm closing off new submissions until I can reserve time for it again.\n"
+  },
+  {
+   "i": 3,
+   "tag": "p",
+   "kind": "text",
+   "html": "\nIf you'd like to publish an article you'll want to follow the following guidelines:\n"
+  },
+  {
+   "i": 4,
+   "tag": "li",
+   "kind": "li",
+   "html": "Article should be OpenGL related. Articles may be technical e.g. <em>How to use <function id=\"1\">glDrawArrays</function>Indirect and compute shaders to efficiently render large scenes</em>, or sementical e.g. <em>How I learned OpenGL in 30 days</em>."
+  },
+  {
+   "i": 5,
+   "tag": "li",
+   "kind": "li",
+   "html": "Article needs to have a positive impact on LearnOpenGL e.g. be educational, informative, inspirational."
+  },
+  {
+   "i": 6,
+   "tag": "li",
+   "kind": "li",
+   "html": "Article should be written in a style similar to LearnOpenGL: a more step-by-step approach to writing tutorials."
+  },
+  {
+   "i": 7,
+   "tag": "li",
+   "kind": "li",
+   "html": "When using shaders and/or a camera, make sure to use LearnOpenGL's shader and camera includes for consistency with all the other articles. Similarly, use GLFW and GLAD."
+  },
+  {
+   "i": 8,
+   "tag": "li",
+   "kind": "li",
+   "html": "Article should use HTML tags to organize its layout. There is a source page you can find <a href=\"/demo/example_page.txt\" target=\"_blank\">here</a> as an example (replace <code>.txt</code> extension with <code>.html</code> to view as HTML). Additionally, copy this <a href=\"/demo/layout.css\" target=\"_blank\">example CSS</a> file in the same folder to test with similar styling/layout."
+  },
+  {
+   "i": 9,
+   "tag": "li",
+   "kind": "li",
+   "html": "Add <code>target=\"_blank\"</code> to your URLs/links (see example page) so pages open in a new tab by default."
+  },
+  {
+   "i": 10,
+   "tag": "li",
+   "kind": "li",
+   "html": "When using the <code>&lt;</code> or <code>&gt;</code> symbol it may break the page as these are used for HTML tags. Use <b>&amp;lt;</b> and <b>&amp;gt;</b> instead. "
+  },
+  {
+   "i": 11,
+   "tag": "li",
+   "kind": "li",
+   "html": "Images/videos can be referenced by URL. If you'd like to use locally hosted images/videos, send them alongside your article and reference them as `/img/guest/&lt;year&gt;/&lt;your_article_name&gt;/&lt;image.png&gt;` with `&lt;your_article_name&gt;` in lowercase and seperated by underlines."
+  },
+  {
+   "i": 12,
+   "tag": "li",
+   "kind": "li",
+   "html": "Images should not be wider than 800px, height can be anything."
+  },
+  {
+   "i": 13,
+   "tag": "li",
+   "kind": "li",
+   "html": "When displaying code in your article, make sure to use spaces over tabs (4 spaces per tab)."
+  },
+  {
+   "i": 14,
+   "tag": "li",
+   "kind": "li",
+   "html": "If the article is technical, try to keep the code as self-contained (and as few files) as possible. And make the full source code available."
+  },
+  {
+   "i": 15,
+   "tag": "li",
+   "kind": "li",
+   "html": "It's perfectly fine to have your article be a series of articles e.g. <em>Terrain rendering tutorial part X/5</em>."
+  },
+  {
+   "i": 16,
+   "tag": "li",
+   "kind": "li",
+   "html": "When referencing original LearnOpenGL chapters, try to link to them and use the word <em>Chapter</em> over article/tutorial to keep that online 'book' feeling."
+  },
+  {
+   "i": 17,
+   "tag": "li",
+   "kind": "li",
+   "html": "Article should of course be technically and mathematically sound."
+  },
+  {
+   "i": 18,
+   "tag": "li",
+   "kind": "li",
+   "html": "Preferably keep the article name short so it fits in the sidebar :)"
+  },
+  {
+   "i": 19,
+   "tag": "li",
+   "kind": "li",
+   "html": "Check with me first before you start as someone else may already be working on the same topic or the topic doesn't match well."
+  },
+  {
+   "i": 20,
+   "tag": "li",
+   "kind": "li",
+   "html": "Code should follow the C++11 standard to keep things compatible for all readers."
+  },
+  {
+   "i": 21,
+   "tag": "p",
+   "kind": "text",
+   "html": "\nAs I intend to keep the quality-bar high, I'll be thorough in enforcing these restrictions. This means there's a good chance I'll reject your article, or return it with a significant amount of feedback. Nevertheless, if you followed the guidelines and generally make for an interesting article that adds something on top of the already existing content it's likely your article ends up on LearnOpenGL. \n"
+  },
+  {
+   "i": 22,
+   "tag": "p",
+   "kind": "text",
+   "html": "\nWhen you submit an article, please mention your full name, and a link to your website/blog if you'd like the additional exposure.\n"
+  },
+  {
+   "i": 23,
+   "tag": "h2",
+   "kind": "heading",
+   "html": "Topic suggestions"
+  },
+  {
+   "i": 24,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n  If you'd like to contribute but don't know what to write about, the following topics are a selection of highly requested topics: \n"
+  },
+  {
+   "i": 25,
+   "tag": "li",
+   "kind": "li",
+   "html": "Depth of Field"
+  },
+  {
+   "i": 26,
+   "tag": "li",
+   "kind": "li",
+   "html": "Motion Blur"
+  },
+  {
+   "i": 27,
+   "tag": "li",
+   "kind": "li",
+   "html": "Temporal AA"
+  },
+  {
+   "i": 28,
+   "tag": "li",
+   "kind": "li",
+   "html": "Compute Shaders"
+  },
+  {
+   "i": 29,
+   "tag": "li",
+   "kind": "li",
+   "html": "OpenGL 4+ features"
+  },
+  {
+   "i": 30,
+   "tag": "li",
+   "kind": "li",
+   "html": "Tesselation Shaders"
+  },
+  {
+   "i": 31,
+   "tag": "li",
+   "kind": "li",
+   "html": "Reflection Probes (and in-between blending)"
+  },
+  {
+   "i": 32,
+   "tag": "li",
+   "kind": "li",
+   "html": "Heightmaps (with dynamic LOD-ing using quadtree or octree, and layers for grass/mud/sand/rock textures)"
+  },
+  {
+   "i": 33,
+   "tag": "li",
+   "kind": "li",
+   "html": "Lens flares"
+  },
+  {
+   "i": 34,
+   "tag": "li",
+   "kind": "li",
+   "html": "Decals"
+  },
+  {
+   "i": 35,
+   "tag": "li",
+   "kind": "li",
+   "html": "GPU particle effects"
+  },
+  {
+   "i": 36,
+   "tag": "li",
+   "kind": "li",
+   "html": "Global Illumination"
+  },
+  {
+   "i": 37,
+   "tag": "li",
+   "kind": "li",
+   "html": "Light Adaptation"
+  },
+  {
+   "i": 38,
+   "tag": "li",
+   "kind": "li",
+   "html": "HBAO+"
+  },
+  {
+   "i": 39,
+   "tag": "li",
+   "kind": "li",
+   "html": "Water Simulation"
+  },
+  {
+   "i": 40,
+   "tag": "li",
+   "kind": "li",
+   "html": "Forward+ Rendering"
+  },
+  {
+   "i": 41,
+   "tag": "li",
+   "kind": "li",
+   "html": "GPU programming, creating optimized shaders"
+  },
+  {
+   "i": 42,
+   "tag": "li",
+   "kind": "li",
+   "html": "Procedural clouds/sky"
+  },
+  {
+   "i": 43,
+   "tag": "li",
+   "kind": "li",
+   "html": "Ray Tracing"
+  },
+  {
+   "i": 44,
+   "tag": "li",
+   "kind": "li",
+   "html": "Procedural Terrain"
+  },
+  {
+   "i": 45,
+   "tag": "li",
+   "kind": "li",
+   "html": "Procedural Texture generation (combining rock, grass and dirt with blend layers)"
+  },
+  {
+   "i": 46,
+   "tag": "li",
+   "kind": "li",
+   "html": "Mouse Picking"
+  },
+  {
+   "i": 47,
+   "tag": "li",
+   "kind": "li",
+   "html": "Managing Multiple Shaders"
+  },
+  {
+   "i": 48,
+   "tag": "li",
+   "kind": "li",
+   "html": "Dynamic Reflections"
+  },
+  {
+   "i": 49,
+   "tag": "li",
+   "kind": "li",
+   "html": "Screen Space Reflections"
+  },
+  {
+   "i": 50,
+   "tag": "li",
+   "kind": "li",
+   "html": "Screen Space Shadows"
+  }
+ ]
+}

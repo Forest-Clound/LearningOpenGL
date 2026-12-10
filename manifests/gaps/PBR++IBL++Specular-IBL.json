@@ -1,0 +1,74 @@
+[
+ {
+  "i": 4,
+  "tag": "p",
+  "kind": "text",
+  "html": "For the same (performance) reasons as the irradiance convolution, we can't solve the specular part of the integral in real time and expect a reasonable performance. So preferably we'd pre-compute this integral to get something like a specular IBL map, sample this map with the fragment's normal, and be done with it. However, this is where it gets a bit tricky. We were able to pre-compute the irradiance map as the integral only depended on \\(\\omega_i\\) and we could move the constant diffuse albedo terms out of the integral. This time, the integral depends on more than just \\(\\omega_i\\) as evident from the BRDF:"
+ },
+ {
+  "i": 6,
+  "tag": "p",
+  "kind": "text",
+  "html": "Epic Games' split sum approximation solves the issue by splitting the pre-computation into 2 individual parts that we can later combine to get the resulting pre-computed result we're after. The split sum approximation splits the specular integral into two separate integrals:"
+ },
+ {
+  "i": 17,
+  "tag": "p",
+  "kind": "text",
+  "html": "In the previous chapter we convoluted the environment map by generating sample vectors uniformly spread over the hemisphere \\(\\Omega\\) using spherical coordinates. While this works just fine for irradiance, for specular reflections it's less efficient. When it comes to specular reflections, based on the roughness of a surface, the light reflects closely or roughly around a reflection vector \\(r\\) over a normal \\(n\\), but (unless the surface is extremely rough) around the reflection vector nonetheless:"
+ },
+ {
+  "i": 18,
+  "tag": "p",
+  "kind": "text",
+  "html": "The general shape of possible outgoing light reflections is known as the <def>specular lobe</def>. As roughness increases, the specular lobe's size increases; and the shape of the specular lobe changes on varying incoming light directions. The shape of the specular lobe is thus highly dependent on the material."
+ },
+ {
+  "i": 30,
+  "tag": "p",
+  "kind": "text",
+  "html": "Monte Carlo integration is quite prevalent in computer graphics as it's a fairly intuitive way to approximate continuous integrals in a discrete and efficient fashion: take any area/volume to sample over (like the hemisphere \\(\\Omega\\)), generate \\(N\\) amount of random samples within the area/volume, and sum and weigh every sample contribution to the final result."
+ },
+ {
+  "i": 57,
+  "tag": "p",
+  "kind": "text",
+  "html": "Simply enable this property somewhere at the start of your application and the seams will be gone."
+ },
+ {
+  "i": 65,
+  "tag": "h2",
+  "kind": "heading",
+  "html": "Pre-computing the BRDF"
+ },
+ {
+  "i": 67,
+  "tag": "p",
+  "kind": "text",
+  "html": "We've pre-computed the left part of the split sum approximation in the pre-filter map over different roughness levels. The right side requires us to convolute the BRDF equation over the angle \\(n \\cdot \\omega_o\\), the surface roughness, and Fresnel's \\(F_0\\). This is similar to integrating the specular BRDF with a solid-white environment or a constant radiance \\(L_i\\) of <code>1.0</code>. Convoluting the BRDF over 3 variables is a bit much, but we can try to move \\(F_0\\) out of the specular BRDF equation:"
+ },
+ {
+  "i": 78,
+  "tag": "p",
+  "kind": "text",
+  "html": "Since the BRDF convolution is part of the specular IBL integral we'll use \\(k_{IBL}\\) for the Schlick-GGX geometry function:"
+ },
+ {
+  "i": 79,
+  "tag": "p",
+  "kind": "text",
+  "html": "Note that while \\(k\\) takes <var>a</var> as its parameter we didn't square <var>roughness</var> as <var>a</var> as we originally did for other interpretations of <var>a</var>; likely as <var>a</var> is squared here already. I'm not sure whether this is an inconsistency on Epic Games' part or the original Disney paper, but directly translating <var>roughness</var> to <var>a</var> gives the BRDF integration map that is identical to Epic Games' version."
+ },
+ {
+  "i": 90,
+  "tag": "p",
+  "kind": "text",
+  "html": "Given the scale and bias to \\(F_0\\) (here we're directly using the indirect Fresnel result <var>F</var>) from the BRDF lookup texture, we combine this with the left pre-filter portion of the IBL reflectance equation and re-construct the approximated integral result as <var>specular</var>."
+ },
+ {
+  "i": 92,
+  "tag": "p",
+  "kind": "text",
+  "html": "Note that we don't multiply <var>specular</var> by <var>kS</var> as we already have a Fresnel multiplication in there."
+ }
+]

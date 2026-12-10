@@ -1,0 +1,648 @@
+{
+ "path": "Guest-Articles/2022/Area-Lights",
+ "blocks": [
+  {
+   "i": 0,
+   "tag": "h1",
+   "kind": "title",
+   "html": "Area Lights"
+  },
+  {
+   "i": null,
+   "tag": "img",
+   "kind": "img",
+   "src": "/img/guest/2022/area_lights/article_image.png",
+   "sig": "article_image.png"
+  },
+  {
+   "i": 1,
+   "tag": "h2",
+   "kind": "heading",
+   "html": "Introduction"
+  },
+  {
+   "i": 2,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n      We want lights. And we want them everywhere. In the basic tutorial series 3 distinct light\n      types have been presented thoroughly: directional lights, point lights, and spotlights. And\n      while we can achieve good results with them, they all have a major drawback: Light sources\n      in the real world are (almost) never restricted to a single (infinitely-small) point - rather they\n      usually cover an area.\n    "
+  },
+  {
+   "i": 3,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n      But we cannot easily represent such a light source using those 3 basic types of light.\n      Imagine if we wanted to display a rectangular light source: It would require us to place\n      hundreds, if not thousands, of tiny spot lights next to each other in a close uniform grid.\n      Besides the obvious loss of rendering efficiency the result would likely not be very good, and\n      if the camera would be very close to the area light source we would probably need even\n      more small lights in that area. And this is not even taking into account the amount of over-\n      illumination which would most likely appear, so each light would have to be dimmed quite a\n      lot for all these lights to give a combined, realistic appearance. Clearly, this is not desirable.<br/>\n          With raytracing this problem can be solved quite straight-forward by Monte-Carlo sampling,\n      but assuming most readers in here are interested in real-time applications (ie. games),\n      this is not really of much relevance to us. (yet!)\n    "
+  },
+  {
+   "i": 4,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n      This tutorial describes how to render area light sources from arbitrarily convex polygons\n      using a method called ”Linearly Transformed Cosines”, originally published in 2016 by Eric\n      Heitz, Jonathan Dupuy, Stephen Hill, and David Neubelt. Later extensions have been made\n      to this method to support circular shapes in addition to rectangular or sharp-edged polygons.\n    "
+  },
+  {
+   "i": 5,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n      In this article, we will look at the theory behind implementing rectangular area lights.\n    "
+  },
+  {
+   "i": 6,
+   "tag": "h3",
+   "kind": "heading",
+   "html": "Prerequisites"
+  },
+  {
+   "i": 7,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n      This method builds upon physically-based rendering techniques (PBR), so familiarity with\n      the core concepts is recommended for an optimal learning experience. It is also very math-heavy,\n      so familiarity with several mathematical concepts is recommended for a full learning experience,\n      including: Integrals, linear algebra, trigonometry, solid angle measurement, and distributions.\n      But if you simply want to implement it and see it working then you may copy/paste the code snippets.\n      This stuff is very advanced, and while studying the mathematics can be worthwhile, you are\n      certainly not expected to understand it all.\n      Some clever researchers did the hard work for us, so that our rendering applications can look\n      cool! :)<br/>\n          You may also have noticed that the cover image has a textured light source.\n      This article will not go into details on how to accomplish this, although it might be touched\n      upon in a future chapter. So let's get started...\n    "
+  },
+  {
+   "i": 8,
+   "tag": "h2",
+   "kind": "heading",
+   "html": "Problem description"
+  },
+  {
+   "i": 9,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n      Let’s say we have a scene, and we place a rectangle in the scene at some position in close\n      proximity to our game objects. We wish for this rectangle to represent a light source and\n      thus, emit light. We also have our BRDF, which describes how the surfaces in the scene\n      scatter light.<br/>\n          So given incoming radiance from the light source around a given shading point (ie. a\n      fragment), we need to solve the integral of the BRDF, over the spherical polygon, as the\n      solid angle of the light source polygon subtended at the unit hemisphere around the shading\n      point, to calculate the outgoing radiance. This outgoing radiance is what will reflect back to\n      our eyes and thusly illuminate the scene.<br/>\n          The article which introduced this method describes how a linear transformation,\n      represented by a 3x3 matrix, can be applied to a distribution thus yielding a new family of\n      distributions which share some core properties. These properties are very well-explained in\n      Eric Heitz’ presentation slides [3]. But since this is meant to be a programming guide\n      primarily, we will not discuss their derivations here. The new family of distributions have been\n      conveniently dubbed ”Linearly Transformed Cosines”, because a clamped cosine distribution\n      (by choice) has been applied a linear transformation, while retaining the important\n      properties which makes them a suitable approximation to physically-based BRDFs. ”Clamped”\n      refers to a cosine distribution (or ”Lambertian” distribution), which has been clamped to the\n      hemisphere. This is important since unit sphere solid angle measures are in the interval [0,\n      4π], while a light source should probably never illuminate objects facing away from them;\n      thus we clamp the distribution to the ”upper” hemisphere (oriented around the surface normal\n      of the incident shading point).\n    "
+  },
+  {
+   "i": 10,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n      Well-known BRDFs, such as the GGX microfacet model, have sophisticated shapes that\n      support anisotropic stretching at grazing angles, skewness, and varying degrees of material\n      roughnesses, among others. It is due to these properties that BRDFs yield realistically-looking\n      results. So if we can design a linear transformation that adds these properties to the cosine\n      distribution, through matrix-multiplication, then we can obtain these desired properties. The\n      article [1] describes how this is possible. The cosine distribution is a very good choice because\n      we have a closed-form representation of its integral:\n    "
+  },
+  {
+   "i": 11,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n      In summary, our strategy is this: Construct a 3x3 matrix which represents our BRDF,\n      use it to transform a clamped cosine distribution, and then compute the solid angle measure\n      through the closed-form representation.\n    "
+  },
+  {
+   "i": 12,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n      You may remember from linear algebra that if we multiply two matrices A and B, we\n      may also perform an ”inverse” operation (given that B is invertible):\n    "
+  },
+  {
+   "i": 13,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n      If our linear transformation matrix, M, is applied to our cosine distribution to yield our\n      BRDF-approximation, then we may compute in reverse order, allowing us to elegantly solve\n      the integral. This idea is illustrated below. As the authors suggest, we may think of this as\n      transforming back to cosine space.\n    "
+  },
+  {
+   "i": null,
+   "tag": "img",
+   "kind": "img",
+   "src": "/img/guest/2022/area_lights/inverse_transformation.png",
+   "sig": "inverse_transformation.png"
+  },
+  {
+   "i": 14,
+   "tag": "h2",
+   "kind": "heading",
+   "html": "Construction of the transformation matrix"
+  },
+  {
+   "i": 15,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n      The linear transformation matrix M needs to represent the BRDF, parameterized over both\n      the viewing angle and the material roughness. The following images illustrate the idea:\n    "
+  },
+  {
+   "i": null,
+   "tag": "img",
+   "kind": "img",
+   "src": "/img/guest/2022/area_lights/matrix_construction.png",
+   "sig": "matrix_construction.png"
+  },
+  {
+   "i": 16,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n      The roughness parameter is directly translated to the value from the material’s roughness\n      texture found in a typical PBR-pipeline, and the anisotropy and skewness stretches and\n      skews the reflected highlight at increasingly grazing viewing angles for realistic renderings.\n      As illustrated, we may choose an arbitrary amount of transformations, depending on our\n      requirements and the specific BRDF model we wish to represent. In this tutorial we will\n      use a matrix which approximates (but not perfectly replicates) the GGX microfacet model.\n      As mentioned, we need 1 matrix M, for each combination of material roughness and viewing\n      angle, which directly translates to 1 matrix M for each shaded fragment! Not only that,\n      but we need to sample the matrix several times and minimize the error compared to our\n      chosen BRDF. Clearly, this is not doable for real-time purposes, so the matrix M needs to be\n      precomputed for each roughness/view-angle pair. Since both the matrix M and its inverse\n      are sparse matrices with 5 non-zero values, we can store the inverted matrix in a 4-vector\n      by normalizing by the middle field. This works well in pratice and neatly allows us to send\n      the matrices to the GPU in a 2D-texture. We choose a 64x64 texture to save memory bandwith, and\n      because it yields acceptable results.\n    "
+  },
+  {
+   "i": 17,
+   "tag": "h2",
+   "kind": "heading",
+   "html": "Computing the integral"
+  },
+  {
+   "i": 18,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n      To compute the integral, we can calculate a sum of integrals over the boundary edges of the\n      spherical polygon. This may sound like sorcery, and without making this tutorial too lengthy\n      I will quote the presentation slides [2] and encourage the reader to investigate further:\n    "
+  },
+  {
+   "i": 19,
+   "tag": "p",
+   "kind": "text",
+   "html": ""
+  },
+  {
+   "i": 20,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n      Stoke's Theorem states that \"a line integral of a vector field over a loop is equal to the\n      flux of its curl through the enclosed surface.\" (source: Wikipedia [11]).\n      Given a boundary edge of the polygon, defined by vertices v1 and v2, we calculate the\n      edge’s integral as follows:\n    "
+  },
+  {
+   "i": 21,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n      And for a light polygon with N edges we can quite accurately calculate the solid angle of\n      the polygon by summing the edge integrals:\n    "
+  },
+  {
+   "i": 22,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n      Here the vectors v1 and v2 are direction vectors from the shading point to the polygon\n      edge’s vertices, the ”acos(v1 · v2 )” is the arc length in radians of the polygon edge projected\n      onto the unit sphere situated about the shading point, and the normalized cross product\n      yields a vector, u, which is perpendicular to v1 and v2 . We dot with the normal vector of the\n      shading point to project onto the plane that is tangent to the shading point and which has\n      normal vector n.\n    "
+  },
+  {
+   "i": null,
+   "tag": "img",
+   "kind": "img",
+   "src": "/img/guest/2022/area_lights/edge_area_integral.png",
+   "sig": "edge_area_integral.png"
+  },
+  {
+   "i": 23,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n      As described in [2], the authors found significant visual artifacts when computing the\n      edge integrals, because of missing precision found in the acos function. So instead they\n      introduced a cubic function which approximates acos. The function for calculating the edge\n      integral with the cubic function is shown below in glsl-code.\n      This function differs from the cubic fit originally introduced in [2]. This optimized\n      version is a later iteration, and yields a better fit.\n    "
+  },
+  {
+   "i": null,
+   "tag": "pre",
+   "kind": "code",
+   "sig": "vec3 IntegrateEdge(vec3 v1, vec3 v2, vec3 N) { float x = dot(v1, v2); float y = abs(x); float a = 0.8543985 + (0.4965155 + 0.0145206*y)*y; float b = 3.4175940 + (4.1616724 + y)*y; float v = a / b; float theta sintheta = (x > 0.0) ? v : 0.5*inversesqrt(max(1.0 - x*x, 1e-7)) - v; return dot(cross(v1, v2)*theta sintheta, N); }"
+  },
+  {
+   "i": 24,
+   "tag": "h2",
+   "kind": "heading",
+   "html": "Clip polygon to upper hemisphere"
+  },
+  {
+   "i": 25,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n      The <fun>IntegrateEdge</fun> function shown above is, although a very good solution, not perfect.\n      In order to get the correct radiance calculation we need to clamp the transformed cosine\n      distribution to the upper hemisphere. This process may also be referred to as ”horizon-clipping”,\n      and involves a lot of branching. See this image below:\n    "
+  },
+  {
+   "i": null,
+   "tag": "img",
+   "kind": "img",
+   "src": "/img/guest/2022/area_lights/horizon_clipping.png",
+   "sig": "horizon_clipping.png"
+  },
+  {
+   "i": 26,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n      If the light source moves below, or partially below, the horizon, it needs to be clipped,\n      which in practice involves moving the lower vertices of each edge upwards such that they are\n      no longer below the horizon. And if an edge is entirely situated below the horizon its vertices\n      will be situated atop of each other. In either case the computed edge integral will yield a\n      lower (or possibly zero) value resulting in less outgoing radiance. But if we need to make\n      a comparison for each vertex of all edges then we will end up with heavily branched code,\n      which is always bad in a fragment shader. So instead we will modify our formula for the edge\n      integral by removing the dot product with the surface normal (and thus not project onto the\n      plane). The formula now looks like this:\n    "
+  },
+  {
+   "i": 27,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n      This gives us a vector form instead, which we may think of as a vector form factor, or\n      <i>vector irradiance</i>, and it has a neat property: The length of this vector is the form factor of\n      the light polygon, in the direction of this vector. Let’s call this vector ”F ”. We can use F\n      to compute the angular extent and elevation angle by constructing a ”proxy sphere” around\n      our current shading point. The formulas are shown below:\n    "
+  },
+  {
+   "i": 28,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n      This can help us since we have a couple of analytical solutions for horizon-clipped sphere\n      form factors. So by precomputing the form factors for spheres of different angular extents and\n      elevation angles, we can make an additional texture lookup at runtime to fetch clipped form\n      factors, thereby efficiently solving our problem of horizon-clipping by close approximation.\n      More details are found in the slides [2], as well as in the article [1].\n    "
+  },
+  {
+   "i": 29,
+   "tag": "note",
+   "kind": "note",
+   "html": "\n      A form factor is an expression of the amount of outgoing energy or\n      \"radiance\", which emitted from a patch A1 reaches another patch A2. This is quite similar\n      to how we subtend the area light polygon on a half-sphere around each shading point.\n      Each form factor is stored in a 64x64 LUT, indexed by angular extent and elevation angle.\n      We are using the term <i>irradiance</i>, because we focus on the incoming light energi.\n      A more comprehensive introduction to form factors may be found in [13].\n    "
+  },
+  {
+   "i": 30,
+   "tag": "h2",
+   "kind": "heading",
+   "html": "Putting it all together"
+  },
+  {
+   "i": 31,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n      Congratulations if you were able to follow along so far. This is quite math heavy, so don’t\n      worry if you didn’t understand everything. You may safely copy/paste the code examples\n      and get it working yourself, and if you are feeling adventurous then you are warmly\n      recommended to go through the source material yourself, linked at the bottom of this page. The\n      mathematics will never lose relevance. But for now, let’s progress to the fun part! :)\n      Our first step is loading the matrices onto the GPU as 2D-textures. We should remember\n      to enable bilinear filtering for the smoothest results, and edge-clamping in case we were to\n      index out-of-bounds of the texture:\n    "
+  },
+  {
+   "i": null,
+   "tag": "pre",
+   "kind": "code",
+   "sig": "#include \"ltc_matrix.hpp\" // contains float arrays LTC1 and LTC2 unsigned int loadMTexture(float* matrixTable) { unsigned int texture = 0; glGenTextures(1, &texture); glBindTexture(GL_TEXTURE_2D, texture); glTexImage2D(GL_TEXTURE_2D, 0, GL_RGBA, 64, 64, 0, GL_RGBA, GL_FLOAT, matrixTable); glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE); glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE); glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_NEAREST); glTexParameteri(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR); glBindTexture(GL_TEXTURE_2D, 0); return texture; } unsigned int m1 = loadMTexture(LTC1); unsigned int m2 = loadMTexture(LTC2);"
+  },
+  {
+   "i": 32,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n      We use this function for the inverted transformation matrices. The authors have kindly\n      precomputed them for us, and they can be found <a href=\"/code_viewer_gh.php?code=src/8.guest/2022/7.area_lights/ltc_matrix.hpp\" target=\"_blank\">here</a>, or you can generate them\n      yourself by downloading the source code from [4]. We can either load them as a DXT10-\n      compressed images (.dds), or we can include them as c++-headers. I have chosen the latter,\n      because unfortunately DXT10-compression is unsupported in majority of image loading\n      libraries (the file header is not standardized!). And while it's nice to see when learning\n      what the matrices look like, it's probably best to use the .dds images when releasing a game.\n      The first texture contains the inverted transformation matrices as mentioned earlier, and the\n      second texture contains the Fresnel90, the horizon-clipping factor, and the Smith coefficient\n      for geometric attenuation (3 values in total). We bind them to our shader program during\n      rendering as we usually would:\n    "
+  },
+  {
+   "i": null,
+   "tag": "pre",
+   "kind": "code",
+   "sig": "glActiveTexture(GL_TEXTURE0); glBindTexture(GL_TEXTURE_2D, m1); glActiveTexture(GL_TEXTURE1); glBindTexture(GL_TEXTURE_2D, m2);"
+  },
+  {
+   "i": 33,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n      We also need to construct a vertex buffer for the vertices of the light polygon, as well as\n      some geometry on which to reflect the light. For simplicity, and for showcasing the technique\n      in a ”pure” environment, the best is to probably start with a flat plane situated horizontally\n      in our scene, and a rectangular light polygon hovering somewhere above the plane in close\n      proximity. You may also simply copy/paste my code example which does exactly this.\n    "
+  },
+  {
+   "i": 34,
+   "tag": "h2",
+   "kind": "heading",
+   "html": "The fragment shader"
+  },
+  {
+   "i": 35,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n      The fragment shader is where the magic happens. Here, we perform the texture lookup to\n      construct the inverse matrix, and to retrieve the form factor. We also construct an\n      orthonormal basis in tangent space to the fragment’s world position, and compute and sum up the\n      edge integrals. So we need some uniforms, and the usual stuff such as a struct for the material\n      and the light source. The complete preamble is shown here:\n    "
+  },
+  {
+   "i": null,
+   "tag": "pre",
+   "kind": "code",
+   "sig": "#version 330 core out vec4 fragColor; in vec3 worldPosition; in vec3 worldNormal; in vec2 texcoord; struct Light { float intensity; vec3 color; vec3 points[4]; bool twoSided; }; uniform Light areaLight; uniform vec3 areaLightTranslate; struct Material { sampler2D diffuse; // texture mapping vec4 albedoRoughness; // (x,y,z) = color, w = roughness }; uniform Material material; uniform vec3 viewPosition; uniform sampler2D LTC1; // for inverse M uniform sampler2D LTC2; // GGX norm, fresnel, 0(unused), sphere const float LUT_SIZE = 64.0; // ltc_texture size const float LUT_SCALE = (LUT_SIZE - 1.0)/LUT_SIZE; const float LUT_BIAS = 0.5/LUT_SIZE;"
+  },
+  {
+   "i": 36,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n      The uniform <var>areaLightTranslate</var> is something I added for fun so that I could move the\n      light source around during runtime. It is just for showcase and not strictly needed. The\n      constant values are used for indexing into the 64x64 LUT. The rest should be somewhat\n      familiar to you.\n    "
+  },
+  {
+   "i": 37,
+   "tag": "note",
+   "kind": "note",
+   "html": "\n      \"LUT\" is an abbreviation often used in graphics. It is short for Look-Up Table, and refers\n      to an image accessed in a shader program for certain effects.<br/><br/>\n\n      The struct <var>Material</var> has a 4-vector containing both a color and a roughness value.\n      This could be a useful vector packing if you were building a deferred renderer. The color\n      is not used here, though, because the material has a texture sampler. The roughness here is\n      assumed a constant value, but the optimal scenario would be to apply a roughness texture to\n      the surface as well, as is found in most PBR pipelines.\n    "
+  },
+  {
+   "i": 38,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n      We then figure out where in the textures we need to lookup, construct the uv-coordinates,\n      and recreate the transformation matrix:\n    "
+  },
+  {
+   "i": null,
+   "tag": "pre",
+   "kind": "code",
+   "sig": "vec3 N = normalize(worldNormal); vec3 V = normalize(viewPosition - worldPosition); vec3 P = worldPosition; float dotNV = clamp(dot(N, V), 0.0f, 1.0f); // use roughness and sqrt(1-cos_theta) to sample M_texture vec2 uv = vec2(material.albedoRoughness.w, sqrt(1.0f - dotNV)); uv = uv*LUT_SCALE + LUT_BIAS; // get 4 parameters for inverse_M vec4 t1 = texture(LTC1, uv); // Get 2 parameters for Fresnel calculation vec4 t2 = texture(LTC2, uv); mat3 Minv = mat3( vec3(t1.x, 0, t1.y), vec3( 0, 1, 0), vec3(t1.z, 0, t1.w) );"
+  },
+  {
+   "i": 39,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n      In order to compute the solid angle we need two functions: One to compute the integral\n      for a single edge, and one to call that function several times, sum up the results, and perform\n      the horizon-clipping. The edge integral is the shortest of them, and was shown earlier in this\n      tutorial - the only difference is that we now don’t perform the dot product (as discussed), but\n      merely returns the cross product multiplied by the arc length. The other function is quite\n      lengthy and is shown in completeness below together with a few comments describing the\n      computations.\n    "
+  },
+  {
+   "i": null,
+   "tag": "pre",
+   "kind": "code",
+   "sig": "vec3 LTC_Evaluate(vec3 N, vec3 V, vec3 P, mat3 Minv, vec3 points[4], bool twoSided) { // construct orthonormal basis around N vec3 T1, T2; T1 = normalize(V - N * dot(V, N)); T2 = cross(N, T1); // rotate area light in (T1, T2, N) basis Minv = Minv * transpose(mat3(T1, T2, N)); // polygon (allocate 4 vertices for clipping) vec3 L[4]; // transform polygon from LTC back to origin Do (cosine weighted) L[0] = Minv * (points[0] - P); L[1] = Minv * (points[1] - P); L[2] = Minv * (points[2] - P); L[3] = Minv * (points[3] - P); // use tabulated horizon-clipped sphere // check if the shading point is behind the light vec3 dir = points[0] - P; // LTC space vec3 lightNormal = cross(points[1] - points[0], points[3] - points[0]); bool behind = (dot(dir, lightNormal) < 0.0); // cos weighted space L[0] = normalize(L[0]); L[1] = normalize(L[1]); L[2] = normalize(L[2]); L[3] = normalize(L[3]); // integrate vec3 vsum = vec3(0.0); vsum += IntegrateEdgeVec(L[0], L[1]); vsum += IntegrateEdgeVec(L[1], L[2]); vsum += IntegrateEdgeVec(L[2], L[3]); vsum += IntegrateEdgeVec(L[3], L[0]); // form factor of the polygon in direction vsum float len = length(vsum); float z = vsum.z/len; if (behind) z = -z; vec2 uv = vec2(z*0.5f + 0.5f, len); // range [0, 1] uv = uv*LUT_SCALE + LUT_BIAS; // Fetch the form factor for horizon clipping float scale = texture(LTC2, uv).w; float sum = len*scale; if (!behind && !twoSided) sum = 0.0; // Outgoing radiance (solid angle) for the entire polygon vec3 Lo_i = vec3(sum, sum, sum); return Lo_i; }"
+  },
+  {
+   "i": 40,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n      As you can see, it’s quite lengthy, but if you followed along the theory reasonably well\n      nothing should be too surprising. One thing not yet mentioned is the addition of a variable\n      <var>twoSided</var>, given as a uniform together with the light polygon’s vertices,\n      to enable/disable double-sided illumination. You may look at the fragment shader\n      <a href=\"/code_viewer_gh.php?code=src/8.guest/2022/7.area_lights/1.area_light/7.area_light.fs\" target=\"_blank\">here</a>.\n    "
+  },
+  {
+   "i": 41,
+   "tag": "h2",
+   "kind": "heading",
+   "html": "Results"
+  },
+  {
+   "i": 42,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n      The <a href=\"/code_viewer_gh.php?code=src/8.guest/2022/7.area_lights/1.area_light/area_lights.cpp\" target=\"_blank\">attached source</a> code shows the entire cpp-script together with the matrix-table\n      headers, and the shader files. I have included some extra functionalities for testing:\n    "
+  },
+  {
+   "i": 43,
+   "tag": "li",
+   "kind": "li",
+   "html": "Hold R/Shift+R to decrease/increase material roughness."
+  },
+  {
+   "i": 44,
+   "tag": "li",
+   "kind": "li",
+   "html": "Hold I/Shift+I to decrease/increase light intensity."
+  },
+  {
+   "i": 45,
+   "tag": "li",
+   "kind": "li",
+   "html": "Use arrow keys to move the light source around."
+  },
+  {
+   "i": 46,
+   "tag": "li",
+   "kind": "li",
+   "html": "Use B to enable/disable double-sided illumination."
+  },
+  {
+   "i": 47,
+   "tag": "li",
+   "kind": "li",
+   "html": "FPS-camera which moves around with WASD-keys and changes orientation with the\n\tmouse. Also supports zoom with the mouse wheel."
+  },
+  {
+   "i": 48,
+   "tag": "p",
+   "kind": "text",
+   "html": ""
+  },
+  {
+   "i": 49,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n      I also added a diffuse mapping of a concrete texture to the floor plane for a bit more\n      realism. Provided you got all the code parts right you should be able to see something like\n      this:\n    "
+  },
+  {
+   "i": null,
+   "tag": "img",
+   "kind": "img",
+   "src": "/img/guest/2022/area_lights/program_example.png",
+   "sig": "program_example.png"
+  },
+  {
+   "i": 50,
+   "tag": "h2",
+   "kind": "heading",
+   "html": "Measuring performance"
+  },
+  {
+   "i": 51,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n    This is all good and well, but you have probably wondered:\n    "
+  },
+  {
+   "i": 52,
+   "tag": "li",
+   "kind": "li",
+   "html": "How can we place more area lights into a scene?"
+  },
+  {
+   "i": 53,
+   "tag": "li",
+   "kind": "li",
+   "html": "How fast/slow are the computations?"
+  },
+  {
+   "i": 54,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n    Obviously, both of these questions can have different answers depending on the graphics hardware,\n    but in general it's pretty straight-forward to test: We can introduce a uniform array of area\n    light sources to our shader, and we can use <a href=\"https://www.khronos.org/opengl/wiki/Query_Object\" target=\"_blank\"><tt></tt>OpenGL timestamp queries</a> for benchmarking. This is an interesting case since area lights\n    require a lot of computation - significantly more than other types of light. So while we could\n    probably fit 100-200 point lights in a scene and still have acceptable frame rates with plain\n    forward rendering, this is not doable for area lights. So creating a lighting budget would be\n    good advice if you want to release a game. The general setup for timestamp queries is shown below:\n    "
+  },
+  {
+   "i": null,
+   "tag": "pre",
+   "kind": "code",
+   "sig": "GLuint timeQuery; glGenQueries(1, &timeQuery); GLuint64 totalQueryTimeNs = 0; GLuint64 numQueries = 0; while (!glfwWindowShouldClose(window)) { [...] glBeginQuery(GL_TIME_ELAPSED, timeQuery); renderPlane(); glEndQuery(GL_TIME_ELAPSED); GLuint64 elapsed = 0; // will be in nanoseconds glGetQueryObjectui64v(timeQuery, GL_QUERY_RESULT, &elapsed); numQueries++; totalQueryTimeNs += elapsed; } double measuredAverageNs = (double)totalQueryTimeNs / (double)numQueries; double measuredAverageMs = measuredAverageNs * 1.0e-6; std::cout << \"Total average time(ms) = \" << measuredAverageMs << '\\n';"
+  },
+  {
+   "i": 55,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n      It is quite rudimentary, and does not take into account outliers or variance. The important\n      part is the conversion from nanoseconds to milliseconds.\n    "
+  },
+  {
+   "i": 56,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n      The fragment shader will use a loop to iterate over the lights. But we can reuse some of\n      the information, e.g. we do not need to perform LUT texture lookups for each light. The changed\n      parts of the fragment shader now looks like this:\n    "
+  },
+  {
+   "i": null,
+   "tag": "pre",
+   "kind": "code",
+   "sig": "struct AreaLight { float intensity; vec3 color; vec3 points[4]; bool twoSided; }; uniform AreaLight areaLights[16]; uniform int numAreaLights; // [...] void main() { // [...] for (int i = 0; i < numAreaLights; i++) { // Evaluate LTC shading vec3 diffuse = LTC_Evaluate(N, V, P, mat3(1), areaLights[i].points, areaLights[i].twoSided); vec3 specular = LTC_Evaluate(N, V, P, Minv, areaLights[i].points, areaLights[i].twoSided); // GGX BRDF shadowing and Fresnel specular *= mSpecular*t2.x + (1.0f - mSpecular) * t2.y; // Add contribution result += areaLights[i].color * areaLights[i].intensity * (specular + mDiffuse * diffuse); } fragColor = vec4(ToSRGB(result), 1.0f); }"
+  },
+  {
+   "i": 57,
+   "tag": "note",
+   "kind": "note",
+   "html": "We must specify a fixed length of the uniform array in OpenGL,\n    even though in practice we will have fewer elements. So we set <var>numAreaLights</var> to a\n    number equal to or less than the maximal allowed number of light sources, in our case 16."
+  },
+  {
+   "i": 58,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n      The application can be constructed in many different ways, depending on your requirements.\n      The important part is to create an array of area light positions and send them to the shader\n      as uniforms. How this can be achieved was discussed in the chapter on\n      <a href=\"/Lighting/Multiple-lights\" target=\"_blank\">Multiple lights</a>.\n      I shall here perform a rudimentary benchmark, as well as make some notes about the implementation:\n    "
+  },
+  {
+   "i": null,
+   "tag": "table",
+   "kind": "other"
+  },
+  {
+   "i": null,
+   "tag": "img",
+   "kind": "img",
+   "src": "/img/guest/2022/area_lights/multiple_benchmark.png",
+   "sig": "multiple_benchmark.png"
+  },
+  {
+   "i": null,
+   "tag": "img",
+   "kind": "img",
+   "src": "/img/guest/2022/area_lights/multiple_lights.png",
+   "sig": "multiple_lights.png"
+  },
+  {
+   "i": 59,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n      You may have a look at the <a href=\"/code_viewer_gh.php?code=src/8.guest/2022/7.area_lights/2.multiple_area_lights/multiple_area_lights.cpp\" target=\"_blank\">source code</a>, as well as the <a href=\"/code_viewer_gh.php?code=src/8.guest/2022/7.area_lights/2.multiple_area_lights/7.multi_area_light.fs\" target=\"_blank\">modified fragment shader</a>.\n    "
+  },
+  {
+   "i": 60,
+   "tag": "h3",
+   "kind": "heading",
+   "html": "Notes"
+  },
+  {
+   "i": 61,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n    While this is not the most impressive demonstration, there are a few remarks and observations\n    that can be made from this:\n    "
+  },
+  {
+   "i": 62,
+   "tag": "li",
+   "kind": "li",
+   "html": "The lights are pseudo-randomly placed around the textured plane."
+  },
+  {
+   "i": 63,
+   "tag": "li",
+   "kind": "li",
+   "html": "These measurements were made on a \"NVIDIA GeForce GTX 850M\" laptop GPU from 2015.\n      You would likely (hopefully) experience better running times."
+  },
+  {
+   "i": 64,
+   "tag": "li",
+   "kind": "li",
+   "html": "These lights were rendered with forward rendering."
+  },
+  {
+   "i": 65,
+   "tag": "li",
+   "kind": "li",
+   "html": "I experienced a lot of variance when performing these benchmarks. And there are many\n\tfactors to consider, like what the driver is doing, what other actions the program is\n\tperforming, etc. The graph shows the general trend, which is a somewhat linear growth."
+  },
+  {
+   "i": 66,
+   "tag": "li",
+   "kind": "li",
+   "html": "The numbers are obtained by wrapping the shader call which draws the textured plane with\n\tcalls to <fun>glBeginQuery</fun>/<fun>glEndQuery</fun>, with the <var>GL_TIME_ELAPSED</var> target parameter.\n\tThis query result may be obtained with <fun>glGetQueryObjectui64v</fun> and converted from\n\tnanoseconds to milliseconds for computing the desired average.\n      "
+  },
+  {
+   "i": 67,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n      Especially the bullet about forward rendering is of particular interest here: In this scenario\n      I have a single draw call, which is the textured plane (ignoring the colored planes that show the\n      light sources). This setup is very unoptimal if you are rendering many objects, ie. computing\n      the lighting contribution of each light source, for each fragment, for each mesh, as this would\n      cause a lot of fragments to be discarded by depth testing.<br/>\n      A much better approach would be to use deferred lighting, which would mean computing the lighting\n      per-fragment, regardless of the number of objects being drawn.\n    "
+  },
+  {
+   "i": 68,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n      It is probably also possible to dispatch a compute shader which divides the screen area into tiles,\n      and assigns a list of contributing area lights for each tile (ie. forward+ rendering), for\n      further optimization. This would only work well if we could define a certain maximum attenuation\n      radius for each area light, which e.g. has been done in Unreal engine (see <a href=\"https://docs.unrealengine.com/5.0/en-US/rectangular-area-lights-in-unreal-engine/\" target=\"_blank\">Rectangular Area Lights</a>).\n    "
+  },
+  {
+   "i": 69,
+   "tag": "h2",
+   "kind": "heading",
+   "html": "Additional light types"
+  },
+  {
+   "i": 70,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n      It is possible to implement other types of area light sources, such as line lights or cylinder\n      lights. Albeit out-of-scope for this article, the mathematical foundation may be found in [12].\n      I have not tried to implement these myself, and thus cannot speak for their efficiency or\n      implementation details. They are simply included here for completeness. I have also observed\n      some presentations that include circular area lights.\n    "
+  },
+  {
+   "i": 71,
+   "tag": "h2",
+   "kind": "heading",
+   "html": "Conclusion"
+  },
+  {
+   "i": 72,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n      Thank you for reading. I hope you enjoyed and learned something. For myself it was an\n      immense pleasure learning about this awesome technique, and all credits go to the researchers\n      who discovered it. As mentioned in the beginning, later extensions were made to this technique,\n      including other types of light polygons. These, as well as a section on texture mapping\n      was omitted from this tutorial for reasons of brevity. They might, however, be touched upon in\n      a future chapter.\n    "
+  },
+  {
+   "i": 73,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n      As an ending note, it’s worth mentioning that adding shadows to area light sources is an open\n      research field. Some possible ideas involve screen-space raytracing with statistical denoising,\n      such as [9] or [10]. While obviously very interesting, these techniques are a bit out-of-scope\n      for this tutorial series. You may of course investigate further, if you wish.\n    "
+  },
+  {
+   "i": 74,
+   "tag": "h2",
+   "kind": "heading",
+   "html": "References"
+  },
+  {
+   "i": 75,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n"
+  },
+  {
+   "i": 76,
+   "tag": "li",
+   "kind": "li",
+   "html": "<span>[1]</span>\n<i>  Real-Time Polygonal-Light Shading with Linearly Transformed Cosines</i>,\n\t\t  ACM Siggraph '16<!--'-->, <a href=\"https://drive.google.com/file/d/0BzvWIdpUpRx_d09ndGVjNVJzZjA/view?resourcekey=0-21tmiqk55JIZU8UoeJatXQ\" target=\"_blank\">LTC.pdf</a>"
+  },
+  {
+   "i": 77,
+   "tag": "li",
+   "kind": "li",
+   "html": "<span>[2]</span>\n<i>  Real-Time Area Lighting: a Journey from Research to Production</i>, presentation slides by Stephen Hill: <a href=\"https://advances.realtimerendering.com/s2016/s2016_ltc_rnd.pdf\" target=\"_blank\">s2016_ltc_rnd.pdf</a>"
+  },
+  {
+   "i": 78,
+   "tag": "li",
+   "kind": "li",
+   "html": "<span>[3]</span>\n<i>  Real-Time Polygonal-Light Shading with Linearly Transformed Cosines</i>, presentationslides by Eric Heitz: <a href=\"https://drive.google.com/file/d/0BzvWIdpUpRx_Z2pZWWFtam5xTFE/view?resourcekey=0-K9rJBtyrgGtxfP3XHDUCyQ\" target=\"_blank\">slides.pdf</a>"
+  },
+  {
+   "i": 79,
+   "tag": "li",
+   "kind": "li",
+   "html": "<span>[4]</span>\n\t\t    Main reference github repo: <a href=\"https://github.com/selfshadow/ltc_code\" target=\"_blank\">https://github.com/selfshadow/ltc_code</a>. Contains precomputed matrices, source code for WebGL examples, and source code for recomputing the matrices with different BRDF-models."
+  },
+  {
+   "i": 80,
+   "tag": "li",
+   "kind": "li",
+   "html": "<span>[5]</span>\n<i>  Lighting with Linearly Transformed Cosines</i>, blog post by Tom Grove further investigating the technique.\n\t\t  <a href=\"https://tomgroveblog.wordpress.com/2016/04/30/ltcpost/\" target=\"_blank\">blog</a>"
+  },
+  {
+   "i": 81,
+   "tag": "li",
+   "kind": "li",
+   "html": "<span>[6]</span>\n<i>  Real-Time Polygonal-Light Shading with Linearly Transformed Cosines</i>, Supplemental video showcasing the technique: <a href=\"https://www.youtube.com/watch?v=ZLRgEN7AQgM&amp;ab_channel=JonathanDupuy\" target=\"_blank\">Youtube</a>"
+  },
+  {
+   "i": 82,
+   "tag": "li",
+   "kind": "li",
+   "html": "<span>[7]</span>\n<i>  Adam - Unity</i>, award-winning real-time-rendered short film by the Unity Demo team using the technique: <a href=\"https://www.youtube.com/watch?v=GXI0l3yqBrA&amp;ab_channel=Unity\" target=\"_blank\">Youtube</a>"
+  },
+  {
+   "i": 83,
+   "tag": "li",
+   "kind": "li",
+   "html": "<span>[8]</span>\n\t\t    Interactive WebGL-demo:\n\t\t  <a href=\"https://blog.selfshadow.com/ltc/webgl/ltc_quad.html\" target=\"_blank\">blog.selfshadow.com</a>"
+  },
+  {
+   "i": 84,
+   "tag": "li",
+   "kind": "li",
+   "html": "<span>[9]</span>\n<i>  Combining Analytic Direct Illumination and Stochastic Shadows</i>, Eric Heitz et al.: <a href=\"https://research.nvidia.com/sites/default/files/pubs/2018-05_Combining-Analytic-Direct//I3D2018_combining.pdf\" target=\"_blank\">I3D2018 combining.pdf</a>"
+  },
+  {
+   "i": 85,
+   "tag": "li",
+   "kind": "li",
+   "html": "<span>[10]</span>\n<i> Fast Analytic Soft Shadows from Area Lights</i>, Aakash KT et al.: <a href=\"https://diglib.eg.org/bitstream/handle/10.2312/sr20211295/111-120.pdf\" target=\"_blank\">111-120.pdf</a>"
+  },
+  {
+   "i": 86,
+   "tag": "li",
+   "kind": "li",
+   "html": "<span>[11]</span>\n<i> Stoke's theorem</i>: <a href=\"https://en.wikipedia.org/wiki/Stokes%27_theorem\" target=\"_blank\">Wikipedia</a>"
+  },
+  {
+   "i": 87,
+   "tag": "li",
+   "kind": "li",
+   "html": "<span>[12]</span>\n<i> Linear-Light Shading with Linearly Transformed Cosines</i>: <a href=\"https://hal.archives-ouvertes.fr/hal-02155101/document\" target=\"_blank\">HAL archives</a>"
+  },
+  {
+   "i": 88,
+   "tag": "li",
+   "kind": "li",
+   "html": "<span>[13]</span>\n\t\t   Alan Watt and Mark Watt: <i> Advanced Animation and Rendering Techniques, Theory and Practice</i>, Addison Wesley, 1992"
+  }
+ ]
+}

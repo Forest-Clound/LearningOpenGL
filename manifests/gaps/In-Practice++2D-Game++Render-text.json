@@ -1,0 +1,38 @@
+[
+ {
+  "i": 3,
+  "tag": "li",
+  "kind": "li",
+  "html": "<strong>TextRenderer</strong>: <a href=\"/code_viewer_gh.php?code=src/7.in_practice/3.2d_game/0.full_source/text_renderer.h\" target=\"_blank\">header</a>, <a href=\"/code_viewer_gh.php?code=src/7.in_practice/3.2d_game/0.full_source/text_renderer.cpp\" target=\"_blank\">code</a>."
+ },
+ {
+  "i": 4,
+  "tag": "li",
+  "kind": "li",
+  "html": "<strong>Text shaders</strong>: <a href=\"/code_viewer_gh.php?code=src/7.in_practice/3.2d_game/0.full_source/shaders/text.vs\" target=\"_blank\">vertex</a>, <a href=\"/code_viewer_gh.php?code=src/7.in_practice/3.2d_game/0.full_source/shaders/text.frag\" target=\"_blank\">fragment</a>."
+ },
+ {
+  "i": 25,
+  "tag": "p",
+  "kind": "text",
+  "html": "We use the modulus operator (<code>%</code>) to make sure the <var>Level</var> variable remains within the acceptable level range (between <code>0</code> and <code>3</code>)."
+ },
+ {
+  "i": 44,
+  "tag": "li",
+  "kind": "li",
+  "html": "<strong>Game</strong>: <a href=\"/code_viewer_gh.php?code=src/7.in_practice/3.2d_game/0.full_source/game.h\" target=\"_blank\">header</a>, <a href=\"/code_viewer_gh.php?code=src/7.in_practice/3.2d_game/0.full_source/game.cpp\" target=\"_blank\">code</a>."
+ },
+ {
+  "i": 45,
+  "tag": "h2",
+  "kind": "heading",
+  "html": "Further reading"
+ },
+ {
+  "i": 46,
+  "tag": "li",
+  "kind": "li",
+  "html": "<a href=\"https://www.websiteplanet.com/blog/best-free-fonts/\" target=\"_blank\">70+ Best Free Fonts for Designers</a>: summarized list of a large group of fonts to use in your project for personal or commercial use."
+ }
+]

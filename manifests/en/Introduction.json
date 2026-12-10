@@ -1,0 +1,143 @@
+{
+ "path": "Introduction",
+ "blocks": [
+  {
+   "i": 0,
+   "tag": "h1",
+   "kind": "title",
+   "html": "Introduction"
+  },
+  {
+   "i": 1,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n\tSince you came here you probably want to learn the inner workings of computer graphics and do all the stuff the cool kids do by yourself. Doing things by yourself is extremely fun and resourceful and gives you a great understanding of graphics programming. However, there are a few  items that need to be taken into consideration before starting your journey.\n"
+  },
+  {
+   "i": 2,
+   "tag": "h2",
+   "kind": "heading",
+   "html": "Prerequisites"
+  },
+  {
+   "i": 3,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n\tSince OpenGL is a graphics API and not a platform of its own, it requires a language to operate in and the language of choice is <code>C++</code>. Therefore a decent knowledge of the <code>C++</code> programming language is required for these chapters. However, I will try to explain most of the concepts used, including advanced <code>C++</code> topics where required so it is not required to be an expert in <code>C++</code>, but you should be able to write more than just a <code>'Hello World'</code> program. If you don't have much experience with <code>C++</code> I can recommend the free tutorials at <a href=\"http://www.learncpp.com\" target=\"_blank\">www.learncpp.com</a>.\n"
+  },
+  {
+   "i": 4,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n\tAlso, we will be using some math (linear algebra, geometry, and trigonometry) along the way and I will try to explain all the required concepts of the math required. However, I'm not a mathematician by heart so even though my explanations may be easy to understand, they will most likely be incomplete. So where necessary I will provide pointers to good resources that explain the material in a more complete fashion. Don't be scared about the mathematical knowledge required before starting your journey into OpenGL; almost all the concepts can be understood with a basic mathematical background and I will try to keep the mathematics to a minimum where possible. Most of the functionality doesn't even require you to understand all the math as long as you know how to use it.\n"
+  },
+  {
+   "i": 5,
+   "tag": "h2",
+   "kind": "heading",
+   "html": "Structure"
+  },
+  {
+   "i": 6,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n\tLearnOpenGL is broken down into a number of general sections. Each section contains several chapters that each explain different concepts in large detail. Each of the chapters can be found at the menu to your left. The concepts are taught in a linear fashion (so it is advised to start from the top to the bottom, unless otherwise instructed) where each chapter explains the background theory and the practical aspects. \n"
+  },
+  {
+   "i": 7,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n  To make the concepts easier to follow, and give them some added structure, the book contains <em>boxes</em>, <em>code blocks</em>, <em>color hints</em> and <em>function references</em>.\n"
+  },
+  {
+   "i": 8,
+   "tag": "h3",
+   "kind": "heading",
+   "html": "Boxes"
+  },
+  {
+   "i": 9,
+   "tag": "note",
+   "kind": "note",
+   "html": "<strong>Green</strong> boxes encompasses some notes or useful features/hints about OpenGL or the subject at hand."
+  },
+  {
+   "i": 10,
+   "tag": "warning",
+   "kind": "note",
+   "html": "<strong>Red</strong> boxes will contain warnings or other features you have to be extra careful with."
+  },
+  {
+   "i": 11,
+   "tag": "h3",
+   "kind": "heading",
+   "html": "Code"
+  },
+  {
+   "i": 12,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n\tYou will find plenty of small pieces of code in the website that are located in dark-gray boxes with syntax-highlighted code as you can see below:\n"
+  },
+  {
+   "i": null,
+   "tag": "pre",
+   "kind": "code",
+   "sig": "// This box contains code"
+  },
+  {
+   "i": 13,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n    Since these provide only snippets of code, wherever necessary I will provide a link to the entire source code required for a given subject.\n"
+  },
+  {
+   "i": 14,
+   "tag": "h3",
+   "kind": "heading",
+   "html": "Color hints"
+  },
+  {
+   "i": 15,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n  Some words are displayed with a different color to make it extra clear these words portray a special meaning:\n"
+  },
+  {
+   "i": 16,
+   "tag": "li",
+   "kind": "li",
+   "html": "<def>Definition</def>: green words specify a definition i.e. an important aspect/name of something you're likely to hear more often."
+  },
+  {
+   "i": 17,
+   "tag": "li",
+   "kind": "li",
+   "html": "<fun>Program structure</fun>: red words specify function names or class names."
+  },
+  {
+   "i": 18,
+   "tag": "li",
+   "kind": "li",
+   "html": "<var>Variables</var>: blue words specify variables including all OpenGL constants."
+  },
+  {
+   "i": 19,
+   "tag": "h3",
+   "kind": "heading",
+   "html": "OpenGL Function references"
+  },
+  {
+   "i": 20,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n\tA particularly well appreciated feature of LearnOpenGL is the ability to review most of OpenGL's functions wherever they show up in the content. Whenever a function is found in the content that is documented at the website, the function will show up with a slightly noticeable underline. You can hover the mouse over the function and after a small interval, a pop-up window will show relevant information about this function including a nice overview of what the function actually does. Hover your mouse over <fun><function id=\"60\">glEnable</function></fun> to see it in action.\n"
+  },
+  {
+   "i": 21,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n  Now that you got a bit of a feel of the structure of the site, hop over to the Getting Started section to start your journey in OpenGL!\n"
+  }
+ ]
+}

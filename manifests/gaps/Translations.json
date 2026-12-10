@@ -1,0 +1,80 @@
+[
+ {
+  "i": 0,
+  "tag": "h1",
+  "kind": "title",
+  "html": "Translations"
+ },
+ {
+  "i": 1,
+  "tag": "p",
+  "kind": "text",
+  "html": "Thanks to a massive effort on the community's part, several translations have been published of LearnOpenGL's content. You'll always get the latest and most up-to-date version here, but if you find it easier to read in your native language the following translations did an amazing job:"
+ },
+ {
+  "i": 2,
+  "tag": "li",
+  "kind": "li",
+  "html": "<a href=\"https://learnopengl-cn.github.io/\" target=\"_blank\">LearnOpenGL CN</a>"
+ },
+ {
+  "i": 3,
+  "tag": "li",
+  "kind": "li",
+  "html": "<a href=\"https://habrahabr.ru/post/336166/\" target=\"_blank\">LearnOpenGL</a>"
+ },
+ {
+  "i": 4,
+  "tag": "li",
+  "kind": "li",
+  "html": "<a href=\" https://opengl.developpez.com/tutoriels/apprendre-opengl/\" target=\"_blank\">OpenGL Developpez</a>"
+ },
+ {
+  "i": 5,
+  "tag": "li",
+  "kind": "li",
+  "html": "<a href=\"https://shot511.github.io/pages/learnopengl/\" target=\"_blank\">Real-time rendering class</a>"
+ },
+ {
+  "i": 6,
+  "tag": "li",
+  "kind": "li",
+  "html": "<a href=\"http://heinleinsgame.tistory.com/category/OpenGL\" target=\"_blank\">Heinleinsgame OpenGL</a>"
+ },
+ {
+  "i": 7,
+  "tag": "li",
+  "kind": "li",
+  "html": "<a href=\"https://like-grapejuice.tistory.com/category/%EA%B0%9C%EB%B0%9C%20%C2%B7%20%EC%BB%B4%ED%93%A8%ED%84%B0%EA%B3%B5%ED%95%99/LearnOpenGL\" target=\"_blank\">JeongMin Shin's OpenGL</a>"
+ },
+ {
+  "i": 8,
+  "tag": "li",
+  "kind": "li",
+  "html": "<a href=\"https://gyutts.tistory.com/86?category=755809\" target=\"_blank\">Game Developer Q.bot</a>"
+ },
+ {
+  "i": 9,
+  "tag": "li",
+  "kind": "li",
+  "html": "<a href=\"https://learnopenglkr.com/\" target=\"_blank\">Learn OpenGL KR</a>"
+ },
+ {
+  "i": 10,
+  "tag": "li",
+  "kind": "li",
+  "html": "<a href=\"https://cgtranslators.gitbook.io/opengl-ogrenin/\" target=\"_blank\">OpenGL' e Hoşgeldiniz</a>"
+ },
+ {
+  "i": 11,
+  "tag": "li",
+  "kind": "li",
+  "html": "<a href=\"https://kuantumania.github.io/LearnOpenGL-TR/\" target=\"_blank\">LearnOpengL - TR</a>"
+ },
+ {
+  "i": 12,
+  "tag": "p",
+  "kind": "text",
+  "html": "If you've been working on a translation of LearnOpenGL and already have a good amount of translated content, let me know and I'll be sure to add a link to your translation above."
+ }
+]

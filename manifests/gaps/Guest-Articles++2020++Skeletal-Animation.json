@@ -1,0 +1,38 @@
+[
+ {
+  "i": 5,
+  "tag": "p",
+  "kind": "text",
+  "html": "<strong>a = a * (1 - t) + b * t </strong>"
+ },
+ {
+  "i": 12,
+  "tag": "p",
+  "kind": "text",
+  "html": "<img alt=\"\" height=\"425\" src=\"/img/guest/2020/skeletal_animation/parent_child.png\" width=\"853\"/>"
+ },
+ {
+  "i": 15,
+  "tag": "p",
+  "kind": "text",
+  "html": "<img alt=\"\" src=\"/img/guest/2020/skeletal_animation/poses.gif\"/> <img alt=\"Interpolation bw frames\" hspace=\"20\" src=\"/img/guest/2020/skeletal_animation/interpolating.gif\"/>"
+ },
+ {
+  "i": 18,
+  "tag": "p",
+  "kind": "text",
+  "html": "<img alt=\"\" height=\"800\" src=\"/img/guest/2020/skeletal_animation/assimp1.jpeg\" width=\"710\"/>"
+ },
+ {
+  "i": 25,
+  "tag": "p",
+  "kind": "text",
+  "html": "<img alt=\"\" height=\"860\" src=\"/img/guest/2020/skeletal_animation/assimp2.jpeg\" width=\"760\"/>"
+ },
+ {
+  "i": 44,
+  "tag": "p",
+  "kind": "text",
+  "html": "<img alt=\"\" class=\"clean\" height=\"500\" src=\"/img/guest/2020/skeletal_animation/bird_eye_view.png\" width=\"500\"/>"
+ }
+]

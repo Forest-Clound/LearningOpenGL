@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>LearnOpenGL - Face culling</title> <!--<title>Learn OpenGL, extensive tutorial resource for learning Modern OpenGL</title>-->
+<link href="/favicon.ico" rel="shortcut icon" type="image/ico"/>
+<meta content="Learn OpenGL . com provides good and clear modern 3.3+ OpenGL tutorials with clear examples. A great resource to learn modern OpenGL aimed at beginners." name="description"/>
+<meta content="!" name="fragment"/>
+
+<script>
+</script>
+<!--<script async='async' src='https://www.googletagservices.com/tag/js/gpt.js'></script>-->
+<script>
+</script>
+
+
+
+<script>
+        window.ezstandalone = window.ezstandalone || {};
+        ezstandalone.cmd = ezstandalone.cmd || [];
+    </script>
+<!--<script async src="https://media.ethicalads.io/media/client/ethicalads.min.js"></script>-->
+
+<script src="/js/jquery-1.11.0.min.js"></script>
+<script src="/js/hoverintent.js"></script>
+<link href="/layout.css" rel="stylesheet" type="text/css"/>
+<link href="/js/styles/obsidian.css" rel="stylesheet" type="text/css"/>
+<script src="/js/highlight.pack.js"></script>
+<script src="/js/functions.js"></script>
+<script src="/js/mathjax/MathJax.js?config=TeX-AMS_HTML" type="text/javascript"></script>
+<script>
+    // Has to be loaded last due to content bug 
+    MathJax.Hub.Config({
+        TeX: { equationNumbers: { autoNumber: "AMS" } }
+    });
+    </script>
+<script>hljs.initHighlightingOnLoad();</script>
+
+<link href="/lang/lang.css" rel="stylesheet"/><script defer="True" src="/lang/lang.js"></script></head>
+<body data-page="Advanced-OpenGL/Face-culling">
+<a href="/">
+<div id="header">
+</div>
+</a>
+<div id="supercontainer">
+<!-- 728x90/320x50 -->
+
+
+<div id="container">
+<div id="loading"></div>
+<script> 
+$(document).ready(function() {
+$('#menu-item4').mousedown(function() { MenuClick(4, true) });
+$('#menu-item48').mousedown(function() { MenuClick(48, true) });
+$('#menu-item56').mousedown(function() { MenuClick(56, true) });
+$('#menu-item63').mousedown(function() { MenuClick(63, true) });
+$('#menu-item100').mousedown(function() { MenuClick(100, true) });
+$('#menu-item102').mousedown(function() { MenuClick(102, true) });
+$('#menu-item113').mousedown(function() { MenuClick(113, true) });
+$('#menu-item116').mousedown(function() { MenuClick(116, true) });
+$('#menu-item78').mousedown(function() { MenuClick(78, true) });
+$('#menu-item81').mousedown(function() { MenuClick(81, true) });
+$('#menu-item85').mousedown(function() { MenuClick(85, true) });
+$('#menu-item125').mousedown(function() { MenuClick(125, true) });
+$('#menu-item128').mousedown(function() { MenuClick(128, true) });
+$('#menu-item129').mousedown(function() { MenuClick(129, true) });
+$('#menu-item133').mousedown(function() { MenuClick(133, true) });
+$('#menu-item134').mousedown(function() { MenuClick(134, true) });
+$('#menu-item138').mousedown(function() { MenuClick(138, true) });
+$('#menu-item142').mousedown(function() { MenuClick(142, true) });
+$('#menu-item143').mousedown(function() { MenuClick(143, true) });
+}); 
+</script>
+<div id="nav">
+<div id="social">
+<a href="https://github.com/JoeyDeVries/LearnOpenGL" target="_blank">
+<img class="social_ico" src="/img/github.png"/>
+</a>
+<a href="https://twitter.com/JoeyDeVriez" target="_blank">
+<img class="social_ico" src="/img/twitter.png"/>
+</a>
+</div>
+<img src="/img/nav-button_bottom-arrow.png" style="display: none"/><ol><li id="Introduction"><a href="/Introduction" id="menu-item1">Introduction </a></li><li id="Getting-started"><span class="closed" id="menu-item4">Getting started </span><ol id="menu-items-of4" style="display:none;"><li id="Getting-started/OpenGL"><a href="/Getting-started/OpenGL" id="menu-item49">OpenGL </a></li><li id="Getting-started/Creating-a-window"><a href="/Getting-started/Creating-a-window" id="menu-item5">Creating a window </a></li><li id="Getting-started/Hello-Window"><a href="/Getting-started/Hello-Window" id="menu-item6">Hello Window </a></li><li id="Getting-started/Hello-Triangle"><a href="/Getting-started/Hello-Triangle" id="menu-item38">Hello Triangle </a></li><li id="Getting-started/Shaders"><a href="/Getting-started/Shaders" id="menu-item39">Shaders </a></li><li id="Getting-started/Textures"><a href="/Getting-started/Textures" id="menu-item40">Textures </a></li><li id="Getting-started/Transformations"><a href="/Getting-started/Transformations" id="menu-item43">Transformations </a></li><li id="Getting-started/Coordinate-Systems"><a href="/Getting-started/Coordinate-Systems" id="menu-item44">Coordinate Systems </a></li><li id="Getting-started/Camera"><a href="/Getting-started/Camera" id="menu-item47">Camera </a></li><li id="Getting-started/Review"><a href="/Getting-started/Review" id="menu-item50">Review </a></li></ol></li><li id="Lighting"><span class="closed" id="menu-item48">Lighting </span><ol id="menu-items-of48" style="display:none;"><li id="Lighting/Colors"><a href="/Lighting/Colors" id="menu-item51">Colors </a></li><li id="Lighting/Basic-Lighting"><a href="/Lighting/Basic-Lighting" id="menu-item52">Basic Lighting </a></li><li id="Lighting/Materials"><a href="/Lighting/Materials" id="menu-item53">Materials </a></li><li id="Lighting/Lighting-maps"><a href="/Lighting/Lighting-maps" id="menu-item54">Lighting maps </a></li><li id="Lighting/Light-casters"><a href="/Lighting/Light-casters" id="menu-item55">Light casters </a></li><li id="Lighting/Multiple-lights"><a href="/Lighting/Multiple-lights" id="menu-item58">Multiple lights </a></li><li id="Lighting/Review"><a href="/Lighting/Review" id="menu-item57">Review </a></li></ol></li><li id="Model-Loading"><span class="closed" id="menu-item56">Model Loading </span><ol id="menu-items-of56" style="display:none;"><li id="Model-Loading/Assimp"><a href="/Model-Loading/Assimp" id="menu-item59">Assimp </a></li><li id="Model-Loading/Mesh"><a href="/Model-Loading/Mesh" id="menu-item60">Mesh </a></li><li id="Model-Loading/Model"><a href="/Model-Loading/Model" id="menu-item61">Model </a></li></ol></li><li id="Advanced-OpenGL"><span class="closed" id="menu-item63">Advanced OpenGL </span><ol id="menu-items-of63" style="display:none;"><li id="Advanced-OpenGL/Depth-testing"><a href="/Advanced-OpenGL/Depth-testing" id="menu-item72">Depth testing </a></li><li id="Advanced-OpenGL/Stencil-testing"><a href="/Advanced-OpenGL/Stencil-testing" id="menu-item73">Stencil testing </a></li><li id="Advanced-OpenGL/Blending"><a href="/Advanced-OpenGL/Blending" id="menu-item74">Blending </a></li><li id="Advanced-OpenGL/Face-culling"><a href="/Advanced-OpenGL/Face-culling" id="menu-item77">Face culling </a></li><li id="Advanced-OpenGL/Framebuffers"><a href="/Advanced-OpenGL/Framebuffers" id="menu-item65">Framebuffers </a></li><li id="Advanced-OpenGL/Cubemaps"><a href="/Advanced-OpenGL/Cubemaps" id="menu-item66">Cubemaps </a></li><li id="Advanced-OpenGL/Advanced-Data"><a href="/Advanced-OpenGL/Advanced-Data" id="menu-item69">Advanced Data </a></li><li id="Advanced-OpenGL/Advanced-GLSL"><a href="/Advanced-OpenGL/Advanced-GLSL" id="menu-item67">Advanced GLSL </a></li><li id="Advanced-OpenGL/Geometry-Shader"><a href="/Advanced-OpenGL/Geometry-Shader" id="menu-item68">Geometry Shader </a></li><li id="Advanced-OpenGL/Instancing"><a href="/Advanced-OpenGL/Instancing" id="menu-item70">Instancing </a></li><li id="Advanced-OpenGL/Anti-Aliasing"><a href="/Advanced-OpenGL/Anti-Aliasing" id="menu-item75">Anti Aliasing </a></li></ol></li><li id="Advanced-Lighting"><span class="closed" id="menu-item100">Advanced Lighting </span><ol id="menu-items-of100" style="display:none;"><li id="Advanced-Lighting/Advanced-Lighting"><a href="/Advanced-Lighting/Advanced-Lighting" id="menu-item101">Advanced Lighting </a></li><li id="Advanced-Lighting/Gamma-Correction"><a href="/Advanced-Lighting/Gamma-Correction" id="menu-item110">Gamma Correction </a></li><li id="Advanced-Lighting/Shadows"><span class="closed" id="menu-item102">Shadows </span><ol id="menu-items-of102" style="display:none;"><li id="Advanced-Lighting/Shadows/Shadow-Mapping"><a href="/Advanced-Lighting/Shadows/Shadow-Mapping" id="menu-item103">Shadow Mapping </a></li><li id="Advanced-Lighting/Shadows/Point-Shadows"><a href="/Advanced-Lighting/Shadows/Point-Shadows" id="menu-item104">Point Shadows </a></li></ol></li><li id="Advanced-Lighting/Normal-Mapping"><a href="/Advanced-Lighting/Normal-Mapping" id="menu-item106">Normal Mapping </a></li><li id="Advanced-Lighting/Parallax-Mapping"><a href="/Advanced-Lighting/Parallax-Mapping" id="menu-item107">Parallax Mapping </a></li><li id="Advanced-Lighting/HDR"><a href="/Advanced-Lighting/HDR" id="menu-item111">HDR </a></li><li id="Advanced-Lighting/Bloom"><a href="/Advanced-Lighting/Bloom" id="menu-item112">Bloom </a></li><li id="Advanced-Lighting/Deferred-Shading"><a href="/Advanced-Lighting/Deferred-Shading" id="menu-item108">Deferred Shading </a></li><li id="Advanced-Lighting/SSAO"><a href="/Advanced-Lighting/SSAO" id="menu-item109">SSAO </a></li></ol></li><li id="PBR"><span class="closed" id="menu-item113">PBR </span><ol id="menu-items-of113" style="display:none;"><li id="PBR/Theory"><a href="/PBR/Theory" id="menu-item114">Theory </a></li><li id="PBR/Lighting"><a href="/PBR/Lighting" id="menu-item115">Lighting </a></li><li id="PBR/IBL"><span class="closed" id="menu-item116">IBL </span><ol id="menu-items-of116" style="display:none;"><li id="PBR/IBL/Diffuse-irradiance"><a href="/PBR/IBL/Diffuse-irradiance" id="menu-item117">Diffuse irradiance </a></li><li id="PBR/IBL/Specular-IBL"><a href="/PBR/IBL/Specular-IBL" id="menu-item118">Specular IBL </a></li></ol></li></ol></li><li id="In-Practice"><span class="closed" id="menu-item78">In Practice </span><ol id="menu-items-of78" style="display:none;"><li id="In-Practice/Debugging"><a href="/In-Practice/Debugging" id="menu-item79">Debugging </a></li><li id="In-Practice/Text-Rendering"><a href="/In-Practice/Text-Rendering" id="menu-item80">Text Rendering </a></li><li id="In-Practice/2D-Game"><span class="closed" id="menu-item81">2D Game </span><ol id="menu-items-of81" style="display:none;"><li id="In-Practice/2D-Game/Breakout"><a href="/In-Practice/2D-Game/Breakout" id="menu-item82">Breakout </a></li><li id="In-Practice/2D-Game/Setting-up"><a href="/In-Practice/2D-Game/Setting-up" id="menu-item88">Setting up </a></li><li id="In-Practice/2D-Game/Rendering-Sprites"><a href="/In-Practice/2D-Game/Rendering-Sprites" id="menu-item83">Rendering Sprites </a></li><li id="In-Practice/2D-Game/Levels"><a href="/In-Practice/2D-Game/Levels" id="menu-item84">Levels </a></li><li id="In-Practice/2D-Game/Collisions"><span class="closed" id="menu-item85">Collisions </span><ol id="menu-items-of85" style="display:none;"><li id="In-Practice/2D-Game/Collisions/Ball"><a href="/In-Practice/2D-Game/Collisions/Ball" id="menu-item95">Ball </a></li><li id="In-Practice/2D-Game/Collisions/Collision-detection"><a href="/In-Practice/2D-Game/Collisions/Collision-detection" id="menu-item96">Collision detection </a></li><li id="In-Practice/2D-Game/Collisions/Collision-resolution"><a href="/In-Practice/2D-Game/Collisions/Collision-resolution" id="menu-item97">Collision resolution </a></li></ol></li><li id="In-Practice/2D-Game/Particles"><a href="/In-Practice/2D-Game/Particles" id="menu-item89">Particles </a></li><li id="In-Practice/2D-Game/Postprocessing"><a href="/In-Practice/2D-Game/Postprocessing" id="menu-item90">Postprocessing </a></li><li id="In-Practice/2D-Game/Powerups"><a href="/In-Practice/2D-Game/Powerups" id="menu-item91">Powerups </a></li><li id="In-Practice/2D-Game/Audio"><a href="/In-Practice/2D-Game/Audio" id="menu-item94">Audio </a></li><li id="In-Practice/2D-Game/Render-text"><a href="/In-Practice/2D-Game/Render-text" id="menu-item92">Render text </a></li><li id="In-Practice/2D-Game/Final-thoughts"><a href="/In-Practice/2D-Game/Final-thoughts" id="menu-item93">Final thoughts </a></li></ol></li></ol></li><li id="Guest-Articles"><span class="closed" id="menu-item125">Guest Articles </span><ol id="menu-items-of125" style="display:none;"><li id="Guest-Articles/How-to-publish"><a href="/Guest-Articles/How-to-publish" id="menu-item126">How to publish </a></li><li id="Guest-Articles/2020"><span class="closed" id="menu-item128">2020 </span><ol id="menu-items-of128" style="display:none;"><li id="Guest-Articles/2020/OIT"><span class="closed" id="menu-item129">OIT </span><ol id="menu-items-of129" style="display:none;"><li id="Guest-Articles/2020/OIT/Introduction"><a href="/Guest-Articles/2020/OIT/Introduction" id="menu-item130">Introduction </a></li><li id="Guest-Articles/2020/OIT/Weighted-Blended"><a href="/Guest-Articles/2020/OIT/Weighted-Blended" id="menu-item132">Weighted Blended </a></li></ol></li><li id="Guest-Articles/2020/Skeletal-Animation"><a href="/Guest-Articles/2020/Skeletal-Animation" id="menu-item131">Skeletal Animation </a></li></ol></li><li id="Guest-Articles/2021"><span class="closed" id="menu-item133">2021 </span><ol id="menu-items-of133" style="display:none;"><li id="Guest-Articles/2021/CSM"><a href="/Guest-Articles/2021/CSM" id="menu-item137">CSM </a></li><li id="Guest-Articles/2021/Scene"><span class="closed" id="menu-item134">Scene </span><ol id="menu-items-of134" style="display:none;"><li id="Guest-Articles/2021/Scene/Scene-Graph"><a href="/Guest-Articles/2021/Scene/Scene-Graph" id="menu-item135">Scene Graph </a></li><li id="Guest-Articles/2021/Scene/Frustum-Culling"><a href="/Guest-Articles/2021/Scene/Frustum-Culling" id="menu-item136">Frustum Culling </a></li></ol></li><li id="Guest-Articles/2021/Tessellation"><span class="closed" id="menu-item138">Tessellation </span><ol id="menu-items-of138" style="display:none;"><li id="Guest-Articles/2021/Tessellation/Height-map"><a href="/Guest-Articles/2021/Tessellation/Height-map" id="menu-item139">Height map </a></li><li id="Guest-Articles/2021/Tessellation/Tessellation"><a href="/Guest-Articles/2021/Tessellation/Tessellation" id="menu-item140">Tessellation </a></li></ol></li><li id="Guest-Articles/2021/DSA"><a href="/Guest-Articles/2021/DSA" id="menu-item141">DSA </a></li></ol></li><li id="Guest-Articles/2022"><span class="closed" id="menu-item142">2022 </span><ol id="menu-items-of142" style="display:none;"><li id="Guest-Articles/2022/Compute-Shaders"><span class="closed" id="menu-item143">Compute Shaders </span><ol id="menu-items-of143" style="display:none;"><li id="Guest-Articles/2022/Compute-Shaders/Introduction"><a href="/Guest-Articles/2022/Compute-Shaders/Introduction" id="menu-item144">Introduction </a></li></ol></li><li id="Guest-Articles/2022/Phys.-Based-Bloom"><a href="/Guest-Articles/2022/Phys.-Based-Bloom" id="menu-item145">Phys. Based Bloom </a></li><li id="Guest-Articles/2022/Area-Lights"><a href="/Guest-Articles/2022/Area-Lights" id="menu-item146">Area Lights </a></li></ol></li></ol></li><li id="Code-repository"><a href="/Code-repository" id="menu-item99">Code repository </a></li><li id="Translations"><a href="/Translations" id="menu-item119">Translations </a></li><li id="Privacy"><a href="/Privacy" id="menu-item147">Privacy </a></li><li id="About"><a href="/About" id="menu-item2">About </a></li></ol> <div id="menu_book">
+<a href="https://geni.us/learnopengl" target="_blank"><img class="clean" src="/book/below_menu.png"/></a>
+</div>
+<div id="donate">
+<a href="https://www.paypal.me/learnopengl/" target="_blank">
+<div id="donate_img"></div>
+<img src="/img/donate_button_hover.png" style="display: none"/>
+</a>
+</div>
+
+
+
+
+
+</div>
+<div id="content">
+<h1 data-blk="0" id="content-title">Face culling</h1>
+<h1 id="content-url" style="display:none;">Advanced-OpenGL/Face-culling</h1>
+<p data-blk="1">
+  Try mentally visualizing a 3D cube and count the maximum number of faces you'll be able to see from any direction. If your imagination is not too creative you probably ended up with a maximum number of 3. You can view a cube from any position and/or direction, but you would never be able to see more than 3 faces. So why would we waste the effort of drawing those other 3 faces that we can't even see. If we could discard those in some way we would save more than 50% of this cube's total fragment shader runs!
+</p>
+<note data-blk="2">
+  We say <em>more than 50%</em> instead of 50%, because from certain angles only 2 or even 1 face could be visible. In that case we'd save <strong>more</strong> than 50%.
+</note>
+<p data-blk="3">
+  This is a really great idea, but there's one problem we need to solve: how do we know if a face of an object is not visible from the viewer's point of view? If we imagine any closed shape, each of its faces has two sides. Each side would either <em>face</em> the user or show its back to the user. What if we could only render the faces that are <em>facing</em> the viewer?
+</p>
+<p data-blk="4">
+  This is exactly what <def>face culling</def> does. OpenGL checks all the faces that are <def>front facing</def> towards the viewer and renders those while discarding all the faces that are <def>back facing</def>, saving us a lot of fragment shader calls. We do need to tell OpenGL which of the faces we use are actually the front faces and which faces are the back faces. OpenGL uses a clever trick for this by analyzing the <def>winding order</def> of the vertex data.
+</p>
+<h2 data-blk="5">Winding order</h2>
+<p data-blk="6">
+  When we define a set of triangle vertices we're defining them in a certain winding order that is either <def>clockwise</def> or <def>counter-clockwise</def>. Each triangle consists of 3 vertices and we specify those 3 vertices in a winding order as seen from the center of the triangle.
+</p>
+<img alt="Winding order of OpenGL triangles" class="clean" src="/img/advanced/faceculling_windingorder.png"/>
+<p data-blk="7">
+  As you can see in the image we first define vertex <code>1</code> and from there we can choose whether the next vertex is <code>2</code> or <code>3</code>. This choice defines the winding order of this triangle. The following code illustrates this:
+</p>
+<pre><code>
+float vertices[] = {
+    // clockwise
+    vertices[0], // vertex 1
+    vertices[1], // vertex 2
+    vertices[2], // vertex 3
+    // counter-clockwise
+    vertices[0], // vertex 1
+    vertices[2], // vertex 3
+    vertices[1]  // vertex 2  
+};
+</code></pre>
+<p data-blk="8">
+  Each set of 3 vertices that form a triangle primitive thus contain a winding order. OpenGL uses this information when rendering your primitives to determine if a triangle is a <def>front-facing</def> or a <def>back-facing</def> triangle. By default, triangles defined with counter-clockwise vertices are processed as front-facing triangles.
+</p>
+<p data-blk="9">
+  When defining your vertex order you visualize the corresponding triangle as if it was facing you, so each triangle that you're specifying should be counter-clockwise as if you're directly facing that triangle. The cool thing about specifying all your vertices like this is that the actual winding order is calculated at the rasterization stage, so when the vertex shader has already run. The vertices are then seen as from the <strong>viewer's point of view</strong>. 
+</p>
+<p data-blk="10">
+  All the triangle vertices that the viewer is then facing are indeed in the correct winding order as we specified them, but the vertices of the triangles at the other side of the cube are now rendered in such a way that their winding order becomes reversed. The result is that the triangles we're facing are seen as front-facing triangles and the triangles at the back are seen as back-facing triangles. The following image shows this effect:
+</p>
+<img alt="Image of viewer seeing front or back facing triangles" class="clean" src="/img/advanced/faceculling_frontback.png"/>
+<p data-blk="11">
+  In the vertex data we defined both triangles in counter-clockwise order (the front and back triangle as 1, 2, 3). However, from the viewer's direction the back triangle is rendered clockwise if we draw it in the order of 1, 2 and 3 from the viewer's current point of view. Even though we specified the back triangle in counter-clockwise order, it is now rendered in a clockwise order. This is exactly what we  want to <def>cull</def> (discard) non-visible faces!
+</p>
+<h2 data-blk="12">Face culling</h2>
+<p data-blk="13">
+  At the start of the chapter we said that OpenGL is able to discard triangle primitives if they're rendered as back-facing triangles. Now that we know how to set the winding order of the vertices we can start using OpenGL's <def>face culling</def> option which is disabled by default.  
+</p>
+<p data-blk="14">
+  The cube vertex data we used in the previous chapters wasn't defined with the counter-clockwise winding order in mind, so I updated the vertex data to reflect a counter-clockwise winding order which you can copy from <a href="/code_viewer.php?code=advanced/faceculling_vertexdata" target="_blank">here</a>. It's a good practice to try and visualize that these vertices are indeed all defined in a counter-clockwise order for each triangle.
+</p>
+<p data-blk="15">
+  To enable face culling we only have to enable OpenGL's <var>GL_CULL_FACE</var> option:
+</p>
+<pre><code>
+<function id="60">glEnable</function>(GL_CULL_FACE);  
+</code></pre>
+<p data-blk="16">
+  From this point on, all the faces that are not front-faces are discarded (try flying inside the cube to see that all inner faces are indeed discarded). Currently we save over 50% of performance on rendering fragments if OpenGL decides to render the back faces first (otherwise depth testing would've discarded them already). Do note that this only really works with closed shapes like a cube. We do have to disable face culling again when we draw the grass leaves from the <a href="/Advanced-OpenGL/Blending" target="_blank">previous</a> chapter, since their front <strong>and</strong> back face should be visible.
+</p>
+<p data-blk="17">
+  OpenGL allows us to change the type of face we want to cull as well. What if we want to cull front faces and not the back faces? We can define this behavior with <fun><function id="74">glCullFace</function></fun>:
+</p>
+<pre><code>
+<function id="74">glCullFace</function>(GL_FRONT);  
+</code></pre>
+<p data-blk="18">
+  The <fun><function id="74">glCullFace</function></fun> function has three possible options:
+</p>
+<ul>
+<li data-blk="19"><var>GL_BACK</var>: Culls only the back faces.</li>
+<li data-blk="20"><var>GL_FRONT</var>: Culls only the front faces.</li>
+<li data-blk="21"><var>GL_FRONT_AND_BACK</var>: Culls both the front and back faces.</li>
+</ul>
+<p data-blk="22">
+  The initial value of <fun><function id="74">glCullFace</function></fun> is <var>GL_BACK</var>. We can also tell OpenGL we'd rather prefer clockwise faces as the front-faces instead of counter-clockwise faces via <fun><function id="75">glFrontFace</function></fun>:
+</p>
+<pre><code>
+<function id="75">glFrontFace</function>(GL_CCW);  
+</code></pre>
+<p data-blk="23">
+  The default value is <var>GL_CCW</var> that stands for counter-clockwise ordering with the other option being <var>GL_CW</var> which (obviously) stands for clockwise ordering.
+</p>
+<p data-blk="24">
+  As a simple test we could reverse the winding order by telling OpenGL that the front-faces are now determined by a clockwise ordering instead of a counter-clockwise ordering:
+</p>
+<pre><code>
+<function id="60">glEnable</function>(GL_CULL_FACE);
+<function id="74">glCullFace</function>(GL_BACK);
+<function id="75">glFrontFace</function>(GL_CW);  
+</code></pre>
+<p data-blk="25">
+  The result is that only the back faces are rendered:
+</p>
+<img alt="Image of faceculling with clockwise ordering, only culling the front faces" class="clean" src="/img/advanced/faceculling_reverse.png"/>
+<p data-blk="26">
+  Note that you can create the same effect by culling front faces with the default counter-clockwise winding order:
+</p>
+<pre><code>
+<function id="60">glEnable</function>(GL_CULL_FACE);
+<function id="74">glCullFace</function>(GL_FRONT);  
+</code></pre>
+<p data-blk="27">
+  As you can see, face culling is a great tool for increasing performance of your OpenGL applications with minimal effort; especially as all 3D applications export models with consistent winding orders (CCW by default). You do have to keep track of the objects that will actually benefit from face culling and which objects shouldn't be culled at all. 
+</p>
+<h2 data-blk="28">Exercises</h2>
+<ul>
+<li data-blk="29">Can you re-define the vertex data by specifying each triangle in clockwise order and then render the scene with clockwise triangles set as the front faces: <a href="/code_viewer.php?code=advanced/faceculling-exercise1" target="_blank">solution</a></li>
+</ul> </div>
+<div id="hover">
+        HI
+    </div>
+<!-- 728x90/320x50 sticky footer -->
+
+</div> <!-- container div -->
+</div> <!-- super container div -->
+</body>
+</html>

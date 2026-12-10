@@ -1,0 +1,168 @@
+{
+ "path": "Model-Loading/Assimp",
+ "blocks": [
+  {
+   "i": 0,
+   "tag": "h1",
+   "kind": "title",
+   "html": "Assimp"
+  },
+  {
+   "i": 1,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n  In all the scenes so far we've been extensively playing with our little container friend, but over time, even our best friends can get a little boring. In bigger graphics applications, there are usually lots of complicated and interesting models that are much prettier to look at than a static container. However, unlike the container object, we can't really manually define all the vertices, normals, and texture coordinates of complicated shapes like houses, vehicles, or human-like characters.  What we want instead, is to <em>import</em> these models into the application; models that were carefully designed by 3D artists in tools like <a href=\"http://www.blender.org/\" target=\"_blank\">Blender</a>, <a href=\"http://www.autodesk.nl/products/3ds-max/overview\" target=\"_blank\">3DS Max</a> or <a href=\"http://www.autodesk.com/products/autodesk-maya/overview\" target=\"_blank\">Maya</a>.\n"
+  },
+  {
+   "i": 2,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n  These so called <def>3D modeling tools</def> allow artists to create complicated shapes and apply textures to them via a process called <def>uv-mapping</def>. The tools then automatically generate all the vertex coordinates, vertex normals, and texture coordinates while exporting them to a model file format we can use. This way, artists have an extensive toolkit to create high quality models without having to care too much about the technical details. All the technical aspects are hidden in the exported model file. We, as graphics programmers, <strong>do</strong> have to care about these technical details though.\n"
+  },
+  {
+   "i": 3,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n  It is our job to parse these exported model files and extract all the relevant information so we can store them in a format that OpenGL understands. A common issue is that there are dozens of different file formats where each exports the model data in its own unique way. Model formats like the <a href=\"http://en.wikipedia.org/wiki/Wavefront_.obj_file\" target=\"_blank\">Wavefront .obj</a> only contains model data with minor material information like model colors and diffuse/specular maps, while model formats like the XML-based <a href=\"http://en.wikipedia.org/wiki/COLLADA\" target=\"_blank\">Collada file format</a> are extremely extensive and contain models, lights, many types of materials, animation data, cameras, complete scene information, and much more. The wavefront object format is generally considered to be an easy-to-parse model format. It is recommended to visit the Wavefront's wiki page at least once to see how such a file format's data is structured. This should give you a basic perception of how  model file formats are generally structured.\n"
+  },
+  {
+   "i": 4,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n  All by all, there are many different file formats where a common general structure between them usually does not exist. So if we want to import a model from these file formats, we'd have to write an importer ourselves for each of the file formats we want to import. Luckily for us, there just happens to be a library for this.  \n"
+  },
+  {
+   "i": 5,
+   "tag": "h2",
+   "kind": "heading",
+   "html": "A model loading library"
+  },
+  {
+   "i": 6,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n  A very popular model importing library out there is called <a href=\"http://assimp.org/\" target=\"_blank\">Assimp</a> that stands for <em>Open Asset Import Library</em>.  Assimp is able to import dozens of different model file formats (and export to some as well) by loading all the model's data into Assimp's generalized data structures. As soon as Assimp has loaded the model, we can retrieve all the data we need from Assimp's data structures. Because the data structure of Assimp stays the same, regardless of the type of file format we imported, it abstracts us from all the different file formats out there. \n"
+  },
+  {
+   "i": 7,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n  When importing a model via Assimp it loads the entire model into a <em>scene</em> object that contains all the data of the imported model/scene. Assimp then has a collection of nodes where each node contains indices to data stored in the scene object where each node can have any number of children. A (simplistic) model of Assimp's structure is shown below:\n"
+  },
+  {
+   "i": null,
+   "tag": "img",
+   "kind": "img",
+   "src": "/img/model_loading/assimp_structure.png",
+   "sig": "assimp_structure.png"
+  },
+  {
+   "i": 8,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n"
+  },
+  {
+   "i": 9,
+   "tag": "li",
+   "kind": "li",
+   "html": "All the data of the scene/model is contained in the <u>Scene</u> object like all the materials and the meshes. It also contains a reference to the root node of the scene."
+  },
+  {
+   "i": 10,
+   "tag": "li",
+   "kind": "li",
+   "html": "The <u>Root node</u> of the scene may contain children nodes (like all other nodes) and could have a set of indices that point to mesh data in the scene object's <var>mMeshes</var> array. The scene's <var>mMeshes</var> array contains the actual <u>Mesh</u> objects, the values in the <var>mMeshes</var> array of a node are only indices for the scene's meshes array."
+  },
+  {
+   "i": 11,
+   "tag": "li",
+   "kind": "li",
+   "html": "A <u>Mesh</u> object itself contains all the relevant data required for rendering, think of vertex positions, normal vectors, texture coordinates, faces, and the material of the object."
+  },
+  {
+   "i": 12,
+   "tag": "li",
+   "kind": "li",
+   "html": "A mesh contains several faces. A <u>Face</u> represents a render primitive of the object (triangles, squares, points). A face contains the indices of the vertices that form a primitive. Because the vertices and the indices are separated, this makes it easy for us to render via an index buffer (see <a href=\"/Getting-started/Hello-Triangle\" target=\"_blank\">Hello Triangle</a>)."
+  },
+  {
+   "i": 13,
+   "tag": "li",
+   "kind": "li",
+   "html": "Finally a mesh also links to a <u>Material</u> object that hosts several functions to retrieve the material properties of an object. Think of colors and/or texture maps (like diffuse and specular maps)."
+  },
+  {
+   "i": 14,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n  What we want to do is: first load an object into a <u>Scene</u> object, recursively retrieve the corresponding <u>Mesh</u> objects from each of the nodes (we recursively search each node's children), and process each <u>Mesh</u> object to retrieve the vertex data, indices, and its material properties. The result is then a collection of mesh data that we want to contain in a single <code>Model</code> object.\n"
+  },
+  {
+   "i": 15,
+   "tag": "note",
+   "kind": "note",
+   "html": "\n<strong>Mesh</strong><br/>\n  When modeling objects in modeling toolkits, artists generally do not create an entire model out of a single shape. Usually, each model has several sub-models/shapes that it consists of. Each of those single shapes is called a <def>mesh</def>. Think of a human-like character: artists usually model the head, limbs, clothes, and weapons all as separate components, and the combined result of all these meshes represents the final model. A single mesh is the minimal representation of what we need to draw an object in OpenGL (vertex data, indices, and material properties). A model (usually) consists of several meshes.\n"
+  },
+  {
+   "i": 16,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n  In the <a href=\"/Model-Loading/Mesh\" target=\"_blank\">next</a> chapters we'll create our own <fun>Model</fun> and <fun>Mesh</fun> class that load and store imported models using the structure we've just described. If we then want to draw a model, we do not render the model as a whole, but we render all of the individual meshes that the model is composed of. However, before we can start importing models, we first need to actually include Assimp in our project.\n"
+  },
+  {
+   "i": 17,
+   "tag": "h2",
+   "kind": "heading",
+   "html": "Building Assimp"
+  },
+  {
+   "i": 18,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n    You can download Assimp from their <a href=\"https://github.com/assimp/assimp/blob/master/Build.md\" target=\"_blank\">GitHub</a> page and choose the corresponding version. For this writing, the Assimp version used was version <code>3.1.1</code>. It is advised to compile the libraries by yourself, since their pre-compiled libraries don't always work on all systems. Review the <a href=\"/Getting-started/Creating-a-window\" target=\"_blank\">Creating a window</a> chapter if you forgot how to compile a library by yourself via CMake.\n"
+  },
+  {
+   "i": 19,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n  A few issues can come up while building Assimp, so I'll note them down here with their solutions in case any of you get the same errors:\n  "
+  },
+  {
+   "i": 20,
+   "tag": "li",
+   "kind": "li",
+   "html": "CMake continually gives errors while retrieving the configuration list about DirectX libraries missing, messages like: \n<pre><code>\nCould not locate DirectX\nCMake Error at cmake-modules/FindPkgMacros.cmake:110 (message):\nRequired library DirectX not found! Install the library (including dev packages) \nand try again. If the library is already installed, set the missing variables \nmanually in cmake.\n</code></pre>\n      The solution here is to install the DirectX SDK in case you haven't installed this before. You can download the SDK from <a href=\"http://www.microsoft.com/en-us/download/details.aspx?id=6812\" target=\"_blank\">here</a>."
+  },
+  {
+   "i": 21,
+   "tag": "li",
+   "kind": "li",
+   "html": "While installing the DirectX SDK, a possible error code of <code>s1023</code> could pop up. In that case you first want to de-install the C++ Redistributable package(s) before installing the SDK."
+  },
+  {
+   "i": 22,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n  Once the configuration is completed, you can generate a solution file, open it, and compile the libraries (either as a release version or a debug version, whatever floats your boat). Be sure to compile it for 64-bit as all LearnOpenGL code is 64 bit. \n"
+  },
+  {
+   "i": 23,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n  The default configuration builds Assimp as a dynamic library so we need to include the resulting DLL named <code>assimp.dll</code> (or with some post-fix) alongside the application's binaries. You can simply copy the DLL to the same folder where your application's executable is located.\n"
+  },
+  {
+   "i": 24,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n  After compiling the generated solution, the resulting library and DLL file are located in the <code>code/Debug</code> or <code>code/Release</code> folder. Then simply move the lib and DLL to their appropriate locations, link them from your solution, and be sure to copy Assimp's headers to your <code>include</code> directory (the header files are found in the <code>include</code> folder in the files downloaded from Assimp).\n"
+  },
+  {
+   "i": 25,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n  By now you should have compiled Assimp and linked it to your application. If you still received any unreported error, feel free to ask for help in the comments.\n"
+  }
+ ]
+}

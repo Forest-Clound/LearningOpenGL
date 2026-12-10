@@ -1,0 +1,9 @@
+{
+ "blocks": {
+  "45": "我们先来复习一下，看看一般的直角三角形（有一条边成 90 度角）的情况：<img class=\"clean\" src=\"/img/getting-started/camera_triangle.png\"/>",
+  "46": "如果把斜边的长度定义为 <code>1</code>，根据三角学（soh cah toa）可知，邻边的长度为 \\(\\cos \\ \\color{red}x/\\color{purple}h = \\cos \\ \\color{red}x/\\color{purple}1 = \\cos\\ \\color{red}x\\)，对边的长度为 \\(\\sin \\ \\color{green}y/\\color{purple}h = \\sin \\ \\color{green}y/\\color{purple}1 = \\sin\\ \\color{green}y\\)。这就给出了在给定角度下求直角三角形 <code>x</code>、<code>y</code> 两边长度的一般公式。让我们用它来计算方向向量的分量。",
+  "48": "如果把偏航角（yaw）想象成从 <code>x</code> 边开始逆时针的角度，可以看到 <code>x</code> 边的长度与 <code>cos(yaw)</code> 相关；类似地，<code>z</code> 边的长度与 <code>sin(yaw)</code> 相关。",
+  "49": "结合这些知识和给定的 <code>yaw</code> 值，我们就可以用它来构建摄像机的方向向量：",
+  "50": "这样就解决了如何由偏航角得到一个 3D 方向向量，但还需要把俯仰角（pitch）也考虑进来。现在让我们假设自己坐在 <code>xz</code> 平面上来观察 <code>y</code> 轴方向："
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "blocks": {
+  "13": "如果将我们的线性变换矩阵 M 作用于余弦分布以得到 BRDF 近似，那么我们也可以按相反的顺序计算，从而优雅地求解积分。这个思路如下图所示。正如作者所建议的，我们可以把它想象成\u201c变换回余弦空间\u201d。",
+  "34": "片段着色器",
+  "76": "<span>[1]</span> <i> Real-Time Polygonal-Light Shading with Linearly Transformed Cosines</i>（实时多边形光源着色：线性变换余弦），ACM Siggraph '16<!--'-->, <a href=\"https://drive.google.com/file/d/0BzvWIdpUpRx_d09ndGVjNVJzZjA/view?resourcekey=0-21tmiqk55JIZU8UoeJatXQ\" target=\"_blank\">LTC.pdf</a>",
+  "77": "<span>[2]</span> <i> Real-Time Area Lighting: a Journey from Research to Production</i>（实时区域光照：从研究到产品的旅程），Stephen Hill 的演示幻灯片：<a href=\"https://advances.realtimerendering.com/s2016/s2016_ltc_rnd.pdf\" target=\"_blank\">s2016_ltc_rnd.pdf</a>",
+  "78": "<span>[3]</span> <i> Real-Time Polygonal-Light Shading with Linearly Transformed Cosines</i>，Eric Heitz 的演示幻灯片：<a href=\"https://drive.google.com/file/d/0BzvWIdpUpRx_Z2pZWWFtam5xTFE/view?resourcekey=0-K9rJBtyrgGtxfP3XHDUCyQ\" target=\"_blank\">slides.pdf</a>",
+  "79": "<span>[4]</span> 主要参考 GitHub 仓库：<a href=\"https://github.com/selfshadow/ltc_code\" target=\"_blank\">https://github.com/selfshadow/ltc_code</a>。包含预计算矩阵、WebGL 示例源码，以及用不同 BRDF 模型重新计算矩阵的源码。",
+  "80": "<span>[5]</span> <i> Lighting with Linearly Transformed Cosines</i>，Tom Grove 进一步研究该技术的博客文章。<a href=\"https://tomgroveblog.wordpress.com/2016/04/30/ltcpost/\" target=\"_blank\">博客</a>",
+  "81": "<span>[6]</span> <i> Real-Time Polygonal-Light Shading with Linearly Transformed Cosines</i>，展示该技术的补充视频：<a href=\"https://www.youtube.com/watch?v=ZLRgEN7AQgM&amp;ab_channel=JonathanDupuy\" target=\"_blank\">Youtube</a>",
+  "82": "<span>[7]</span> <i> Adam - Unity</i>，Unity Demo 团队使用该技术制作的获奖实时渲染短片：<a href=\"https://www.youtube.com/watch?v=GXI0l3yqBrA&amp;ab_channel=Unity\" target=\"_blank\">Youtube</a>",
+  "83": "<span>[8]</span> 交互式 WebGL 演示：<a href=\"https://blog.selfshadow.com/ltc/webgl/ltc_quad.html\" target=\"_blank\">blog.selfshadow.com</a>",
+  "84": "<span>[9]</span> <i> Combining Analytic Direct Illumination and Stochastic Shadows</i>，Eric Heitz 等：<a href=\"https://research.nvidia.com/sites/default/files/pubs/2018-05_Combining-Analytic-Direct//I3D2018_combining.pdf\" target=\"_blank\">I3D2018 combining.pdf</a>",
+  "85": "<span>[10]</span> <i> Fast Analytic Soft Shadows from Area Lights</i>，Aakash KT 等：<a href=\"https://diglib.eg.org/bitstream/handle/10.2312/sr20211295/111-120.pdf\" target=\"_blank\">111-120.pdf</a>",
+  "86": "<span>[11]</span> <i> 斯托克斯定理（Stoke's theorem）</i>：<a href=\"https://en.wikipedia.org/wiki/Stokes%27_theorem\" target=\"_blank\">维基百科</a>",
+  "87": "<span>[12]</span> <i> Linear-Light Shading with Linearly Transformed Cosines</i>：<a href=\"https://hal.archives-ouvertes.fr/hal-02155101/document\" target=\"_blank\">HAL 档案</a>"
+ }
+}

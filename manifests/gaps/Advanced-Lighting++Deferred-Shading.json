@@ -1,0 +1,8 @@
+[
+ {
+  "i": 41,
+  "tag": "p",
+  "kind": "text",
+  "html": "What we need to do, is first copy the depth information stored in the geometry pass into the default framebuffer's depth buffer and only then render the light cubes. This way the light cubes' fragments are only rendered when on top of the previously rendered geometry."
+ }
+]

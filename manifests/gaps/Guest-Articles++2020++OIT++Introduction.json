@@ -1,0 +1,296 @@
+[
+ {
+  "i": 0,
+  "tag": "h1",
+  "kind": "title",
+  "html": "Introduction"
+ },
+ {
+  "i": 1,
+  "tag": "p",
+  "kind": "text",
+  "html": "In the <a href=\"/Advanced-OpenGL/Blending\" target=\"_blank\">Blending</a> chapter, the subject of color blending was introduced. Blending is the way of implementing transparent surfaces in a 3D scene. In short, transparency delves into the subject of drawing semi-solid or fully see-through objects like glasses in computer graphics. The idea is explained up to a suitable point in that chapter, so if you're unfamiliar with the topic, better read Blending first."
+ },
+ {
+  "i": 2,
+  "tag": "p",
+  "kind": "text",
+  "html": "In this article, we are scratching the surface of this topic a bit further, since there are so many techniques involved in implementing such an effect in a 3D environment."
+ },
+ {
+  "i": 3,
+  "tag": "p",
+  "kind": "text",
+  "html": "To begin with, we are going to discuss about the limitations of the graphics library/hardware and the hardships they entail, and the reason that why transparency is such a tricky subject. Later on, we will introduce and briefly review some of the more well-known transparency techniques that have been invented and used for the past twenty years associated with the current hardware. Ultimately, we are going to focus on explaining and implementing one of them, which will be the subject of the following part of this article."
+ },
+ {
+  "i": 4,
+  "tag": "p",
+  "kind": "text",
+  "html": "Note that the goal of this article is to introduce techniques which have significantly better performance than the technique that was used in the Blending chapter. Otherwise, there isn't a genuinely compelling reason to expand on that matter."
+ },
+ {
+  "i": 5,
+  "tag": "h2",
+  "kind": "heading",
+  "html": "Graphics library/hardware limitations"
+ },
+ {
+  "i": 6,
+  "tag": "p",
+  "kind": "text",
+  "html": "The reason that this article exists, and you're reading it, is that there is no direct way to draw transparent surfaces with the current technology. Many people wish, that it was as simple as turning on a flag in their graphics API, but that's a fairy tale. Whether, this is a limitation of the graphics libraries or video cards, that's debatable."
+ },
+ {
+  "i": 7,
+  "tag": "p",
+  "kind": "text",
+  "html": "As explained in the Blending chapter, the source of this problem arises from combining depth testing and color blending. At the fragment stage, there is no buffer like the depth buffer for transparent pixels that would tell the graphics library, which pixels are fully visible or semi-visible. One of the reasons could be, that there is no efficient way of storing the information of transparent pixels in such a buffer that can hold an infinite number of pixels for each coordinate on the screen. Since each transparent pixel could expose its underlying pixels, therefore there needs to be a way to store different layers of all pixels for all screen coordinates."
+ },
+ {
+  "i": 8,
+  "tag": "p",
+  "kind": "text",
+  "html": "This limitation leaves us to think for a way to overcome such an issue and since neither the graphics library nor the hardware gives us a hand, this all has to be done by the developer with the tools at hand. We will examine two methods which are prominent in this subject. One being, <def>ordered transparency</def> and the other <def>order-independent transparency</def>."
+ },
+ {
+  "i": 9,
+  "tag": "h2",
+  "kind": "heading",
+  "html": "Ordered transparency"
+ },
+ {
+  "i": 10,
+  "tag": "p",
+  "kind": "text",
+  "html": "The most convenient solution to overcome this issue, is to sort your transparent objects, so they're either drawn from the furthest to the nearest, or from the nearest to the furthest in relation to the camera's position. This way, the depth testing wouldn't affect the outcome of those pixels that have been drawn after/before but over/under a further/closer object. However major the expenditure this method entails for the CPU, it was used in many early games that probably most of us have played."
+ },
+ {
+  "i": 11,
+  "tag": "p",
+  "kind": "text",
+  "html": "For example, the sample image below shows the importance of blending order. The top part of the image produces an incorrect result with unordered alpha blending, while the bottom correctly sorts the geometry. Note lower visibility of the skeletal structure without correct depth ordering. This image is from <a href=\"http://gpuopen.com/archive/gpu-demos/radeon-hd-5000-series-graphics-real-time-demos/\" target=\"_blank\">ATI Mecha Demo</a>:"
+ },
+ {
+  "i": 12,
+  "tag": "p",
+  "kind": "text",
+  "html": "So far, we have understood that in order to overcome the limitation of current technology to draw transparent objects, we need order for our transparent objects to be displayed properly on the screen. Ordering takes away performance from your application, and since most of 3D applications are running in real-time, this will be so much more evident as you perform sorting at every frame."
+ },
+ {
+  "i": 13,
+  "tag": "p",
+  "kind": "text",
+  "html": "Therefore, we will be looking into the world of order-independent transparency techniques and to find one which better suits our purpose and furthermore our pipeline, so we don't have to sort the objects before drawing."
+ },
+ {
+  "i": 14,
+  "tag": "h2",
+  "kind": "heading",
+  "html": "Order-independent transparency"
+ },
+ {
+  "i": 15,
+  "tag": "p",
+  "kind": "text",
+  "html": "Order-independent transparency or for short <def>OIT</def>, is a technique which doesn't require us to draw our transparent objects in an orderly fashion. At first glance, this will give us back the CPU cycles that we were taking for sorting the objects, but at the same time OIT techniques have their pros and cons."
+ },
+ {
+  "i": 16,
+  "tag": "p",
+  "kind": "text",
+  "html": "The goal of OIT techniques is to eliminate the need of sorting transparent objects at draw time. Depending on the technique, some of them must sort fragments for an accurate result, but only at a later stage when all the draw calls have been made, and some of them don't require sorting, but results are approximated."
+ },
+ {
+  "i": 17,
+  "tag": "h3",
+  "kind": "heading",
+  "html": "History"
+ },
+ {
+  "i": 18,
+  "tag": "p",
+  "kind": "text",
+  "html": "Some of the more advanced techniques that have been invented to overcome the limitation of rendering transparent surfaces, explicitly use a buffer (e.g. a linked list or a 3D array such as [x][y][z]) that can hold multiple layers of pixels' information and can sort pixels on the GPU, normally because of its parallel processing power, as opposed to CPU."
+ },
+ {
+  "i": 19,
+  "tag": "note",
+  "kind": "note",
+  "html": "The <a href=\"https://en.wikipedia.org/wiki/A-buffer\" target=\"_blank\">A-buffer</a> is a computer graphics technique introduced in 1984 which stores per-pixel lists of fragment data (including <a href=\"https://en.wikipedia.org/wiki/Micropolygon\" target=\"_blank\">micro-polygon</a> information) in a software rasterizer, <a href=\"https://en.wikipedia.org/wiki/Reyes_rendering\" target=\"_blank\">REYES</a>, originally designed for anti-aliasing but also supporting transparency."
+ },
+ {
+  "i": 20,
+  "tag": "p",
+  "kind": "text",
+  "html": "At the same time, there has been hardware capable of facilitating this task by performing on-hardware calculations which is the most convenient way for a developer to have access to transparency out of the box."
+ },
+ {
+  "i": 21,
+  "tag": "note",
+  "kind": "note",
+  "html": "<a href=\"https://en.wikipedia.org/wiki/Dreamcast#Hardware\" target=\"_blank\">SEGA Dreamcast</a> was one of the few consoles that had automatic per-pixel translucency sorting, implemented in its hardware."
+ },
+ {
+  "i": 22,
+  "tag": "p",
+  "kind": "text",
+  "html": "Commonly, OIT techniques are separated into two categories which are <def>exact</def> and <def>approximate</def>. Respectively, exact will result in better images with an accurate transparency which suits every scenario, while approximate although resulting in good-looking images, lacks accuracy in complex scenes."
+ },
+ {
+  "i": 23,
+  "tag": "h3",
+  "kind": "heading",
+  "html": "Exact OIT"
+ },
+ {
+  "i": 24,
+  "tag": "p",
+  "kind": "text",
+  "html": "These techniques accurately compute the final color, for which all fragments must be sorted. For high depth complexity scenes, sorting becomes the bottleneck."
+ },
+ {
+  "i": 25,
+  "tag": "p",
+  "kind": "text",
+  "html": "One issue with the sorting stage is <def>local memory limited occupancy</def>, in this case a <a href=\"https://en.wikipedia.org/wiki/Single_Instruction_Multiple_Threads\" target=\"_blank\">single instruction, multiple threads</a> attribute relating to the throughput and operation latency hiding of GPUs. Although, <a href=\"http://diglib.eg.org/handle/10.2312/PE.PG.PG2013short.059-064\" target=\"_blank\">BMA</a> (backwards memory allocation) can group pixels by their depth complexity and sort them in batches to improve the occupancy and hence performance of low depth complexity pixels in the context of a potentially high depth complexity scene. Up to a 3× overall OIT performance increase is reported."
+ },
+ {
+  "i": 26,
+  "tag": "note",
+  "kind": "note",
+  "html": "The sorting stage requires relatively large amounts of temporary memory in shaders that is usually conservatively allocated at a maximum, which impacts memory occupancy and performance."
+ },
+ {
+  "i": 27,
+  "tag": "p",
+  "kind": "text",
+  "html": "Sorting is typically performed in a local array, however performance can be improved further by making use of the GPU's memory hierarchy and sorting in registers, similarly to an <a href=\"https://en.wikipedia.org/wiki/External_sorting#External_merge_sort\" target=\"_blank\">external merge sort</a>, especially in conjunction with BMA."
+ },
+ {
+  "i": 28,
+  "tag": "h3",
+  "kind": "heading",
+  "html": "Approximate OIT"
+ },
+ {
+  "i": 29,
+  "tag": "p",
+  "kind": "text",
+  "html": "Approximate OIT techniques relax the constraint of exact rendering to provide faster results. Higher performance can be gained from not having to store all fragments or only partially sorting the geometry. A number of techniques also compress, or reduce, the fragment data. These include:"
+ },
+ {
+  "i": 30,
+  "tag": "li",
+  "kind": "li",
+  "html": "Stochastic Transparency: draw in a higher resolution in full opacity but discard some fragments. Down-sampling will then yield transparency."
+ },
+ {
+  "i": 31,
+  "tag": "li",
+  "kind": "li",
+  "html": "Adaptive Transparency: a two-pass technique where the first constructs a visibility function which compresses on the fly (this compression avoids having to fully sort the fragments) and the second uses this data to composite unordered fragments. Intel's pixel synchronization avoids the need to store all fragments, removing the unbounded memory requirement of many other OIT techniques."
+ },
+ {
+  "i": 32,
+  "tag": "h3",
+  "kind": "heading",
+  "html": "Techniques"
+ },
+ {
+  "i": 33,
+  "tag": "p",
+  "kind": "text",
+  "html": "Some of the OIT techniques that have been commonly used in the industry are as follows:"
+ },
+ {
+  "i": 34,
+  "tag": "li",
+  "kind": "li",
+  "html": "<a href=\"https://en.wikipedia.org/wiki/Depth_peeling\" target=\"_blank\">Depth peeling</a>: Introduced in 2001, described a hardware accelerated OIT technique which utilizes the depth buffer to peel a layer of pixels at each pass. With limitations in graphics hardware the scene's geometry had to be rendered many times."
+ },
+ {
+  "i": 35,
+  "tag": "li",
+  "kind": "li",
+  "html": "<a href=\"http://developer.download.nvidia.com/SDK/10/opengl/src/dual_depth_peeling/doc/DualDepthPeeling.pdf\" target=\"_blank\">Dual depth peeling</a>: Introduced in 2008, improves on the performance of depth peeling, still with many-pass rendering limitation."
+ },
+ {
+  "i": 36,
+  "tag": "li",
+  "kind": "li",
+  "html": "<a href=\"http://jcgt.org/published/0002/02/09/\" target=\"_blank\">Weighted, blended</a>: Published in 2013, utilizes a weighting function and two buffers for pixel color and pixel reveal threshold for the final composition pass. Results in an approximated image with a decent quality in complex scenes."
+ },
+ {
+  "i": 37,
+  "tag": "h2",
+  "kind": "heading",
+  "html": "Implementation"
+ },
+ {
+  "i": 38,
+  "tag": "p",
+  "kind": "text",
+  "html": "The usual way of performing OIT in 3D applications is to do it in multiple passes. There are at least three passes required for an OIT technique to be performed, so in order to do this, you'll have to have a perfect understanding of how <a href=\"/Advanced-OpenGL/Framebuffers\" target=\"_blank\">Framebuffers</a> work in OpenGL. Once you're comfortable with Framebuffers, it all boils down to the implementation complexity of the technique you are trying to implement."
+ },
+ {
+  "i": 39,
+  "tag": "p",
+  "kind": "text",
+  "html": "Briefly explained, the three passes involved are as follows:"
+ },
+ {
+  "i": 40,
+  "tag": "li",
+  "kind": "li",
+  "html": "First pass, is where you draw all of your solid objects, this means any object that does not let the light travel through its geometry."
+ },
+ {
+  "i": 41,
+  "tag": "li",
+  "kind": "li",
+  "html": "Second pass, is where you draw all of your translucent objects. Objects that need alpha discarding, can be rendered in the first pass."
+ },
+ {
+  "i": 42,
+  "tag": "li",
+  "kind": "li",
+  "html": "Third pass, is where you composite the images that resulted from two previous passes and draw that image onto your backbuffer."
+ },
+ {
+  "i": 43,
+  "tag": "p",
+  "kind": "text",
+  "html": "This routine is almost identical in implementing OIT techniques across all different pipelines."
+ },
+ {
+  "i": 44,
+  "tag": "p",
+  "kind": "text",
+  "html": "In the next part of this article, we are going to implement weighted, blended OIT which is one of the easiest and high performance OIT techniques that has been used in the video game industry for the past ten years."
+ },
+ {
+  "i": 45,
+  "tag": "h2",
+  "kind": "heading",
+  "html": "Further reading"
+ },
+ {
+  "i": 46,
+  "tag": "li",
+  "kind": "li",
+  "html": "<a href=\"https://en.wikipedia.org/wiki/Dreamcast#Hardware\" target=\"_blank\">SEGA Dreamcast Hardware</a>: Dreamcast was one of the few consoles that had hardware implemented order-independent transparency."
+ },
+ {
+  "i": 47,
+  "tag": "li",
+  "kind": "li",
+  "html": "<a href=\"https://en.wikipedia.org/wiki/Order-independent_transparency\" target=\"_blank\">Order-independent transparency</a>: A series of techniques that have a great performance and produce nice results even with the approximated methods."
+ },
+ {
+  "i": 48,
+  "tag": "li",
+  "kind": "li",
+  "html": "<a href=\"http://casual-effects.blogspot.com/2014/03/weighted-blended-order-independent.html\" target=\"_blank\">Weighted, blended order-independent transparency</a>: One of the easiest OIT techniques in terms of implementation while producing highly acceptable images for complex scenes."
+ }
+]

@@ -1,0 +1,20 @@
+[
+ {
+  "i": 11,
+  "tag": "li",
+  "kind": "li",
+  "html": "<code>points</code>"
+ },
+ {
+  "i": 12,
+  "tag": "li",
+  "kind": "li",
+  "html": "<code>line_strip</code>"
+ },
+ {
+  "i": 13,
+  "tag": "li",
+  "kind": "li",
+  "html": "<code>triangle_strip</code>"
+ }
+]

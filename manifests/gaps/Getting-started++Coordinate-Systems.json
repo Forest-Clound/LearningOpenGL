@@ -1,0 +1,8 @@
+[
+ {
+  "i": 53,
+  "tag": "note",
+  "kind": "note",
+  "html": "<strong>And then?</strong><br/> The output of the vertex shader requires the coordinates to be in clip-space which is what we just did with the transformation matrices. OpenGL then performs <em>perspective division</em> on the <em>clip-space coordinates</em> to transform them to <em>normalized-device coordinates</em>. OpenGL then uses the parameters from <fun><function id=\"22\">glViewport</function></fun> to map the normalized-device coordinates to <em>screen coordinates</em> where each coordinate corresponds to a point on your screen (in our case a 800x600 screen). This process is called the <em>viewport transform</em>."
+ }
+]

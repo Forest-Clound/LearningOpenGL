@@ -1,0 +1,10 @@
+{
+ "blocks": {
+  "3": "<strong>TextRenderer</strong>：<a href=\"/code_viewer_gh.php?code=src/7.in_practice/3.2d_game/0.full_source/text_renderer.h\" target=\"_blank\">头文件</a>，<a href=\"/code_viewer_gh.php?code=src/7.in_practice/3.2d_game/0.full_source/text_renderer.cpp\" target=\"_blank\">源码</a>。",
+  "4": "<strong>文字着色器</strong>：<a href=\"/code_viewer_gh.php?code=src/7.in_practice/3.2d_game/0.full_source/shaders/text.vs\" target=\"_blank\">顶点着色器</a>，<a href=\"/code_viewer_gh.php?code=src/7.in_practice/3.2d_game/0.full_source/shaders/text.frag\" target=\"_blank\">片段着色器</a>。",
+  "25": "我们使用取模运算符（<code>%</code>）来确保 <var>Level</var> 变量始终保持在可接受的关卡范围内（<code>0</code> 到 <code>3</code> 之间）。",
+  "44": "<strong>Game</strong>：<a href=\"/code_viewer_gh.php?code=src/7.in_practice/3.2d_game/0.full_source/game.h\" target=\"_blank\">头文件</a>，<a href=\"/code_viewer_gh.php?code=src/7.in_practice/3.2d_game/0.full_source/game.cpp\" target=\"_blank\">源码</a>。",
+  "45": "延伸阅读",
+  "46": "<a href=\"https://www.websiteplanet.com/blog/best-free-fonts/\" target=\"_blank\">70+ Best Free Fonts for Designers</a>：一份大量字体的汇总清单，可在你的项目中供个人或商业用途使用。"
+ }
+}

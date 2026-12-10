@@ -1,0 +1,86 @@
+[
+ {
+  "i": 13,
+  "tag": "p",
+  "kind": "text",
+  "html": "If our linear transformation matrix, M, is applied to our cosine distribution to yield our BRDF-approximation, then we may compute in reverse order, allowing us to elegantly solve the integral. This idea is illustrated below. As the authors suggest, we may think of this as transforming back to cosine space."
+ },
+ {
+  "i": 34,
+  "tag": "h2",
+  "kind": "heading",
+  "html": "The fragment shader"
+ },
+ {
+  "i": 76,
+  "tag": "li",
+  "kind": "li",
+  "html": "<span>[1]</span> <i> Real-Time Polygonal-Light Shading with Linearly Transformed Cosines</i>, ACM Siggraph '16<!--'-->, <a href=\"https://drive.google.com/file/d/0BzvWIdpUpRx_d09ndGVjNVJzZjA/view?resourcekey=0-21tmiqk55JIZU8UoeJatXQ\" target=\"_blank\">LTC.pdf</a>"
+ },
+ {
+  "i": 77,
+  "tag": "li",
+  "kind": "li",
+  "html": "<span>[2]</span> <i> Real-Time Area Lighting: a Journey from Research to Production</i>, presentation slides by Stephen Hill: <a href=\"https://advances.realtimerendering.com/s2016/s2016_ltc_rnd.pdf\" target=\"_blank\">s2016_ltc_rnd.pdf</a>"
+ },
+ {
+  "i": 78,
+  "tag": "li",
+  "kind": "li",
+  "html": "<span>[3]</span> <i> Real-Time Polygonal-Light Shading with Linearly Transformed Cosines</i>, presentationslides by Eric Heitz: <a href=\"https://drive.google.com/file/d/0BzvWIdpUpRx_Z2pZWWFtam5xTFE/view?resourcekey=0-K9rJBtyrgGtxfP3XHDUCyQ\" target=\"_blank\">slides.pdf</a>"
+ },
+ {
+  "i": 79,
+  "tag": "li",
+  "kind": "li",
+  "html": "<span>[4]</span> Main reference github repo: <a href=\"https://github.com/selfshadow/ltc_code\" target=\"_blank\">https://github.com/selfshadow/ltc_code</a>. Contains precomputed matrices, source code for WebGL examples, and source code for recomputing the matrices with different BRDF-models."
+ },
+ {
+  "i": 80,
+  "tag": "li",
+  "kind": "li",
+  "html": "<span>[5]</span> <i> Lighting with Linearly Transformed Cosines</i>, blog post by Tom Grove further investigating the technique. <a href=\"https://tomgroveblog.wordpress.com/2016/04/30/ltcpost/\" target=\"_blank\">blog</a>"
+ },
+ {
+  "i": 81,
+  "tag": "li",
+  "kind": "li",
+  "html": "<span>[6]</span> <i> Real-Time Polygonal-Light Shading with Linearly Transformed Cosines</i>, Supplemental video showcasing the technique: <a href=\"https://www.youtube.com/watch?v=ZLRgEN7AQgM&amp;ab_channel=JonathanDupuy\" target=\"_blank\">Youtube</a>"
+ },
+ {
+  "i": 82,
+  "tag": "li",
+  "kind": "li",
+  "html": "<span>[7]</span> <i> Adam - Unity</i>, award-winning real-time-rendered short film by the Unity Demo team using the technique: <a href=\"https://www.youtube.com/watch?v=GXI0l3yqBrA&amp;ab_channel=Unity\" target=\"_blank\">Youtube</a>"
+ },
+ {
+  "i": 83,
+  "tag": "li",
+  "kind": "li",
+  "html": "<span>[8]</span> Interactive WebGL-demo: <a href=\"https://blog.selfshadow.com/ltc/webgl/ltc_quad.html\" target=\"_blank\">blog.selfshadow.com</a>"
+ },
+ {
+  "i": 84,
+  "tag": "li",
+  "kind": "li",
+  "html": "<span>[9]</span> <i> Combining Analytic Direct Illumination and Stochastic Shadows</i>, Eric Heitz et al.: <a href=\"https://research.nvidia.com/sites/default/files/pubs/2018-05_Combining-Analytic-Direct//I3D2018_combining.pdf\" target=\"_blank\">I3D2018 combining.pdf</a>"
+ },
+ {
+  "i": 85,
+  "tag": "li",
+  "kind": "li",
+  "html": "<span>[10]</span> <i> Fast Analytic Soft Shadows from Area Lights</i>, Aakash KT et al.: <a href=\"https://diglib.eg.org/bitstream/handle/10.2312/sr20211295/111-120.pdf\" target=\"_blank\">111-120.pdf</a>"
+ },
+ {
+  "i": 86,
+  "tag": "li",
+  "kind": "li",
+  "html": "<span>[11]</span> <i> Stoke's theorem</i>: <a href=\"https://en.wikipedia.org/wiki/Stokes%27_theorem\" target=\"_blank\">Wikipedia</a>"
+ },
+ {
+  "i": 87,
+  "tag": "li",
+  "kind": "li",
+  "html": "<span>[12]</span> <i> Linear-Light Shading with Linearly Transformed Cosines</i>: <a href=\"https://hal.archives-ouvertes.fr/hal-02155101/document\" target=\"_blank\">HAL archives</a>"
+ }
+]

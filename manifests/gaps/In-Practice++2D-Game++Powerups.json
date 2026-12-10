@@ -1,0 +1,14 @@
+[
+ {
+  "i": 13,
+  "tag": "li",
+  "kind": "li",
+  "html": "<strong>Textures</strong>: <a href=\"/img/in-practice/breakout/textures/powerup_speed.png\" target=\"_blank\">Speed</a>, <a href=\"/img/in-practice/breakout/textures/powerup_sticky.png\" target=\"_blank\">Sticky</a>, <a href=\"/img/in-practice/breakout/textures/powerup_passthrough.png\" target=\"_blank\">Pass-Through</a>, <a href=\"/img/in-practice/breakout/textures/powerup_increase.png\" target=\"_blank\">Pad-Size-Increase</a>, <a href=\"/img/in-practice/breakout/textures/powerup_confuse.png\" target=\"_blank\">Confuse</a>, <a href=\"/img/in-practice/breakout/textures/powerup_chaos.png\" target=\"_blank\">Chaos</a>."
+ },
+ {
+  "i": 17,
+  "tag": "h3",
+  "kind": "heading",
+  "html": "Spawning PowerUps"
+ }
+]

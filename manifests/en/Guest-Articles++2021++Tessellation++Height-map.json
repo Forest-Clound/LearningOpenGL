@@ -1,0 +1,319 @@
+{
+ "path": "Guest-Articles/2021/Tessellation/Height-map",
+ "blocks": [
+  {
+   "i": 0,
+   "tag": "h1",
+   "kind": "title",
+   "html": "Height map"
+  },
+  {
+   "i": 1,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n\t\tWhen terrain (without any caves or overhangs) is being rendered, a mesh can be perturbed based on a height map.\n\t\tThe height map is a grayscale image with the texel value corresponding to the distance a vertex should be moved\n\t\talong its normal.  In order to have highly detailed terrain it is necessary to have a high resolution mesh.\n\t"
+  },
+  {
+   "i": 2,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n\t\tIn this chapter we will render the corresponding terrain using a static method:\n\t"
+  },
+  {
+   "i": 3,
+   "tag": "li",
+   "kind": "li",
+   "html": "Precomputing on the CPU a high resolution mesh"
+  },
+  {
+   "i": 4,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n      The <a href=\"/Guest-Articles/2021/Tessellation/Tessellation\" target=\"_blank\">next chapter</a> \n\t  will give us comparable results, greater control &amp; flexibility, and better performance.\n\t"
+  },
+  {
+   "i": 5,
+   "tag": "h2",
+   "kind": "heading",
+   "html": "CPU Implementation"
+  },
+  {
+   "i": 6,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n      Below is a <a href=\"/img/guest/2021/tessellation/height_map/iceland_heightmap.png\" target=\"_blank\">height map</a> of Iceland used throughout\n\t\tthis chapter.  The height map was generated using <a href=\"https://tangrams.github.io/heightmapper/\" target=\"_blank\">Tangram Heightmapper</a>.\n\t"
+  },
+  {
+   "i": null,
+   "tag": "img",
+   "kind": "img",
+   "src": "/img/guest/2021/tessellation/height_map/iceland_heightmap.png",
+   "sig": "iceland_heightmap.png"
+  },
+  {
+   "i": 7,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n\t\tWe will read in the height map data into an array that stores the pixel data.\n\t"
+  },
+  {
+   "i": null,
+   "tag": "pre",
+   "kind": "code",
+   "sig": "// load height map texture int width, height, nChannels; unsigned char *data = stbi_load(\"resources/heightmaps/iceland_heightmap.png\", &width, &height, &nChannels, 0);"
+  },
+  {
+   "i": 8,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n\t\tWe'll now generate a mesh that matches the resolution of our image.  The above <fun>stbi_load()</fun> method\n\t\twill set the variables <fun>width</fun> and <fun>height</fun> to the size of the image and <fun>data</fun>\n\t\twill contain <code>width * height * nChannels</code> elements.  Our mesh will then\n\t\tbe an array consisting of <code>width</code> x <code>height</code> vertices.  For the sample height map\n\t\tprovided, this will result in a mesh of 1756 x 2624 vertices for a total of 4,607,744 vertices.\n\t"
+  },
+  {
+   "i": 9,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n\t\tWe'll use a <def>Vertex Buffer Object</def> (<def>VBO</def>) to specify the vertex data of the mesh.  Our\n\t\tmesh will be centered at the origin, lie in the XZ-plane, and have a size of <code>width</code> x <code>height</code>.\n\t\tEach vertex will be one unit apart in model space.  The vertex will then be displayed along the surface normal\n\t\t(the Y-axis) based on the corresponding location from the height map.  The following image helps visualize how the mesh\n\t\twill be built up by a set of vertices.\n\t"
+  },
+  {
+   "i": null,
+   "tag": "img",
+   "kind": "img",
+   "src": "/img/guest/2021/tessellation/height_map/mesh_ij.png",
+   "sig": "mesh_ij.png"
+  },
+  {
+   "i": 10,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n\t\tWe'll now populate each mesh vertex as follows.\n\t"
+  },
+  {
+   "i": null,
+   "tag": "pre",
+   "kind": "code",
+   "sig": "// vertex generation std::vector<float> vertices; float yScale = 64.0f / 256.0f, yShift = 16.0f; // apply a scale+shift to the height data for(unsigned int i = 0; i < height; i++) { for(unsigned int j = 0; j < width; j++) { // retrieve texel for (i,j) tex coord unsigned char* texel = data + (j + width * i) * nChannels; // raw height at coordinate unsigned char y = texel[0]; // vertex vertices.push_back( -height/2.0f + i ); // v.x vertices.push_back( (int)y * yScale - yShift); // v.y vertices.push_back( -width/2.0f + j/ ); // v.z } }"
+  },
+  {
+   "i": 11,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n\t\tIn the above code, the <fun>vertices</fun> vector will be storing the (x, y, z) coordinate all of the vertices separately.  The vector will ultimately have\n\t\ta size of <code>widht*height*3</code> elements.  The two for loops go through each texel in the height map and <fun>texel</fun> is then retrieving the ij-th \n\t\ttexel from the height map.  The height map is grayscale so we'll store the first channel (regardless if the actual texel is comprised of three RGB channels \n\t\tor a single channel) as the value we'll use for the y coordinate, or height, of the vertex on the mesh.  We now can calculate the XYZ coordinate of the current\n\t\tvertex in the mesh:\n\t"
+  },
+  {
+   "i": 12,
+   "tag": "li",
+   "kind": "li",
+   "html": "<fun>v.x</fun> = We'll have these range from <code>-width/2</code> to <code>width/2</code>.  This would correspond to the x dimension our ground would span\n\t\t\tin our scene."
+  },
+  {
+   "i": 13,
+   "tag": "li",
+   "kind": "li",
+   "html": "<fun>v.y</fun> = This is the height of each vertex to give our mesh elevation.  The <fun>y</fun> value we get out of our height map is within the range [0, 256].  \n\t\t\tWe use the <fun>yScale</fun> to serve two purposes: (1) normalize the height map data to be within the range [0.0f, 1.0f] (2) scale it to the desired height\n\t\t\twe wish to work with.  This now puts the values within the range [0.0f, 64.0f].  We finally apply a shift to translate the elevations to our final desired range, \n\t\t\tin this case [-16.0f, 48.0f].  You can choose the scale and shift you wish to apply based on your application."
+  },
+  {
+   "i": 14,
+   "tag": "li",
+   "kind": "li",
+   "html": "<fun>v.z</fun> = We'll have these range from <code>-height/2</code> to <code>height/2</code>.  This would correspond to the z dimension our ground would span\n\t\t\tin our scene."
+  },
+  {
+   "i": 15,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n\t\tAfter building up the vertex array, we can release the height map from memory.\n\t"
+  },
+  {
+   "i": null,
+   "tag": "pre",
+   "kind": "code",
+   "sig": "stbi_image_free(data);"
+  },
+  {
+   "i": 16,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n\t\tWe'll ultimately render the mesh as a sequence of triangle strips, so we'll use an <def>Element Buffer Object</def>\n\t\t(<def>EBO</def>) to connect the vertices in to triangles.  The mesh will be broken into triangle strips across each row.  In the image, each colored\n\t\ttriangle strip corresponds to a single triangle strip for row <code>i</code> across columns <code>j</code>.\n\t"
+  },
+  {
+   "i": null,
+   "tag": "img",
+   "kind": "img",
+   "src": "/img/guest/2021/tessellation/height_map/mesh_strips.png",
+   "sig": "mesh_strips.png"
+  },
+  {
+   "i": 17,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n\t\tEach triangle strip has its vertices ordered by alternating from the top row to the bottom row.\n\t"
+  },
+  {
+   "i": null,
+   "tag": "img",
+   "kind": "img",
+   "src": "/img/guest/2021/tessellation/height_map/mesh_strip_generation.png",
+   "sig": "mesh_strip_generation.png"
+  },
+  {
+   "i": 18,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n\t\tWe can efficiently create a strip by alternating between row <code>i</code> and row <code>i+1</code> as we sweep across all columns <code>j</code>.\n\t"
+  },
+  {
+   "i": null,
+   "tag": "img",
+   "kind": "img",
+   "src": "/img/guest/2021/tessellation/height_map/mesh_strip_generation_generic.png",
+   "sig": "mesh_strip_generation_generic.png"
+  },
+  {
+   "i": 19,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n\t\tThe indices for each triangle strip is generated by the following tripley nested for loop.\n\t"
+  },
+  {
+   "i": null,
+   "tag": "pre",
+   "kind": "code",
+   "sig": "// index generation std::vector<unsigned int> indices; for(unsigned int i = 0; i < height-1; i++) // for each row a.k.a. each strip { for(unsigned int j = 0; j < width; j++) // for each column { for(unsigned int k = 0; k < 2; k++) // for each side of the strip { indices.push_back(j + width * (i + k)); } } }"
+  },
+  {
+   "i": 20,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n\t\tThere are two values we need to know when rendering, so we'll compute these at this time.  The first value\n\t\tis the number of strips to be rendered and the second value is the number of vertices per strip.  These values\n\t\tdirectly correlate to the three loops above.\n\t"
+  },
+  {
+   "i": null,
+   "tag": "pre",
+   "kind": "code",
+   "sig": "const unsigned int NUM_STRIPS = height-1; const unsigned int NUM_VERTS_PER_STRIP = width*2;"
+  },
+  {
+   "i": 21,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n\t\tEach strip will be comprised of <code>NUM_VERTS_PER_STRIP - 2</code> triangles and our full mesh will contain\n\t\t<code>NUM_STRIPS * (NUM_VERTS_PER_STRIP - 2)</code> triangles.  The Iceland height map contains 1,755 strips with\n\t\t5,246 triangles each for a total of 9,206,730 triangles!\n\t"
+  },
+  {
+   "i": 22,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n\t\tWith all of our mesh data now computed, we can set up our <def>Vertex Array Object</def> (<def>VAO</def>) on\n\t\tthe GPU.\n\t"
+  },
+  {
+   "i": null,
+   "tag": "pre",
+   "kind": "code",
+   "sig": "// register VAO GLuint terrainVAO, terrainVBO, terrainEBO; glGenVertexArrays(1, &terrainVAO); glBindVertexArray(terrainVAO); glGenBuffers(1, &terrainVBO); glBindBuffer(GL_ARRAY_BUFFER, terrainVBO); glBufferData(GL_ARRAY_BUFFER, vertices.size() * sizeof(float), // size of vertices buffer &vertices[0], // pointer to first element GL_STATIC_DRAW); // position attribute glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, 0, (void*)0); glEnableVertexAttribArray(0); glGenBuffers(1, &terrainEBO); glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, terrainEBO); glBufferData(GL_ELEMENT_ARRAY_BUFFER, indices.size() * sizeof(unsigned int), // size of indices buffer &indices[0], // pointer to first element GL_STATIC_DRAW);"
+  },
+  {
+   "i": 23,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n\t\tAnd finally it's time to render the mesh strip by strip.\n\t"
+  },
+  {
+   "i": null,
+   "tag": "pre",
+   "kind": "code",
+   "sig": "// draw mesh glBindVertexArray(terrainVAO); // render the mesh triangle strip by triangle strip - each row at a time for(unsigned int strip = 0; strip < NUM_STRIPS; ++strip) { glDrawElements(GL_TRIANGLE_STRIP, // primitive type NUM_VERTS_PER_STRIP, // number of indices to render GL_UNSIGNED_INT, // index data type (void*)(sizeof(unsigned int) * NUM_VERTS_PER_STRIP * strip)); // offset to starting index }"
+  },
+  {
+   "i": 24,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n\t\tWhen rendering, we'll pass the y coordinate of our vertex from the vertex shader to the fragment shader.\n\t\tIn the fragment shader, we'll then normalize this value (using the reverse shift &amp; scale from above) to convert it into a grayscale value.\n\t\tThe resulting terrain is displayed below from two different view points.\n\t"
+  },
+  {
+   "i": null,
+   "tag": "img",
+   "kind": "img",
+   "src": "/img/guest/2021/tessellation/height_map/cpu_overworld.png",
+   "sig": "cpu_overworld.png"
+  },
+  {
+   "i": null,
+   "tag": "img",
+   "kind": "img",
+   "src": "/img/guest/2021/tessellation/height_map/cpu_ground.png",
+   "sig": "cpu_ground.png"
+  },
+  {
+   "i": 25,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n\t\tBelow is a wireframe displaying the resolution of the mesh.\n\t"
+  },
+  {
+   "i": null,
+   "tag": "img",
+   "kind": "img",
+   "src": "/img/guest/2021/tessellation/height_map/cpu_wireframe.png",
+   "sig": "cpu_wireframe.png"
+  },
+  {
+   "i": 26,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n          You can find the full source code for the CPU terrain height map demo <a href=\"/code_viewer_gh.php?code=src/8.guest/2021/3.tessellation/terrain_cpu_src/main.cpp\" target=\"_blank\">here</a>.\n        "
+  },
+  {
+   "i": 27,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n\t\tThe above implementation works but has its deficiencies:\n\t"
+  },
+  {
+   "i": 28,
+   "tag": "li",
+   "kind": "li",
+   "html": "The mesh generation is time intensive ( O(<code>n<sup>2</sup></code>) - Refer back to\n\t\t\t<a href=\"#vert_gen\">vertex generation</a> and <a href=\"#idx_gen\">index generation</a>)."
+  },
+  {
+   "i": 29,
+   "tag": "li",
+   "kind": "li",
+   "html": "The mesh storage is memory intensive to store the vertices and indices<br/>\n\t\t\t( <code>width * height * 3 * sizeof(float) + width * (height+1) * sizeof(unsigned int)</code> - almost 72MB\n\t\t\tin our example)."
+  },
+  {
+   "i": 30,
+   "tag": "li",
+   "kind": "li",
+   "html": "The mesh has a fixed uniform resolution (<code>width * height</code> vertices and\n\t\t\t<code>(height-1) * (width*2)</code> triangles - 4,607,744 vertices and 9,206,730 triangles in our example)."
+  },
+  {
+   "i": 31,
+   "tag": "li",
+   "kind": "li",
+   "html": "The Vertex Shader needs to process a minimum of <code>width * height</code> vertices."
+  },
+  {
+   "i": 32,
+   "tag": "li",
+   "kind": "li",
+   "html": "To draw the entire mesh, we need to have <code>height - 1</code> draw calls."
+  },
+  {
+   "i": 33,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n\t\tIn the <a href=\"tess_part2.html\">next chapter</a>, we'll offload the work to the GPU making use of tessellation\n\t\tshaders to improve the performance &amp; memory footprint while also making the rendering adaptive to the necessary level of detail.\n\t"
+  },
+  {
+   "i": 34,
+   "tag": "h2",
+   "kind": "heading",
+   "html": "References"
+  },
+  {
+   "i": 35,
+   "tag": "li",
+   "kind": "li",
+   "html": "<a href=\"https://tangrams.github.io/heightmapper/\" target=\"_blank\">Tangram Heightmapper</a>"
+  }
+ ]
+}

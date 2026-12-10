@@ -1,0 +1,162 @@
+{
+ "path": "In-Practice/2D-Game/Audio",
+ "blocks": [
+  {
+   "i": 0,
+   "tag": "h1",
+   "kind": "title",
+   "html": "Audio"
+  },
+  {
+   "i": 1,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n  The game's making great progress, but it still feels a bit empty as there's no audio whatsoever. In this chapter we're going to fix that.\n"
+  },
+  {
+   "i": 2,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n  OpenGL doesn't offer us any support for audio capabilities (like many other aspects of game development). We have to manually load audio files into a collection of bytes, process and convert them to an audio stream, and manage multiple audio streams appropriately for use in our game. This can get complicated pretty quick and requires some low-level knowledge of audio engineering.  \n"
+  },
+  {
+   "i": 3,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n  If it is your cup of tea then feel free to manually load audio streams from one or more audio file extensions. We are, however, going to make use of a library for audio management called <strong>irrKlang</strong>.\n"
+  },
+  {
+   "i": 4,
+   "tag": "h2",
+   "kind": "heading",
+   "html": "Irrklang"
+  },
+  {
+   "i": null,
+   "tag": "img",
+   "kind": "img",
+   "src": "/img/in-practice/breakout/irrklang.png",
+   "sig": "irrklang.png"
+  },
+  {
+   "i": 5,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n  IrrKlang is a high level 2D and 3D cross platform (Windows, Mac OS X, Linux) sound engine and audio library that plays WAV, MP3, OGG, and FLAC files to name a few. It also features several audio effects like reverb, delay, and distortion that can be extensively tweaked. \n"
+  },
+  {
+   "i": 6,
+   "tag": "note",
+   "kind": "note",
+   "html": "\n  3D audio means that an audio source can have a 3D position that will attenuate its volume based on the camera's distance to the audio source, making it feel natural in a 3D world (think of gunfire in a 3D world; most often you'll be able to hear where it came from just by the direction/location of the sound). \n"
+  },
+  {
+   "i": 7,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n   IrrKlang is an easy-to-use audio library that can play most audio files with just a few lines of code, making it a perfect candidate for our Breakout game. Note that irrKlang has a slightly restrictive license: you are allowed to use irrKlang as you see fit for non-commercial purposes, but you have to pay for their pro version whenever you want to use irrKlang commercially.\n"
+  },
+  {
+   "i": 8,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n  You can download irrKlang from their <a href=\"http://www.ambiera.com/irrklang/downloads.html\" target=\"_blank\">download</a> page; we're using version 1.5 for this chapter. Because irrKlang is closed-source, we cannot compile the library ourselves so we'll have to do with whatever irrKlang provided for us. Luckily they have plenty of precompiled library files.\n"
+  },
+  {
+   "i": 9,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n  Once you include the header files of irrKlang, add their (64-bit) library (<code>irrKlang.lib</code>) to the linker settings, and copy the dll file(s) to the appropriate locations (usually the same location where the <code>.exe</code> resides) we're set to go. Note that if you want to load MP3 files, you'll also have to include the <code>ikpMP3.dll</code> file.\n"
+  },
+  {
+   "i": 10,
+   "tag": "h3",
+   "kind": "heading",
+   "html": "Adding music"
+  },
+  {
+   "i": 11,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n  Specifically for this game I created a small little audio track so the game feels a bit more alive. You can find the audio track <a href=\"/audio/in-practice/breakout/breakout.mp3\" target=\"_blank\">here</a> that we'll use as the game's background music. This track is what we'll play whenever the game starts and that continuously loops until the player closes the game. Feel free to replace it with your own tracks or use it in any way you like.\n"
+  },
+  {
+   "i": 12,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n  Adding this to the Breakout game is extremely easy with the irrKlang library. We include the irrKlang header file, create an <code>irrKlang::ISoundEngine</code>, initialize it with <fun>createIrrKlangDevice</fun>, and then use the engine to load and play audio files:\n"
+  },
+  {
+   "i": null,
+   "tag": "pre",
+   "kind": "code",
+   "sig": "#include <irrklang/irrKlang.h> using namespace irrklang; ISoundEngine *SoundEngine = createIrrKlangDevice(); void Game::Init() { [...] SoundEngine->play2D(\"audio/breakout.mp3\", true); }"
+  },
+  {
+   "i": 13,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n  Here we created a <var>SoundEngine</var> that we use for all audio-related code. Once we've initialized the sound engine, all we need to do to play audio is simply call its <fun>play2D</fun> function. Its first parameter is the filename, and the second parameter whether we want the file to loop (play again once it's finished). \n"
+  },
+  {
+   "i": 14,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n   And that is all there is to it! Running the game should now cause your speakers (or headset) to violently blast out sound waves.\n"
+  },
+  {
+   "i": 15,
+   "tag": "h3",
+   "kind": "heading",
+   "html": "Adding sounds"
+  },
+  {
+   "i": 16,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n  We're not there yet, since music by itself is not enough to make the game as great as it could be. We  want to play sounds whenever something interesting happens in the game, as extra feedback to the player. Like when we hit a brick, or when we activate a powerup. Below you can find all the sounds we're going to use (courtesy of freesound.org):\n"
+  },
+  {
+   "i": 17,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n<a href=\"/audio/in-practice/breakout/bleep.mp3\" target=\"_blank\"><strong>bleep.mp3</strong></a>: the sound for when the ball hit a non-solid block.\n"
+  },
+  {
+   "i": 18,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n<a href=\"/audio/in-practice/breakout/solid.wav\" target=\"_blank\"><strong>solid.wav</strong></a>: the sound for when the ball hit a solid block.\n"
+  },
+  {
+   "i": 19,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n<a href=\"/audio/in-practice/breakout/powerup.wav\" target=\"_blank\"><strong>powerup.wav</strong></a>: the sound for when we the player paddle collided with a powerup block.\n"
+  },
+  {
+   "i": 20,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n<a href=\"/audio/in-practice/breakout/bleep.wav\" target=\"_blank\"><strong>bleep.wav</strong></a>: the sound for when we the ball bounces of the player paddle.\n"
+  },
+  {
+   "i": 21,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n  Wherever a collision occurs, we play the corresponding sound. I won't walk through each of the lines of code where this is supposed to happen, but simply list the updated game code <a href=\"/code_viewer_gh.php?code=src/7.in_practice/3.2d_game/0.full_source/progress/9.game.cpp\" target=\"_blank\">here</a>. You should easily be able to add the sound effects at their appropriate locations.\n"
+  },
+  {
+   "i": 22,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n  Putting it all together gives us a game that feels a lot more complete. All together it looks (and sounds) like this:\n"
+  },
+  {
+   "i": 23,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n  IrrKlang allows for much more fine-grained control of audio controls like advanced memory management, audio effects, or sound event callbacks. Check out their simple C++ <a href=\"http://www.ambiera.com/irrklang/tutorials.html\" target=\"_blank\">tutorials</a> and try to experiment with its features.\n"
+  }
+ ]
+}

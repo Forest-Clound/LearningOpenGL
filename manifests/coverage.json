@@ -1,0 +1,264 @@
+{
+ "pages": {
+  "Advanced-Lighting/Advanced-Lighting": [
+   19,
+   18
+  ],
+  "Advanced-Lighting/Bloom": [
+   45,
+   44
+  ],
+  "Advanced-Lighting/Deferred-Shading": [
+   77,
+   75
+  ],
+  "Advanced-Lighting/Gamma-Correction": [
+   47,
+   47
+  ],
+  "Advanced-Lighting/HDR": [
+   36,
+   35
+  ],
+  "Advanced-Lighting/Normal-Mapping": [
+   84,
+   84
+  ],
+  "Advanced-Lighting/Parallax-Mapping": [
+   56,
+   55
+  ],
+  "Advanced-Lighting/Shadows/Point-Shadows": [
+   71,
+   68
+  ],
+  "Advanced-Lighting/Shadows/Shadow-Mapping": [
+   108,
+   105
+  ],
+  "Advanced-Lighting/SSAO": [
+   81,
+   79
+  ],
+  "Advanced-OpenGL/Advanced-Data": [
+   22,
+   22
+  ],
+  "Advanced-OpenGL/Advanced-GLSL": [
+   89,
+   84
+  ],
+  "Advanced-OpenGL/Anti-Aliasing": [
+   56,
+   55
+  ],
+  "Advanced-OpenGL/Blending": [
+   66,
+   65
+  ],
+  "Advanced-OpenGL/Cubemaps": [
+   73,
+   72
+  ],
+  "Advanced-OpenGL/Depth-testing": [
+   49,
+   49
+  ],
+  "Advanced-OpenGL/Face-culling": [
+   29,
+   29
+  ],
+  "Advanced-OpenGL/Framebuffers": [
+   99,
+   98
+  ],
+  "Advanced-OpenGL/Geometry-Shader": [
+   77,
+   73
+  ],
+  "Advanced-OpenGL/Instancing": [
+   51,
+   50
+  ],
+  "Advanced-OpenGL/Stencil-testing": [
+   58,
+   58
+  ],
+  "Getting-started/Camera": [
+   92,
+   85
+  ],
+  "Getting-started/Coordinate-Systems": [
+   93,
+   92
+  ],
+  "Getting-started/Creating-a-window": [
+   56,
+   51
+  ],
+  "Getting-started/Hello-Triangle": [
+   126,
+   124
+  ],
+  "Getting-started/Hello-Window": [
+   41,
+   40
+  ],
+  "Getting-started/OpenGL": [
+   32,
+   32
+  ],
+  "Getting-started/Review": [
+   31,
+   29
+  ],
+  "Getting-started/Shaders": [
+   70,
+   63
+  ],
+  "Getting-started/Textures": [
+   96,
+   87
+  ],
+  "Getting-started/Transformations": [
+   107,
+   100
+  ],
+  "Guest-Articles/2020/Skeletal-Animation": [
+   71,
+   50
+  ],
+  "Guest-Articles/2021/CSM": [
+   53,
+   0
+  ],
+  "Guest-Articles/2022/Area-Lights": [
+   88,
+   71
+  ],
+  "In-Practice/2D-Game/Audio": [
+   23,
+   22
+  ],
+  "In-Practice/2D-Game/Breakout": [
+   23,
+   23
+  ],
+  "In-Practice/2D-Game/Collisions/Ball": [
+   15,
+   14
+  ],
+  "In-Practice/2D-Game/Collisions/Collision-detection": [
+   28,
+   28
+  ],
+  "In-Practice/2D-Game/Collisions/Collision-resolution": [
+   45,
+   45
+  ],
+  "In-Practice/2D-Game/Final-thoughts": [
+   13,
+   13
+  ],
+  "In-Practice/2D-Game/Levels": [
+   40,
+   36
+  ],
+  "In-Practice/2D-Game/Particles": [
+   27,
+   25
+  ],
+  "In-Practice/2D-Game/Postprocessing": [
+   30,
+   29
+  ],
+  "In-Practice/2D-Game/Powerups": [
+   41,
+   39
+  ],
+  "In-Practice/2D-Game/Render-text": [
+   46,
+   40
+  ],
+  "In-Practice/2D-Game/Rendering-Sprites": [
+   34,
+   34
+  ],
+  "In-Practice/2D-Game/Setting-up": [
+   29,
+   29
+  ],
+  "In-Practice/Debugging": [
+   80,
+   74
+  ],
+  "In-Practice/Text-Rendering": [
+   61,
+   52
+  ],
+  "Introduction": [
+   21,
+   19
+  ],
+  "Lighting/Basic-Lighting": [
+   72,
+   70
+  ],
+  "Lighting/Colors": [
+   29,
+   29
+  ],
+  "Lighting/Light-casters": [
+   70,
+   69
+  ],
+  "Lighting/Lighting-maps": [
+   38,
+   37
+  ],
+  "Lighting/Materials": [
+   32,
+   31
+  ],
+  "Lighting/Multiple-lights": [
+   36,
+   35
+  ],
+  "Lighting/Review": [
+   25,
+   24
+  ],
+  "Model-Loading/Assimp": [
+   25,
+   24
+  ],
+  "Model-Loading/Mesh": [
+   29,
+   28
+  ],
+  "Model-Loading/Model": [
+   54,
+   54
+  ],
+  "PBR/IBL/Diffuse-irradiance": [
+   84,
+   79
+  ],
+  "PBR/IBL/Specular-IBL": [
+   109,
+   97
+  ],
+  "PBR/Lighting": [
+   49,
+   48
+  ],
+  "PBR/Theory": [
+   108,
+   102
+  ]
+ },
+ "total": [
+  3512,
+  3338
+ ]
+}

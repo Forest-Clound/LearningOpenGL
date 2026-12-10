@@ -1,0 +1,9 @@
+{
+ "blocks": {
+  "12": "<code>vecn</code>：包含 <code>n</code> 个 float 分量的默认向量。",
+  "13": "<code>bvecn</code>：包含 <code>n</code> 个 bool 分量的向量。",
+  "14": "<code>ivecn</code>：包含 <code>n</code> 个 int 分量的向量。",
+  "15": "<code>uvecn</code>：包含 <code>n</code> 个 unsigned int 分量的向量。",
+  "16": "<code>dvecn</code>：包含 <code>n</code> 个 double 分量的向量。"
+ }
+}

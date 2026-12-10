@@ -1,0 +1,9 @@
+{
+ "blocks": {
+  "40": "通过用 <code>dW</code> 来缩放每一步，求和的结果就等于积分函数的总面积或体积。缩放每个离散步长的 <code>dW</code> 可以看作是反射方程中的 \\(d\\omega_i\\)。在数学上，\\(d\\omega_i\\) 是我们对其计算积分的连续符号，虽然它与代码中的 <code>dW</code> 并不直接对应（后者是黎曼和的离散步长），但这样理解是有帮助的。请记住，取离散步长得到的永远只是函数总面积的近似值。细心的读者会发现，我们可以通过增加步数来提高黎曼和的<em>精度</em>。",
+  "76": "菲涅耳方程相当复杂，但幸运的是，我们可以用<def>Fresnel-Schlick</def>近似来逼近它：",
+  "89": "不过，这个方程在数学上并不完全正确。你可能还记得，菲涅耳项 \\(F\\) 表示光线在表面上被<em>反射</em>的比例。它实际上就是我们的比例系数 \\(k_s\\)，这意味着反射方程中的镜面（BRDF）部分已经隐含了反射率 \\(k_s\\)。因此，我们最终的反射方程变为：",
+  "102": "<a href=\"http://blog.selfshadow.com/publications/s2013-shading-course/karis/s2013_pbs_epic_notes_v2.pdf\" target=\"_blank\">Real shading in Unreal Engine 4</a>：讨论了 Epic Games 在虚幻引擎 4 中采用的 PBR 模型。我们在这些章节中重点介绍的 PBR 系统正是基于这个模型。",
+  "108": "<a href=\"https://www.shadertoy.com/view/4sSfzK\" target=\"_blank\">[SH17C] Physically Based Shading</a>：由 Krzysztof Narkowi 制作的一个非常棒的交互式 shadertoy 示例（注意：加载可能需要一些时间），以 PBR 的方式展示光与材质的相互作用。"
+ }
+}

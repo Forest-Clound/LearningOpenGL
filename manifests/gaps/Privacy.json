@@ -1,0 +1,38 @@
+[
+ {
+  "i": 0,
+  "tag": "h1",
+  "kind": "title",
+  "html": "Privacy"
+ },
+ {
+  "i": 1,
+  "tag": "p",
+  "kind": "text",
+  "html": "<em>Last updated: February 2nd, 2026</em>"
+ },
+ {
+  "i": 2,
+  "tag": "p",
+  "kind": "text",
+  "html": "Learn OpenGL itself does <strong>not</strong> collect <strong>any</strong> information from you as a reader. You're free to browse any of its contents without infringing your privacy."
+ },
+ {
+  "i": 3,
+  "tag": "p",
+  "kind": "text",
+  "html": "However, as I am using a 3rd party ad service (through an ad agency) they <strong>do</strong> collect data and therefore I list the following privacy policy regarding their services. Note that the comment platform <em>Disqus</em> lists their own privacy policy in their cookie pop-up."
+ },
+ {
+  "i": 4,
+  "tag": "h2",
+  "kind": "heading",
+  "html": "Contact"
+ },
+ {
+  "i": 5,
+  "tag": "p",
+  "kind": "text",
+  "html": "If you have any questions about this Privacy Policy, You can contact Joey de Vries <a href=\"mailto:joey.d.vries@gmail.com\">personally</a>."
+ }
+]

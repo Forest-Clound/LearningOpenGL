@@ -1,0 +1,88 @@
+/* LearnOpenGL local bilingual layer - UI styles */
+
+/* ---- language switcher pill ---- */
+#lo-switcher {
+  position: fixed; top: 10px; right: 14px; z-index: 99999;
+  display: flex; align-items: center; gap: 2px;
+  background: rgba(28, 34, 46, .93);
+  border: 1px solid #56688a; border-radius: 18px;
+  padding: 3px 5px;
+  font: 13px/1.4 "Segoe UI", "Microsoft YaHei", Arial, sans-serif;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, .35);
+  user-select: none;
+}
+#lo-switcher button {
+  border: 0; background: transparent; color: #c8d3e4;
+  padding: 4px 11px; border-radius: 13px; cursor: pointer;
+  font-size: 13px; font-family: inherit;
+}
+#lo-switcher button:hover { color: #fff; background: rgba(255, 255, 255, .08); }
+#lo-switcher button.on { background: #3d6fb4; color: #fff; }
+#lo-switcher .lo-help {
+  color: #8fa2bd; cursor: help; padding: 0 8px 0 4px; font-weight: bold;
+}
+#lo-switcher .lo-info {
+  display: none; position: absolute; top: 40px; right: 0; width: 300px;
+  background: #1c222e; color: #aab6c8; border: 1px solid #56688a;
+  border-radius: 8px; padding: 10px 12px; font-size: 12px; line-height: 1.7;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, .5);
+}
+#lo-switcher .lo-info.show { display: block; }
+
+/* ---- clickable paragraphs ---- */
+#content [data-blk].lo-has-cn { cursor: pointer; }
+#content [data-blk].lo-has-cn:hover {
+  background: rgba(90, 140, 200, .10);
+  outline: 1px dashed rgba(90, 140, 200, .55);
+  outline-offset: 2px;
+}
+#content [data-blk].lo-swapped {
+  background: rgba(255, 214, 110, .14);
+  border-radius: 2px;
+}
+#content [data-blk].lo-nocn-flash { animation: lo-noflash .9s ease; }
+@keyframes lo-noflash { 0% { background: rgba(230, 90, 90, .25); } 100% { background: transparent; } }
+
+/* ---- bilingual CN siblings ---- */
+.lo-cn {
+  color: #33506e; opacity: .95;
+  border-left: 3px solid #7ea4c8; padding-left: 10px;
+  margin: 6px 0 16px;
+}
+#content h2.lo-cn, #content h3.lo-cn, #content h4.lo-cn {
+  color: #2f5d94; border-left: none; padding-left: 0; margin: 1.2em 0 .4em;
+}
+#content li.lo-cn { border-left: none; padding-left: 0; margin: 0; list-style: disc; }
+.lo-cn.lo-cn-note {
+  background: #eef5fd; border: 1px solid #9cc0e4; border-radius: 4px;
+  padding: 10px 12px; margin: 8px 0; color: #2c4a66;
+}
+.lo-cn.lo-cn-warning {
+  background: #fdf6e3; border: 1px solid #e0c36a; border-radius: 4px;
+  padding: 10px 12px; margin: 8px 0; color: #6b5a20;
+}
+.lo-cn.lo-sib-hidden { display: none; }
+
+/* ---- selection popup ---- */
+#lo-selpop {
+  display: none; position: absolute; z-index: 99999;
+  flex-direction: column; min-width: 150px; max-width: 460px;
+  background: #222831; color: #e8e8e8;
+  border: 1px solid #56688a; border-radius: 8px;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, .45);
+  font: 13px/1.5 "Segoe UI", "Microsoft YaHei", Arial, sans-serif;
+}
+#lo-selpop .lo-pop-btns { display: flex; gap: 4px; padding: 6px; }
+#lo-selpop button {
+  border: 0; background: rgba(255, 255, 255, .07); color: #dbe4f0;
+  border-radius: 5px; padding: 5px 10px; cursor: pointer; font-size: 13px; font-family: inherit;
+}
+#lo-selpop button:hover { background: #3d6fb4; color: #fff; }
+#lo-selpop .lo-pop-body {
+  border-top: 1px solid #3a4354; margin: 0 6px 6px;
+  padding: 8px 6px 2px; max-height: 220px; overflow: auto;
+  white-space: pre-wrap; color: #cfd8e6; line-height: 1.7;
+}
+
+/* ---- misc ---- */
+#content [data-blk].lo-no-cn { cursor: default; }

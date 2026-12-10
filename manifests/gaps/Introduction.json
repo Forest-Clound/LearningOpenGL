@@ -1,0 +1,14 @@
+[
+ {
+  "i": 19,
+  "tag": "h3",
+  "kind": "heading",
+  "html": "OpenGL Function references"
+ },
+ {
+  "i": 20,
+  "tag": "p",
+  "kind": "text",
+  "html": "A particularly well appreciated feature of LearnOpenGL is the ability to review most of OpenGL's functions wherever they show up in the content. Whenever a function is found in the content that is documented at the website, the function will show up with a slightly noticeable underline. You can hover the mouse over the function and after a small interval, a pop-up window will show relevant information about this function including a nice overview of what the function actually does. Hover your mouse over <fun><function id=\"60\">glEnable</function></fun> to see it in action."
+ }
+]

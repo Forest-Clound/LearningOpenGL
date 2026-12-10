@@ -1,0 +1,251 @@
+{
+ "path": "In-Practice/2D-Game/Collisions/Collision-detection",
+ "blocks": [
+  {
+   "i": 0,
+   "tag": "h1",
+   "kind": "title",
+   "html": "Collision detection"
+  },
+  {
+   "i": 1,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n  When trying to determine if a collision occurs between two objects, we generally do not use the vertex data of the objects themselves since these objects often have complicated shapes; this in turn makes the collision detection complicated. For this reason, it is a common practice to use more simple shapes (that usually have a nice mathematical definition) for collision detection that we <em>overlay</em> on top of the original object. We then check for collisions based on these simple shapes; this makes the code easier and saves a lot of performance. A few examples of such <def>collision shapes</def> are circles, spheres, rectangles, and boxes; these are a lot simpler to work with compared to arbitrary meshes with hundreds of triangles.\n"
+  },
+  {
+   "i": 2,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n  While the simple shapes do give us easier and more efficient collision detection algorithms, they share a common disadvantage in that these shapes usually do not fully surround the object. The effect is that a collision may be detected that didn't really collide with the actual object; one should always keep in mind that these shapes are just approximations of the real shapes.  \n"
+  },
+  {
+   "i": 3,
+   "tag": "h2",
+   "kind": "heading",
+   "html": "AABB - AABB collisions"
+  },
+  {
+   "i": 4,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n  AABB stands for <def>axis-aligned bounding box</def>, a rectangular collision shape aligned to the base axes of the scene, which in 2D aligns to the x and y axis. Being axis-aligned means the rectangular box has no rotation and its edges are parallel to the base axes of the scene (e.g. left and right edge are parallel to the y axis). The fact that these boxes are always aligned to the axes of the scene makes calculations easier. Here we surround the ball object with an AABB:\n"
+  },
+  {
+   "i": null,
+   "tag": "img",
+   "kind": "img",
+   "src": "/img/in-practice/breakout/collisions_ball_aabb.png",
+   "sig": "collisions_ball_aabb.png"
+  },
+  {
+   "i": 5,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n  Almost all the objects in Breakout are rectangular based objects, so it makes perfect sense to use axis aligned bounding boxes for detecting collisions. This is exactly what we're going to do.\n"
+  },
+  {
+   "i": 6,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n  Axis aligned bounding boxes can be defined in several ways. One of them is to define an AABB by a top-left and a bottom-right position. The <fun>GameObject</fun> class that we defined already contains a top-left position (its <var>Position</var> vector), and we can easily calculate its bottom-right position by adding its size to the top-left position vector (<var>Position</var><code> + </code><var>Size</var>). Effectively, each <fun>GameObject</fun> contains an AABB that we can use for collisions.\n"
+  },
+  {
+   "i": 7,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n  So how do we check for collisions? A collision occurs when two collision shapes enter each other's regions e.g. the shape that determines the first object is in some way inside the shape of the second object. For AABBs this is quite easy to determine due to the fact that they're aligned to the scene's axes: we check for each axis if the two object' edges on that axis overlap. So we check if the horizontal edges overlap, and if the vertical edges overlap of both objects. If both the horizontal <strong>and</strong> vertical edges overlap we have a collision.\n"
+  },
+  {
+   "i": null,
+   "tag": "img",
+   "kind": "img",
+   "src": "/img/in-practice/breakout/collisions_overlap.png",
+   "sig": "collisions_overlap.png"
+  },
+  {
+   "i": 8,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n  Translating this concept to code is relatively straightforward. We check for overlap on both axes and if so, return a collision:\n"
+  },
+  {
+   "i": null,
+   "tag": "pre",
+   "kind": "code",
+   "sig": "bool CheckCollision(GameObject &one, GameObject &two) // AABB - AABB collision { // collision x-axis? bool collisionX = one.Position.x + one.Size.x >= two.Position.x && two.Position.x + two.Size.x >= one.Position.x; // collision y-axis? bool collisionY = one.Position.y + one.Size.y >= two.Position.y && two.Position.y + two.Size.y >= one.Position.y; // collision only if on both axes return collisionX && collisionY; }"
+  },
+  {
+   "i": 9,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n  We check if the right side of the first object is greater than the left side of the second object <strong>and</strong> if the second object's right side is greater than the first object's left  side; similarly for the vertical axis. If you have trouble visualizing this, try to draw the edges/rectangles on paper and determine this for yourself.\n"
+  },
+  {
+   "i": 10,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n  To keep the collision code a bit more organized we add an extra function to the <fun>Game</fun> class:\n"
+  },
+  {
+   "i": null,
+   "tag": "pre",
+   "kind": "code",
+   "sig": "class Game { public: [...] void DoCollisions(); };"
+  },
+  {
+   "i": 11,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n  Within <fun>DoCollisions</fun>, we check for collisions between the ball object and each brick of the level. If we detect a collision, we set the brick's <var>Destroyed</var> property to <code>true</code>, which instantly stops the level from rendering this brick:\n"
+  },
+  {
+   "i": null,
+   "tag": "pre",
+   "kind": "code",
+   "sig": "void Game::DoCollisions() { for (GameObject &box : this->Levels[this->Level].Bricks) { if (!box.Destroyed) { if (CheckCollision(*Ball, box)) { if (!box.IsSolid) box.Destroyed = true; } } } }"
+  },
+  {
+   "i": 12,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n  Then we also need to update the game's <fun>Update</fun> function:\n"
+  },
+  {
+   "i": null,
+   "tag": "pre",
+   "kind": "code",
+   "sig": "void Game::Update(float dt) { // update objects Ball->Move(dt, this->Width); // check for collisions this->DoCollisions(); }"
+  },
+  {
+   "i": 13,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n  If we run the code now, the ball should detect collisions with each of the bricks and if the brick is not solid, the brick is destroyed. If you run the game now it'll look something like this:\n"
+  },
+  {
+   "i": 14,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n  While the collision detection does work, it's not very precise since the ball's rectangular collision shape collides with most of the bricks without the ball directly touching them. Let's see if we can figure out a more precise collision detection technique.\n"
+  },
+  {
+   "i": 15,
+   "tag": "h2",
+   "kind": "heading",
+   "html": "AABB - Circle collision detection"
+  },
+  {
+   "i": 16,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n  Because the ball is a circle-like object, an AABB is probably not the best choice for the ball's collision shape. The collision code thinks the ball is a rectangular box, so the ball often collides with a brick even though the ball sprite itself isn't yet touching the brick.\n"
+  },
+  {
+   "i": null,
+   "tag": "img",
+   "kind": "img",
+   "src": "/img/in-practice/breakout/collisions_ball_aabb_touch.png",
+   "sig": "collisions_ball_aabb_touch.png"
+  },
+  {
+   "i": 17,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n  It makes much more sense to represent the ball with a circle collision shape instead of an AABB. For this reason we included a <var>Radius</var> variable within the ball object. To define a circle collision shape, all we need is a position vector and a radius.\n"
+  },
+  {
+   "i": null,
+   "tag": "img",
+   "kind": "img",
+   "src": "/img/in-practice/breakout/collisions_circle.png",
+   "sig": "collisions_circle.png"
+  },
+  {
+   "i": 18,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n  This does mean we have to update the detection algorithm since it currently only works between two AABBs. Detecting collisions between a circle and a rectangle is a bit more complicated, but the trick is as follows: we find the point on the AABB that is closest to the circle, and if the distance from the circle to this point is less than its radius, we have a collision.\n"
+  },
+  {
+   "i": 19,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n    The difficult part is getting this closest point \\(\\color{red}{\\bar{P}}\\) on the AABB. The following image shows how we can calculate this point for any arbitrary AABB and circle:\n  "
+  },
+  {
+   "i": null,
+   "tag": "img",
+   "kind": "img",
+   "src": "/img/in-practice/breakout/collisions_aabb_circle.png",
+   "sig": "collisions_aabb_circle.png"
+  },
+  {
+   "i": 20,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n   We first need to get the difference vector between the ball's center \\(\\color{blue}{\\bar{C}}\\) and the AABB's center \\(\\color{green}{\\bar{B}}\\) to obtain \\(\\color{purple}{\\bar{D}}\\). What we then need to do is <def>clamp</def> this vector \\(\\color{purple}{\\bar{D}}\\) to the AABB's half-extents \\(\\color{orange}{{w}}\\) and \\(\\color{teal}{\\bar{h}}\\) and add it to \\(\\color{green}{\\bar{B}}\\). The half-extents of a rectangle are the distances between the rectangle's center and its edges: its size divided by two. This returns a position vector that is always located somewhere at the edge of the AABB (unless the circle's center is inside the AABB).\n"
+  },
+  {
+   "i": 21,
+   "tag": "note",
+   "kind": "note",
+   "html": "\n  A clamp operation <strong>clamps</strong> a value to a value within a given range. This is often expressed as:\n  \n<pre><code>\nfloat clamp(float value, float min, float max) {\n    return std::max(min, std::min(max, value));\n}  \n</code></pre>\n  \n  For example, a value of <code>42.0f</code> is clamped to <code>6.0f</code> with a range of <code>3.0f</code> to <code>6.0f</code>, and a value of <code>4.20f</code> would be clamped to <code>4.20f</code>.  <br/>\n  \n  Clamping a 2D vector means we clamp both its <code>x</code> and its <code>y</code> component within the given range.\n"
+  },
+  {
+   "i": 22,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n   This clamped vector \\(\\color{red}{\\bar{P}}\\) is then the closest point from the AABB to the circle.  What we then need to do is calculate a new difference vector \\(\\color{purple}{\\bar{D'}}\\) that is the difference between the circle's center \\(\\color{blue}{\\bar{C}}\\) and the vector \\(\\color{red}{\\bar{P}}\\).\n"
+  },
+  {
+   "i": null,
+   "tag": "img",
+   "kind": "img",
+   "src": "/img/in-practice/breakout/collisions_aabb_circle_radius_compare.png",
+   "sig": "collisions_aabb_circle_radius_compare.png"
+  },
+  {
+   "i": 23,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n   Now that we have the vector \\(\\color{purple}{\\bar{D'}}\\), we can compare its length to the radius of the circle. If the length of \\(\\color{purple}{\\bar{D'}}\\) is less than the circle's radius, we have a collision.\n"
+  },
+  {
+   "i": 24,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n  This is all expressed in code as follows:\n"
+  },
+  {
+   "i": null,
+   "tag": "pre",
+   "kind": "code",
+   "sig": "bool CheckCollision(BallObject &one, GameObject &two) // AABB - Circle collision { // get center point circle first glm::vec2 center(one.Position + one.Radius); // calculate AABB info (center, half-extents) glm::vec2 aabb_half_extents(two.Size.x / 2.0f, two.Size.y / 2.0f); glm::vec2 aabb_center( two.Position.x + aabb_half_extents.x, two.Position.y + aabb_half_extents.y ); // get difference vector between both centers glm::vec2 difference = center - aabb_center; glm::vec2 clamped = glm::clamp(difference, -aabb_half_extents, aabb_half_extents); // add clamped value to AABB_center and we get the value of box closest to circle glm::vec2 closest = aabb_center + clamped; // retrieve vector between center circle and closest point AABB and check if length <= radius difference = closest - center; return glm::length(difference) < one.Radius; }"
+  },
+  {
+   "i": 25,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n  We create an overloaded function for <fun>CheckCollision</fun> that specifically deals with the case between a <fun>BallObject</fun> and a <fun>GameObject</fun>. Because we did not store the collision shape information in the objects themselves we have to calculate them: first the center of the ball is calculated, then the AABB's half-extents and its center.\n"
+  },
+  {
+   "i": 26,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n  Using these collision shape attributes we calculate vector \\(\\color{purple}{\\bar{D}}\\) as <var>difference</var> that we clamp to <var>clamped</var> and add to the AABB's center to get point \\(\\color{red}{\\bar{P}}\\) as <var>closest</var>. Then we calculate the difference vector \\(\\color{purple}{\\bar{D'}}\\) between <var>center</var> and <var>closest</var> and return whether the two shapes collided or not.\n"
+  },
+  {
+   "i": 27,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n  Since we previously called <fun>CheckCollision</fun> with the ball object as its first argument, we do not have to change any code since the overloaded version of <fun>CheckCollision</fun> now automatically applies. The result is now a much more precise collision detection algorithm:\n"
+  },
+  {
+   "i": 28,
+   "tag": "p",
+   "kind": "text",
+   "html": "\n  It seems to work, but still, something is off. We properly do all the collision detection, but the ball does not <strong>react</strong> in any way to the collisions. We need to update the ball's position and/or velocity whenever a collision occurs. This is the topic of the <a href=\"/In-Practice/2D-Game/Collisions/Collision-resolution\" target=\"_blank\">next</a> chapter.\n"
+  }
+ ]
+}

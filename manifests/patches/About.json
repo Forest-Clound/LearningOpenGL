@@ -1,0 +1,11 @@
+{
+ "blocks": {
+  "0": "关于",
+  "1": "大家好，我叫 <a href=\"http://joeydevries.com\" target=\"_blank\">Joey de Vries</a>，是 LearnOpenGL 的唯一作者。你可能已经猜到了，我是一名计算机图形学爱好者。",
+  "2": "计算机图形学一直是我浓厚的兴趣所在——或是因为我喜欢电影特效和电子游戏的画面，或只是单纯喜欢让像素动起来。直到进入乌得勒支大学的计算机科学专业，我才开始认真对待编程和计算机图形学。我培养起了学习计算机图形学（尤其是 OpenGL）和游戏开发的强烈渴望，把它当作学业之余的爱好不断打磨；当时网上能找到的 OpenGL 教程要么不完整、要么有错误、要么无缘无故地搞得过于复杂。因此，我心中一直有一个念头：有朝一日建立一个能克服这些障碍的 OpenGL 教程资源。",
+  "3": "2014 年 6 月前后，我发布了这个网站，并开始为所有人撰写大批内容。我一直在努力把它打造成最好的 OpenGL 资源之一，同时做到通俗易懂、学起来有趣。这意味着我会尽可能多地添加内容，并经常回顾旧章节以改进。如今我已有 5 年以上的行业专业经验，包括 WebGL/OpenGL 以及 AAA 游戏引擎开发。这些经历也让我学到了更好的教学方法。欢迎在评论区告诉我你对网站的看法，或<a href=\"mailto:joey.d.vries@gmail.com\">亲自</a>联系我，让我们一起把它做成学习现代 OpenGL 的第一资源！",
+  "4": "除非另有明确说明，所有代码示例均遵循 Creative Commons 发布的 CC BY-NC 4.0 许可条款（版本 4，或由你选择的任何更新版本）。你可以在<a href=\"https://creativecommons.org/licenses/by-nc/4.0/\" target=\"_blank\">这里</a>找到许可的易读版本，完整许可在<a href=\"https://creativecommons.org/licenses/by-nc/4.0/legalcode\" target=\"_blank\">这里</a>。",
+  "5": "同样，所有图片（和视频）均遵循 Creative Commons 发布的 CC BY 4.0 许可条款（版本 4，或由你选择的任何更新版本）。你可以在<a href=\"https://creativecommons.org/licenses/by/4.0/\" target=\"_blank\">这里</a>找到许可的易读版本，完整许可在<a href=\"https://creativecommons.org/licenses/by/4.0/legalcode\" target=\"_blank\">这里</a>。",
+  "6": "在为任何许可作品署名时，请包含版权声明，其中带有指向该作品的（超）链接和指向对应许可的链接。也请注明我的全名（Joey de Vries）、本网站（或在适用时指向相关文章的链接），以及我的个人推特：<a href=\"https://twitter.com/JoeyDeVriez\" target=\"_blank\">https://twitter.com/JoeyDeVriez</a>。"
+ }
+}

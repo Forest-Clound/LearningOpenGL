@@ -1,0 +1,6 @@
+{
+ "blocks": {
+  "45": "请确保使用上面链接给出的 GLAD1 版本：<a href=\"https://glad.dav1d.de/\" target=\"_blank\">https://glad.dav1d.de/</a>。此外还有一个 GLAD2 版本，但按照本教程的写法无法编译通过。 <!-- <strong>Update (October 10th, 2023)</strong>: Unfortunately the website seems to be down. If you get the latest from the <a href=\"https://github.com/Dav1dde/glad\" target=\"_blank\">GLAD</a> repo, switch to the <em>master</em> branch, and run the following Python command (you'll have to install Python): <br/><br/> <code>python -m glad --profile core --out-path &lt;where ever&gt; --generator c --api gl=3.3 --spec gl</code> <br/><br/> You should have a glad.c and glad.h. <br/> <br/> You can also try getting <a href=\"https://github.com/JoeyDeVries/LearnOpenGL/blob/master/includes/glad/glad.h\" target=\"_blank\">glad.h</a> and <a href=\"https://github.com/JoeyDeVries/LearnOpenGL/blob/master/src/glad.c\" target=\"_blank\">glad.c</a> from the LearnOpenGL repo. They won't be the latest, but may work just fine for your purposes. -->",
+  "53": "<a href=\"http://www.cmake.org/runningcmake/\" target=\"_blank\">Running CMake</a>：关于如何在 Windows 和 Linux 上运行 CMake 的简短概述。"
+ }
+}

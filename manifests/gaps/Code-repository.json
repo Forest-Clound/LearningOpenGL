@@ -1,0 +1,44 @@
+[
+ {
+  "i": 0,
+  "tag": "h1",
+  "kind": "title",
+  "html": "Code repository"
+ },
+ {
+  "i": 1,
+  "tag": "p",
+  "kind": "text",
+  "html": "You can find all relevant code samples online in each chapter, but if you want to quickly run the chapter demos yourself or compare your code with working examples you can find an online code repository <a href=\"https://github.com/JoeyDeVries/LearnOpenGL\" target=\"_blank\">here</a> hosted on Github."
+ },
+ {
+  "i": 2,
+  "tag": "p",
+  "kind": "text",
+  "html": "At the moment the <code>CMakeLists.txt</code> file can properly generate visual studio project files, make-files and works on both Windows and Linux. It hasn't been extensively tested on Apple's OS X and not on all IDEs so feel free to leave a comment or update the <code>CMakeLists.txt</code> via a pull request if you can get it working on different systems."
+ },
+ {
+  "i": 3,
+  "tag": "p",
+  "kind": "text",
+  "html": "I'd like to thank Zwookie for being an enormous help on the Linux side of the CMake script. Thanks to Zwookie's updates on the CMakeLists it now succesfully generates project files on both Windows and Linux."
+ },
+ {
+  "i": 4,
+  "tag": "p",
+  "kind": "text",
+  "html": "Also, check out <a href=\"https://github.com/Polytonic/Glitter\" target=\"_blank\">Glitter</a> by Polytonic, a dead-simple boilerplate project for these chapters that comes pre-configured with the relevant dependencies."
+ },
+ {
+  "i": 5,
+  "tag": "p",
+  "kind": "text",
+  "html": "<em>Src_resources</em> put in work for porting LearnOpenGL content to Rust. Check out his <a href=\"https://github.com/srcres258/learnopengl-rust\" target=\"_blank\">repository</a>."
+ },
+ {
+  "i": 6,
+  "tag": "p",
+  "kind": "text",
+  "html": "<em>Giovanni Augusto</em> is actively working on a Python port of all tutorial code at his <a href=\"https://github.com/g1augusto/learnopengl\" target=\"_blank\">repository</a>."
+ }
+]

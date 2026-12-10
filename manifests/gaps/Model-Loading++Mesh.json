@@ -1,0 +1,8 @@
+[
+ {
+  "i": 26,
+  "tag": "p",
+  "kind": "text",
+  "html": "We also added <code>\"material.\"</code> to the resulting uniform name because we usually store the textures in a material struct (this may differ per implementation)."
+ }
+]

@@ -1,0 +1,11 @@
+{
+ "blocks": {
+  "53": "代码如下……",
+  "54": "<b> float midWayLength = animationTime - lastTimeStamp; </b>",
+  "55": "<b> float framesDiff = nextTimeStamp - lastTimeStamp;</b>",
+  "68": "<a href=\"http://www.songho.ca/math/quaternion/quaternion.html\" target=\"_blank\">四元数</a>：songho 撰写的深入理解四元数的文章。",
+  "69": "<a href=\"http://ogldev.atspace.co.uk/www/tutorial38/tutorial38.html\" target=\"_blank\">基于 Assimp 的骨骼动画</a>：OGL Dev 的文章。",
+  "70": "<a href=\"https://youtu.be/f3Cr8Yx3GGA\" target=\"_blank\">用 Java 实现骨骼动画</a>：Thin Matrix 制作的精彩 YouTube 播放列表。",
+  "71": "<a href=\"https://www.gamasutra.com/view/feature/131686/rotating_objects_using_quaternions.php\" target=\"_blank\">为什么旋转应该使用四元数</a>：一篇很棒的 Gamasutra 文章。"
+ }
+}

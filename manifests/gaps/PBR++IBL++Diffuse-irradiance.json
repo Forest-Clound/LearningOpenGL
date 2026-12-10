@@ -1,0 +1,26 @@
+[
+ {
+  "i": 55,
+  "tag": "p",
+  "kind": "text",
+  "html": "With <var>environmentMap</var> being the HDR cubemap as converted from the equirectangular HDR environment map."
+ },
+ {
+  "i": 57,
+  "tag": "p",
+  "kind": "text",
+  "html": "The integral \\(\\int\\) of the reflectance equation revolves around the solid angle \\(dw\\) which is rather difficult to work with. Instead of integrating over the solid angle \\(dw\\) we'll integrate over its equivalent spherical coordinates \\(\\theta\\) and \\(\\phi\\)."
+ },
+ {
+  "i": 59,
+  "tag": "p",
+  "kind": "text",
+  "html": "Solving the integral requires us to take a fixed number of discrete samples within the hemisphere \\(\\Omega\\) and averaging their results. This translates the integral to the following discrete version as based on the <a href=\"https://en.wikipedia.org/wiki/Riemann_sum\" target=\"_blank\">Riemann sum</a> given \\(n1\\) and \\(n2\\) discrete samples on each spherical coordinate respectively:"
+ },
+ {
+  "i": 61,
+  "tag": "p",
+  "kind": "text",
+  "html": "Discretely sampling the hemisphere given the integral's spherical coordinates translates to the following fragment code:"
+ }
+]

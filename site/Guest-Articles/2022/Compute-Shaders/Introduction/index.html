@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>LearnOpenGL - Introduction</title> <!--<title>Learn OpenGL, extensive tutorial resource for learning Modern OpenGL</title>-->
+<link href="/favicon.ico" rel="shortcut icon" type="image/ico"/>
+<meta content="Learn OpenGL . com provides good and clear modern 3.3+ OpenGL tutorials with clear examples. A great resource to learn modern OpenGL aimed at beginners." name="description"/>
+<meta content="!" name="fragment"/>
+
+<script>
+</script>
+<!--<script async='async' src='https://www.googletagservices.com/tag/js/gpt.js'></script>-->
+<script>
+</script>
+
+
+
+<script>
+        window.ezstandalone = window.ezstandalone || {};
+        ezstandalone.cmd = ezstandalone.cmd || [];
+    </script>
+<!--<script async src="https://media.ethicalads.io/media/client/ethicalads.min.js"></script>-->
+
+<script src="/js/jquery-1.11.0.min.js"></script>
+<script src="/js/hoverintent.js"></script>
+<link href="/layout.css" rel="stylesheet" type="text/css"/>
+<link href="/js/styles/obsidian.css" rel="stylesheet" type="text/css"/>
+<script src="/js/highlight.pack.js"></script>
+<script src="/js/functions.js"></script>
+<script src="/js/mathjax/MathJax.js?config=TeX-AMS_HTML" type="text/javascript"></script>
+<script>
+    // Has to be loaded last due to content bug 
+    MathJax.Hub.Config({
+        TeX: { equationNumbers: { autoNumber: "AMS" } }
+    });
+    </script>
+<script>hljs.initHighlightingOnLoad();</script>
+
+<link href="/lang/lang.css" rel="stylesheet"/><script defer="True" src="/lang/lang.js"></script></head>
+<body data-page="Guest-Articles/2022/Compute-Shaders/Introduction">
+<a href="/">
+<div id="header">
+</div>
+</a>
+<div id="supercontainer">
+<!-- 728x90/320x50 -->
+
+
+<div id="container">
+<div id="loading"></div>
+<script> 
+$(document).ready(function() {
+$('#menu-item4').mousedown(function() { MenuClick(4, true) });
+$('#menu-item48').mousedown(function() { MenuClick(48, true) });
+$('#menu-item56').mousedown(function() { MenuClick(56, true) });
+$('#menu-item63').mousedown(function() { MenuClick(63, true) });
+$('#menu-item100').mousedown(function() { MenuClick(100, true) });
+$('#menu-item102').mousedown(function() { MenuClick(102, true) });
+$('#menu-item113').mousedown(function() { MenuClick(113, true) });
+$('#menu-item116').mousedown(function() { MenuClick(116, true) });
+$('#menu-item78').mousedown(function() { MenuClick(78, true) });
+$('#menu-item81').mousedown(function() { MenuClick(81, true) });
+$('#menu-item85').mousedown(function() { MenuClick(85, true) });
+$('#menu-item125').mousedown(function() { MenuClick(125, true) });
+$('#menu-item128').mousedown(function() { MenuClick(128, true) });
+$('#menu-item129').mousedown(function() { MenuClick(129, true) });
+$('#menu-item133').mousedown(function() { MenuClick(133, true) });
+$('#menu-item134').mousedown(function() { MenuClick(134, true) });
+$('#menu-item138').mousedown(function() { MenuClick(138, true) });
+$('#menu-item142').mousedown(function() { MenuClick(142, true) });
+$('#menu-item143').mousedown(function() { MenuClick(143, true) });
+}); 
+</script>
+<div id="nav">
+<div id="social">
+<a href="https://github.com/JoeyDeVries/LearnOpenGL" target="_blank">
+<img class="social_ico" src="/img/github.png"/>
+</a>
+<a href="https://twitter.com/JoeyDeVriez" target="_blank">
+<img class="social_ico" src="/img/twitter.png"/>
+</a>
+</div>
+<img src="/img/nav-button_bottom-arrow.png" style="display: none"/><ol><li id="Introduction"><a href="/Introduction" id="menu-item1">Introduction </a></li><li id="Getting-started"><span class="closed" id="menu-item4">Getting started </span><ol id="menu-items-of4" style="display:none;"><li id="Getting-started/OpenGL"><a href="/Getting-started/OpenGL" id="menu-item49">OpenGL </a></li><li id="Getting-started/Creating-a-window"><a href="/Getting-started/Creating-a-window" id="menu-item5">Creating a window </a></li><li id="Getting-started/Hello-Window"><a href="/Getting-started/Hello-Window" id="menu-item6">Hello Window </a></li><li id="Getting-started/Hello-Triangle"><a href="/Getting-started/Hello-Triangle" id="menu-item38">Hello Triangle </a></li><li id="Getting-started/Shaders"><a href="/Getting-started/Shaders" id="menu-item39">Shaders </a></li><li id="Getting-started/Textures"><a href="/Getting-started/Textures" id="menu-item40">Textures </a></li><li id="Getting-started/Transformations"><a href="/Getting-started/Transformations" id="menu-item43">Transformations </a></li><li id="Getting-started/Coordinate-Systems"><a href="/Getting-started/Coordinate-Systems" id="menu-item44">Coordinate Systems </a></li><li id="Getting-started/Camera"><a href="/Getting-started/Camera" id="menu-item47">Camera </a></li><li id="Getting-started/Review"><a href="/Getting-started/Review" id="menu-item50">Review </a></li></ol></li><li id="Lighting"><span class="closed" id="menu-item48">Lighting </span><ol id="menu-items-of48" style="display:none;"><li id="Lighting/Colors"><a href="/Lighting/Colors" id="menu-item51">Colors </a></li><li id="Lighting/Basic-Lighting"><a href="/Lighting/Basic-Lighting" id="menu-item52">Basic Lighting </a></li><li id="Lighting/Materials"><a href="/Lighting/Materials" id="menu-item53">Materials </a></li><li id="Lighting/Lighting-maps"><a href="/Lighting/Lighting-maps" id="menu-item54">Lighting maps </a></li><li id="Lighting/Light-casters"><a href="/Lighting/Light-casters" id="menu-item55">Light casters </a></li><li id="Lighting/Multiple-lights"><a href="/Lighting/Multiple-lights" id="menu-item58">Multiple lights </a></li><li id="Lighting/Review"><a href="/Lighting/Review" id="menu-item57">Review </a></li></ol></li><li id="Model-Loading"><span class="closed" id="menu-item56">Model Loading </span><ol id="menu-items-of56" style="display:none;"><li id="Model-Loading/Assimp"><a href="/Model-Loading/Assimp" id="menu-item59">Assimp </a></li><li id="Model-Loading/Mesh"><a href="/Model-Loading/Mesh" id="menu-item60">Mesh </a></li><li id="Model-Loading/Model"><a href="/Model-Loading/Model" id="menu-item61">Model </a></li></ol></li><li id="Advanced-OpenGL"><span class="closed" id="menu-item63">Advanced OpenGL </span><ol id="menu-items-of63" style="display:none;"><li id="Advanced-OpenGL/Depth-testing"><a href="/Advanced-OpenGL/Depth-testing" id="menu-item72">Depth testing </a></li><li id="Advanced-OpenGL/Stencil-testing"><a href="/Advanced-OpenGL/Stencil-testing" id="menu-item73">Stencil testing </a></li><li id="Advanced-OpenGL/Blending"><a href="/Advanced-OpenGL/Blending" id="menu-item74">Blending </a></li><li id="Advanced-OpenGL/Face-culling"><a href="/Advanced-OpenGL/Face-culling" id="menu-item77">Face culling </a></li><li id="Advanced-OpenGL/Framebuffers"><a href="/Advanced-OpenGL/Framebuffers" id="menu-item65">Framebuffers </a></li><li id="Advanced-OpenGL/Cubemaps"><a href="/Advanced-OpenGL/Cubemaps" id="menu-item66">Cubemaps </a></li><li id="Advanced-OpenGL/Advanced-Data"><a href="/Advanced-OpenGL/Advanced-Data" id="menu-item69">Advanced Data </a></li><li id="Advanced-OpenGL/Advanced-GLSL"><a href="/Advanced-OpenGL/Advanced-GLSL" id="menu-item67">Advanced GLSL </a></li><li id="Advanced-OpenGL/Geometry-Shader"><a href="/Advanced-OpenGL/Geometry-Shader" id="menu-item68">Geometry Shader </a></li><li id="Advanced-OpenGL/Instancing"><a href="/Advanced-OpenGL/Instancing" id="menu-item70">Instancing </a></li><li id="Advanced-OpenGL/Anti-Aliasing"><a href="/Advanced-OpenGL/Anti-Aliasing" id="menu-item75">Anti Aliasing </a></li></ol></li><li id="Advanced-Lighting"><span class="closed" id="menu-item100">Advanced Lighting </span><ol id="menu-items-of100" style="display:none;"><li id="Advanced-Lighting/Advanced-Lighting"><a href="/Advanced-Lighting/Advanced-Lighting" id="menu-item101">Advanced Lighting </a></li><li id="Advanced-Lighting/Gamma-Correction"><a href="/Advanced-Lighting/Gamma-Correction" id="menu-item110">Gamma Correction </a></li><li id="Advanced-Lighting/Shadows"><span class="closed" id="menu-item102">Shadows </span><ol id="menu-items-of102" style="display:none;"><li id="Advanced-Lighting/Shadows/Shadow-Mapping"><a href="/Advanced-Lighting/Shadows/Shadow-Mapping" id="menu-item103">Shadow Mapping </a></li><li id="Advanced-Lighting/Shadows/Point-Shadows"><a href="/Advanced-Lighting/Shadows/Point-Shadows" id="menu-item104">Point Shadows </a></li></ol></li><li id="Advanced-Lighting/Normal-Mapping"><a href="/Advanced-Lighting/Normal-Mapping" id="menu-item106">Normal Mapping </a></li><li id="Advanced-Lighting/Parallax-Mapping"><a href="/Advanced-Lighting/Parallax-Mapping" id="menu-item107">Parallax Mapping </a></li><li id="Advanced-Lighting/HDR"><a href="/Advanced-Lighting/HDR" id="menu-item111">HDR </a></li><li id="Advanced-Lighting/Bloom"><a href="/Advanced-Lighting/Bloom" id="menu-item112">Bloom </a></li><li id="Advanced-Lighting/Deferred-Shading"><a href="/Advanced-Lighting/Deferred-Shading" id="menu-item108">Deferred Shading </a></li><li id="Advanced-Lighting/SSAO"><a href="/Advanced-Lighting/SSAO" id="menu-item109">SSAO </a></li></ol></li><li id="PBR"><span class="closed" id="menu-item113">PBR </span><ol id="menu-items-of113" style="display:none;"><li id="PBR/Theory"><a href="/PBR/Theory" id="menu-item114">Theory </a></li><li id="PBR/Lighting"><a href="/PBR/Lighting" id="menu-item115">Lighting </a></li><li id="PBR/IBL"><span class="closed" id="menu-item116">IBL </span><ol id="menu-items-of116" style="display:none;"><li id="PBR/IBL/Diffuse-irradiance"><a href="/PBR/IBL/Diffuse-irradiance" id="menu-item117">Diffuse irradiance </a></li><li id="PBR/IBL/Specular-IBL"><a href="/PBR/IBL/Specular-IBL" id="menu-item118">Specular IBL </a></li></ol></li></ol></li><li id="In-Practice"><span class="closed" id="menu-item78">In Practice </span><ol id="menu-items-of78" style="display:none;"><li id="In-Practice/Debugging"><a href="/In-Practice/Debugging" id="menu-item79">Debugging </a></li><li id="In-Practice/Text-Rendering"><a href="/In-Practice/Text-Rendering" id="menu-item80">Text Rendering </a></li><li id="In-Practice/2D-Game"><span class="closed" id="menu-item81">2D Game </span><ol id="menu-items-of81" style="display:none;"><li id="In-Practice/2D-Game/Breakout"><a href="/In-Practice/2D-Game/Breakout" id="menu-item82">Breakout </a></li><li id="In-Practice/2D-Game/Setting-up"><a href="/In-Practice/2D-Game/Setting-up" id="menu-item88">Setting up </a></li><li id="In-Practice/2D-Game/Rendering-Sprites"><a href="/In-Practice/2D-Game/Rendering-Sprites" id="menu-item83">Rendering Sprites </a></li><li id="In-Practice/2D-Game/Levels"><a href="/In-Practice/2D-Game/Levels" id="menu-item84">Levels </a></li><li id="In-Practice/2D-Game/Collisions"><span class="closed" id="menu-item85">Collisions </span><ol id="menu-items-of85" style="display:none;"><li id="In-Practice/2D-Game/Collisions/Ball"><a href="/In-Practice/2D-Game/Collisions/Ball" id="menu-item95">Ball </a></li><li id="In-Practice/2D-Game/Collisions/Collision-detection"><a href="/In-Practice/2D-Game/Collisions/Collision-detection" id="menu-item96">Collision detection </a></li><li id="In-Practice/2D-Game/Collisions/Collision-resolution"><a href="/In-Practice/2D-Game/Collisions/Collision-resolution" id="menu-item97">Collision resolution </a></li></ol></li><li id="In-Practice/2D-Game/Particles"><a href="/In-Practice/2D-Game/Particles" id="menu-item89">Particles </a></li><li id="In-Practice/2D-Game/Postprocessing"><a href="/In-Practice/2D-Game/Postprocessing" id="menu-item90">Postprocessing </a></li><li id="In-Practice/2D-Game/Powerups"><a href="/In-Practice/2D-Game/Powerups" id="menu-item91">Powerups </a></li><li id="In-Practice/2D-Game/Audio"><a href="/In-Practice/2D-Game/Audio" id="menu-item94">Audio </a></li><li id="In-Practice/2D-Game/Render-text"><a href="/In-Practice/2D-Game/Render-text" id="menu-item92">Render text </a></li><li id="In-Practice/2D-Game/Final-thoughts"><a href="/In-Practice/2D-Game/Final-thoughts" id="menu-item93">Final thoughts </a></li></ol></li></ol></li><li id="Guest-Articles"><span class="closed" id="menu-item125">Guest Articles </span><ol id="menu-items-of125" style="display:none;"><li id="Guest-Articles/How-to-publish"><a href="/Guest-Articles/How-to-publish" id="menu-item126">How to publish </a></li><li id="Guest-Articles/2020"><span class="closed" id="menu-item128">2020 </span><ol id="menu-items-of128" style="display:none;"><li id="Guest-Articles/2020/OIT"><span class="closed" id="menu-item129">OIT </span><ol id="menu-items-of129" style="display:none;"><li id="Guest-Articles/2020/OIT/Introduction"><a href="/Guest-Articles/2020/OIT/Introduction" id="menu-item130">Introduction </a></li><li id="Guest-Articles/2020/OIT/Weighted-Blended"><a href="/Guest-Articles/2020/OIT/Weighted-Blended" id="menu-item132">Weighted Blended </a></li></ol></li><li id="Guest-Articles/2020/Skeletal-Animation"><a href="/Guest-Articles/2020/Skeletal-Animation" id="menu-item131">Skeletal Animation </a></li></ol></li><li id="Guest-Articles/2021"><span class="closed" id="menu-item133">2021 </span><ol id="menu-items-of133" style="display:none;"><li id="Guest-Articles/2021/CSM"><a href="/Guest-Articles/2021/CSM" id="menu-item137">CSM </a></li><li id="Guest-Articles/2021/Scene"><span class="closed" id="menu-item134">Scene </span><ol id="menu-items-of134" style="display:none;"><li id="Guest-Articles/2021/Scene/Scene-Graph"><a href="/Guest-Articles/2021/Scene/Scene-Graph" id="menu-item135">Scene Graph </a></li><li id="Guest-Articles/2021/Scene/Frustum-Culling"><a href="/Guest-Articles/2021/Scene/Frustum-Culling" id="menu-item136">Frustum Culling </a></li></ol></li><li id="Guest-Articles/2021/Tessellation"><span class="closed" id="menu-item138">Tessellation </span><ol id="menu-items-of138" style="display:none;"><li id="Guest-Articles/2021/Tessellation/Height-map"><a href="/Guest-Articles/2021/Tessellation/Height-map" id="menu-item139">Height map </a></li><li id="Guest-Articles/2021/Tessellation/Tessellation"><a href="/Guest-Articles/2021/Tessellation/Tessellation" id="menu-item140">Tessellation </a></li></ol></li><li id="Guest-Articles/2021/DSA"><a href="/Guest-Articles/2021/DSA" id="menu-item141">DSA </a></li></ol></li><li id="Guest-Articles/2022"><span class="closed" id="menu-item142">2022 </span><ol id="menu-items-of142" style="display:none;"><li id="Guest-Articles/2022/Compute-Shaders"><span class="closed" id="menu-item143">Compute Shaders </span><ol id="menu-items-of143" style="display:none;"><li id="Guest-Articles/2022/Compute-Shaders/Introduction"><a href="/Guest-Articles/2022/Compute-Shaders/Introduction" id="menu-item144">Introduction </a></li></ol></li><li id="Guest-Articles/2022/Phys.-Based-Bloom"><a href="/Guest-Articles/2022/Phys.-Based-Bloom" id="menu-item145">Phys. Based Bloom </a></li><li id="Guest-Articles/2022/Area-Lights"><a href="/Guest-Articles/2022/Area-Lights" id="menu-item146">Area Lights </a></li></ol></li></ol></li><li id="Code-repository"><a href="/Code-repository" id="menu-item99">Code repository </a></li><li id="Translations"><a href="/Translations" id="menu-item119">Translations </a></li><li id="Privacy"><a href="/Privacy" id="menu-item147">Privacy </a></li><li id="About"><a href="/About" id="menu-item2">About </a></li></ol> <div id="menu_book">
+<a href="https://geni.us/learnopengl" target="_blank"><img class="clean" src="/book/below_menu.png"/></a>
+</div>
+<div id="donate">
+<a href="https://www.paypal.me/learnopengl/" target="_blank">
+<div id="donate_img"></div>
+<img src="/img/donate_button_hover.png" style="display: none"/>
+</a>
+</div>
+
+
+
+
+
+</div>
+<div id="content">
+<h1 data-blk="0" id="content-title">Introduction</h1>
+<h1 id="content-url" style="display:none;">Guest-Articles/2022/Compute-Shaders/Introduction</h1>
+<h2 data-blk="1">GPU Computing</h2>
+<p data-blk="2">
+		In this chapter, we will have a look on the compute shader and try to understand how it works and how we can create and run a compute shader.
+		While traditionally the graphics card (GPU) has been a rendering co-processor which is handling graphics, it got more and more common to use graphics cards for other (not necessarily graphics related) computational tasks (General Purpose Computing on Graphics Processing Units; short: <def>GPGPU-Programming</def>).
+		The reason for this purpose change is performance, as GPUs perform floating-point calculations much faster than today's CPUs.
+		However, this performance boost comes with a hurdle in programming algorithms. 
+		Since the GPU is not a serial but a <def>stream processor</def> it's not trivial to program the same algorithms which were designed for the CPU to run on the GPU as well.
+	</p>
+<img alt="Model of a Stream Program on the GPU" class="clean" src="/\img\guest\2022\compute_shader\gpu_processing.png" width="400px"/>
+<p data-blk="3">
+		A stream processor uses a function/<def>kernel</def> (e.g. a fragment Shader) to run over a set of input records/<def>stream</def> (e.g. fragments)
+		to produce a set of output records (pixels for the final image) in parallel.
+		Due to the <def>parallel execution</def>, each element is processed independently, without any dependencies between elements.
+	</p>
+<p data-blk="4">
+		As stated above the most important (mandatory) aspect of programs running on GPUs is that they must be parallelizable. Sharing of memory is not easily possible and very limited for <def>kernels</def> running on the graphics card, this means that calculations that the <def>kernel</def> performs must be computed independently of each other. For example, it's easy to implement a program that multiplies each element in one stream with the corresponding element (e.g. by index) in a second stream while it's more complicated (or not completely possible in parallel) to accumulate the values of one stream to one single sum value as it always needs the result of the executions before.
+</p>
+<p data-blk="5">
+		(Even though this operation can be enhanced by the GPU using a kernel that accumulates sub-stream data in parallel and reducing the amount of serial accumulations for bigger streams. The results of the sub-stream data has to be combined in the host program afterwards).
+	</p>
+<p data-blk="6">
+		It is important to keep this mandatory parallelism in mind when writing GPU <def>kernels</def> as the GPU is not suitable for all problems due to its stream programming model.
+      </p>
+<warning data-blk="7">
+		In order to complete this chapter, you will need to be able to create an OpenGL 4.3+ context.
+		The compute shaders to be discussed are only available starting in OpenGL 4.3.
+		Using OpenGL 3.3 or earlier will result in errors. 
+		The sample shader code will use OpenGL 4.3.
+	</warning>
+<p data-blk="8">
+		To summarize, compute shaders work great for many small parallel batches. Check out: <a href="https://www.youtube.com/watch?v=-P28LKWTzrI" target="_blank">Mythbusters Demo GPU versus CPU</a>
+</p>
+<h2 data-blk="9">Compute Shader Stage</h2>
+<p data-blk="10">
+		To make GPU computing easier accessible especially for graphics applications while sharing common memory mappings, the OpenGL standard introduced the <def>compute shader</def> in OpenGL version 4.3 as a shader stage for computing arbitrary information. While other GPGPU APIs like <def>OpenCL</def> and <def>CUDA</def> offer more features as they are aimed for heavyweight GPGPU projects, the OpenGL compute shader is intentionally designed to incorporate with other OpenGL functionality and uses GLSL to make it easier to integrate with the existing OpenGL graphics pipeline/application. Using the compute shader in OpenGL graphics applications makes it possible to avoid complicated interfacing, as it would be needed with <def>OpenCL</def> or <def>CUDA</def>.
+	</p>
+<img alt="Model of a Stream Program on the GPU" class="clean" src="/\img\guest\2022\compute_shader\opengl4_3_with_computeShaders.jpg" width="400px"/>
+<p data-blk="11">
+		Compute shaders are <def>general-purpose shaders</def> and in contrast to the other shader stages, they operate differently as they are not part of the graphics pipeline. (see OpenGL 4.3 with Computer Shaders). The compute shader itself defines the data "space" it operates on. An OpenGL function can be used to define the amount of executions that also initiates the execution of the compute operation. The computer shader does not have user-defined inputs or any outputs as known from the other shaders.
+</p>
+<p data-blk="12">
+		To pass data to the compute shader, the shader needs to fetch the data for example via <def>texture access</def>, <def>image loads</def> or <def>shader storage block access</def>, which has to be used as target to explicitly write the computed data to an image or shader storage block as well.
+</p>
+<p data-blk="13">
+		The following table shows the data any shader stage operates on. As shown below, the compute shaders works on an "abstract work item".
+	</p>
+<table>
+<tr>
+<th>Stage</th><th>Data Element</th>
+</tr>
+<tr>
+<td>Vertex Shader</td><td>per vertex</td>
+</tr>
+<tr>
+<td>Tessellation Control Shader</td><td>per vertex (in a patch)</td>
+</tr>
+<tr>
+<td>Tessellation Evaluation Shader</td><td>per vertex (in a patch)</td>
+</tr>
+<tr>
+<td>Geometry Shader</td><td>per primitive</td>
+</tr>
+<tr>
+<td>Fragment Shader</td><td>per fragment</td>
+</tr>
+<tr>
+<td>Compute Shader</td><td>per (abstract) "work item"</td>
+</tr>
+</table>
+<h3 data-blk="14">Compute space</h3>
+<p data-blk="15">
+		The user can use a concept called <def>work groups</def> to define the space the compute shader is operating on. <def>Work Groups</def> are the smallest amount of compute operations that the user can execute (from the host application). Wile the space of the <def>work groups</def> is a three-dimensional space ("X", "Y", "Z") the user can set any of the dimension to 1 to perform the computation in one- or two-dimensional space. In the image below every green cube is one <def>work group</def>.
+</p>
+<img alt="Global Work Groups" class="clean" src="/\img\guest\2022\compute_shader/global_work_groups.png" width="600px"/>
+<p data-blk="16">
+
+		During execution of the <def>work groups</def> the order might vary arbitrarily and the program should not rely on the order in which individual groups are processed.
+</p>
+<p data-blk="17">		
+		The <def>work group</def> may contain many compute shader <def>invocations</def>.
+		The amount of <def>invocations</def> of the shader is defined by the <def>local size</def> of the <def>work group</def>, which is again three-dimensional.	
+</p>
+<p data-blk="18">
+		The image below shows how every <def>work group</def> is splitted in its local space <def>invocations</def> represented by the red cubes.
+</p>
+<img alt="Local Space" class="clean" src="/\img\guest\2022\compute_shader/local_space.png" width="600px"/>
+<p data-blk="19">
+<i>An example</i>:<br/>
+		Given the <def>local size</def> of a computer shader of (128, 1, 1) and
+		executing the shader with a <def>work group</def> count of (16, 8, 64). The shader will be 1,048,576 times invoked separately. This is the product of <def>work group</def> dimensions times the product of the <def>local size</def> of the compute shader: (128 * 1 * 1 * 16 * 8 * 64 = 1,048,576). 		Each <def>invocation</def> can be uniquely identified by a unique set of inputs.
+	</p>
+<p data-blk="20">
+		While it is possible to communicate using <def>shared variables</def> and special functions between different <def>invocations</def> in a specific <def>work group</def>, it is not effectively possible to communicate between different <def>work groups</def> without potentially deadlocking the system.
+	</p>
+<h2 data-blk="21">Create your first compute shader</h2>
+<p data-blk="22">
+		Now that we have a broad overview about compute shaders let's put it into practice by creating a "Hello-World" program. The program should write (color) data to the pixels of an image/texture object in the compute shader. After finishing the compute shader execution it will display the texture on the screen using a second shader program which uses a vertex shader to draw a simple screen filling quad and a fragment shader.
+	</p>
+<p data-blk="23">
+		Since compute shaders are introduced in OpenGL 4.3 we need to adjust the context version first:
+	</p>
+<pre><code><function id="18">glfwWindowHint</function>(GLFW_CONTEXT_VERSION_MAJOR, 4);
+<function id="18">glfwWindowHint</function>(GLFW_CONTEXT_VERSION_MINOR, 3);
+</code></pre>
+<h3 data-blk="24">Compile the Compute Shader</h3>
+<p data-blk="25">
+		To being able to compile a compute shader program we need to create a new shader class.	We create a new <var>ComputeShader</var> class, that is almost identically to the normal <var>Shader</var> class, but as we want to use it in combination to the normal shader stage we have to give it a new unique class name.
+	</p>
+<pre><code>class ComputeShader
+{
+     public:
+          unsigned int ID;
+		
+          ComputeShader(const char* computePath)
+          {
+               ...
+          }
+}
+</code></pre>
+<p data-blk="26">
+		Note: we could as well add a second constructor in the <var>Shader</var> class, which only has one parameter where we would assume that this is a compute shader but in the sake of clarity, we split them in two different classes.Additionally it is not possible to bake compute shaders into an OpenGL program object alongside other shaders.
+	</p>
+<p data-blk="27">
+		The code to create and compile the shader is as well almost identically to the one for other shaders. But as the compute shader is not bound to the rest of the render pipeline we attach the shader solely to the new program using the shader type <var>GL_COMPUTE_SHADER</var> after creating the program itself.
+	</p>
+<pre><code>unsigned int compute;
+// compute shader
+compute = <function id="37">glCreateShader</function>(GL_COMPUTE_SHADER);
+<function id="42">glShaderSource</function>(compute, 1, &amp;cShaderCode, NULL);
+<function id="38">glCompileShader</function>(compute);
+checkCompileErrors(compute, "COMPUTE");
+
+// shader Program
+ID = <function id="36">glCreateProgram</function>();
+<function id="34">glAttachShader</function>(ID, compute);
+<function id="35">glLinkProgram</function>(ID);
+checkCompileErrors(ID, "PROGRAM");
+</code></pre>
+<p data-blk="28">
+		Check out the chapter  <a href="/Getting-started/Shaders" target="_blank">Getting Started - Shaders</a> to get more information about the <var>Shader</var> class.
+	</p>
+<h3 data-blk="29">Create the Compute Shader</h3>
+<p data-blk="30">
+		With the shader class updated, we can now write our compute shader. As always, we start by defining the version on top of the shader as well as defining the size of the local <def>invocations</def> per dimension in the compute shader.
+</p>
+<p data-blk="31">
+		This can be done using the special <var>layout</var> input declaration in the code below. By default, the local sizes are 1 so if you only want a 1D or 2D <def>work group</def> space, you can specify just the <var>local_size_x</var> or the <var>local_size_x</var> and <var>local_size_y</var> component. For the sake of completeness, we will explicitly set all components as shown below.
+	</p>
+<pre><code>#version 430 core
+
+layout (local_size_x = 1, local_size_y = 1, local_size_z = 1) in;
+</code></pre>
+<p data-blk="32">
+		Since we will execute our shader for every pixel of an image, we will keep our local size at 1 in every dimension  (1 pixel per <def>work group</def>). We will alter this value later. OpenGL will handle this <def>local size</def> in the background. The values must be an integral constant expression of a value greater than 0 and it must abide by limitations shown in the warning paragraph below.
+	</p>
+<warning data-blk="33">
+<p>
+     There is a limitation of <def>work groups</def> that can be dispatched in a single compute shader dispatch call. This limit is defined by <var>GL_MAX_COMPUTE_WORK_GROUP_COUNT</var>, which must/can be queried using the function <fun>glGetIntegeri_v</fun> where the indices <i>0</i>, <i>1</i> and <i>2</i> corresponds to the <i>X</i>, <i>Y</i> and <i>Z</i> dimensions, respectively.
+  </p>
+<p>
+		There is as well a limitation on the <def>local size</def> which can be queried with <var>GL_MAX_COMPUTE_WORK_GROUP_SIZE</var> and another limitation of the total number of <def>invocations</def> within a <def>work group</def>, which is that the product of the X, Y and Z components of the <def>local size</def> must be less than <var>GL_MAX_COMPUTE_WORK_GROUP_INVOCATIONS</var>.
+  </p>
+<p>
+		As we define and divide the tasks and the compute shader groups sizes ourselves, we have to keep these limitations in mind.
+  </p>
+</warning>
+<p data-blk="34">
+		We will bind the a 2d image in our shader as the object to write our data onto. The internal format (here <var>rgba32f</var>) needs to be the same as the format of the texture in the host program.
+	</p>
+<pre><code>layout(rgba32f, binding = 0) uniform image2D imgOutput;
+</code></pre>
+<p data-blk="35">
+		We have to use <var>image2d</var> as this represents a single image from a texture. While <var>sampler</var> variables use the entire texture including mipmap levels  and array layers, images only have a single image from a texture. <i>Note</i> while most texture sampling functions use normalized texture coordinates [0,1], for images we need the absolute integer <def>texel</def> coordinates. Images and <var>samplers</var> are completely separated including their bindings. While <var>samplers</var> can only read data from textures, image variables can read and/or write data.
+      </p>
+<p data-blk="36"></p><div id="in_content_ad_2">
+<!-- 728x90/300x250/320x50 -->
+</div><p data-blk="37">
+		With this set up, we can now write our main function in the shader where we fill the <var>imgOutput</var> with color values. To determine on which pixel we are currently operating in our shader execution we can use the following GLSL Built-in variables shown in the table below:
+	</p>
+<table>
+<tr>
+<th>Type</th><th>Built-in name</th><th></th>
+</tr>
+<tr>
+<td>uvec3</td><td>gl_NumWorkGroups</td><td>number of <def>work groups</def> that have been dispatched<br/>set by <fun>glDispatchCompute()</fun></td>
+</tr>
+<tr>
+<td>uvec3</td><td>gl_WorkGroupSize</td><td>size of the <def>work group</def> (<def>local size</def>) operated on<br/>defined with <var>layout</var></td>
+</tr>
+<tr>
+<td>uvec3</td><td>gl_WorkGroupID</td><td>index of the <def>work group</def> currently being operated on</td>
+</tr>
+<tr>
+<td>uvec3</td><td>gl_LocalInvocationID</td><td>index of the current work item in the <def>work group</def></td>
+</tr>
+<tr>
+<td>uvec3</td><td>gl_GlobalInvocationID</td><td>global index of the current work item<br/><br/>
+<i>(gl_WorkGroupID * gl_WorkGroupSize + gl_LocalInvocationID)</i></td>
+</tr>
+<tr>
+<td>uint</td><td>gl_LocalInvocationIndex</td><td>1d index representation of gl_LocalInvocationID<br/><br/>
+<i>(gl_LocalInvocationID.z * gl_WorkGroupSize.x * gl_WorkGroupSize.y + gl_LocalInvocationID.y * gl_WorkGroupSize.x + gl_LocalInvocationID.x)</i></td>
+</tr>
+</table>
+<p data-blk="38">
+		Using the built-in variables from the table above we will create a simple color gradient (st-map) on our image.
+	</p>
+<pre><code>void main() {
+    vec4 value = vec4(0.0, 0.0, 0.0, 1.0);
+    ivec2 texelCoord = ivec2(gl_GlobalInvocationID.xy);
+	
+    value.x = float(texelCoord.x)/(gl_NumWorkGroups.x);
+    value.y = float(texelCoord.y)/(gl_NumWorkGroups.y);
+	
+    imageStore(imgOutput, texelCoord, value);
+}
+</code></pre>
+<p data-blk="39">
+		We will setup the execution of the compute shader that every <def>invocation</def> corresponds to one pixel, though the global x and y size will be equal to the image's x and y dimension. Therefore, the <var>gl_GlobalInvocationID</var> gives us the absolute coordinate of the current pixel.Remember that we only have one single <def>invocation</def> per <def>work group</def> as we set all local dimensions to 1. Using the <var>gl_NumWorkGroups</var> variable, we can calculate the relative coordinate of the image in the range [0, 1] per dimension.
+	</p>
+<p data-blk="40">	
+		We can then write our calculated pixel data to the image using the <fun>imageStore</fun> function. The <fun>imageStore</fun> function takes the image unit to write to as first argument, the <b>absolute</b> <def>texel</def> coordinate as second argument and the data value to store at this <def>texel</def> as third.
+	</p>
+<h3 data-blk="41">Create the Image Objecte</h3>
+<p data-blk="42">
+		In the host program, we can now create the actual image to write onto. We will create a 512x512 pixel texture.
+	</p>
+<pre><code>// texture size
+const unsigned int TEXTURE_WIDTH = 512, TEXTURE_HEIGHT = 512;
+...
+unsigned int texture;
+
+<function id="50">glGenTextures</function>(1, &amp;texture);
+<function id="49">glActiveTexture</function>(GL_TEXTURE0);
+<function id="48">glBindTexture</function>(GL_TEXTURE_2D, texture);
+<function id="15">glTexParameter</function>i(GL_TEXTURE_2D, GL_TEXTURE_WRAP_S, GL_CLAMP_TO_EDGE);
+<function id="15">glTexParameter</function>i(GL_TEXTURE_2D, GL_TEXTURE_WRAP_T, GL_CLAMP_TO_EDGE);
+<function id="15">glTexParameter</function>i(GL_TEXTURE_2D, GL_TEXTURE_MAG_FILTER, GL_LINEAR);
+<function id="15">glTexParameter</function>i(GL_TEXTURE_2D, GL_TEXTURE_MIN_FILTER, GL_LINEAR);
+<function id="52">glTexImage2D</function>(GL_TEXTURE_2D, 0, GL_RGBA32F, TEXTURE_WIDTH, TEXTURE_HEIGHT, 0, GL_RGBA, 
+             GL_FLOAT, NULL);
+
+glBindImageTexture(0, texture, 0, GL_FALSE, 0, GL_READ, GL_RGBA32F);
+</code></pre>
+<p data-blk="43">
+		To find a deeper explanation of the functions used to setup a texture check out the <a href="/Getting-started/Textures" target="_blank">Getting Started - Textures</a> chapter. Here the <fun>glBindImageTexture</fun> function is used to bind a specific level of a texture to an image unit. Since we use <fun>image2D</fun> we need to use this function instead of the <fun><function id="48">glBindTexture</function></fun> function. <i>Note</i> that we use <var>GL_RGBA32F</var> as internal format corresponding to the layout format used in the compute shader.
+	</p>
+<h3 data-blk="44">Executing the Compute Shader</h3>
+<p data-blk="45">
+    With everything set up we can now finally execute our compute shader. In the drawing loop we can use/bind our compute shader and execute it using the <fun>glDispatchCompute</fun> function.
+</p>
+<pre><code>// render loop
+// -----------
+
+computeShader.use();
+glDispatchCompute((unsigned int)TEXTURE_WIDTH, (unsigned int)TEXTURE_HEIGHT, 1);
+
+// make sure writing to image has finished before read
+glMemoryBarrier(GL_SHADER_IMAGE_ACCESS_BARRIER_BIT);
+</code></pre>
+<p data-blk="46">
+		We first bind our shader using the <fun>use()</fun> function of the <var>ComputeShader</var>. The <fun>glDispatchCompute</fun> function launches one or more compute <def>work groups</def> based on the given 3 dimensions as arguments. Here we launch the execution two-dimensional corresponding to the image size and leave the third component to 1. While the individual shader <def>invocations</def> within the <def>work group</def> are executed as a unit, <def>work groups</def> are executed completely independent and in unspecific order.
+	</p>
+<p data-blk="47">
+		Before accessing the image data after the compute shader execution we need to define a barrier to make sure the data writing is completly finished. The <fun>glMemoryBarrier</fun> defines such a barrier which orders memory transactions. The <var>GLbitfield</var> parameter <var>barriers</var> specifies the barriers to insert. They must be a bit wise combination of any GL barrier_bit constants (see: <a href="https://www.khronos.org/registry/OpenGL-Refpages/gl4/html/glMemoryBarrier.xhtml" target="_blank">glMemoryBarrier - Khronos</a>). In this case, we only need the <var>GL_SHADER_IMAGE_ACCESS_BARRIER_BIT</var> which assures access using the image functions will reflect data written by shaders prior to the barrier.
+	</p>
+<note data-blk="48">
+		It is also possible to use the <var>GL_ALL_BARRIER_BITS</var> variable to have a generic barrier for all types of writing.
+	</note>
+<warning data-blk="49">
+		The <fun>glMemoryBarrier</fun> function will stop the execution of the host program at this point though it makes sense to insert this function right before accessing the barrier's data.
+	</warning>
+<h3 data-blk="50">Rendering the image</h3>
+<p data-blk="51">
+		Lastly, we will render a rectangle and apply the texture in the fragment shader.
+	</p>
+<pre><code>// render image to quad
+<function id="10">glClear</function>(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
+screenQuad.use();
+screenQuad.setInt("tex", 0);
+<function id="49">glActiveTexture</function>(GL_TEXTURE0);
+<function id="48">glBindTexture</function>(GL_TEXTURE_2D, texture);
+renderQuad();
+</code></pre>
+<p data-blk="52">
+		We will bind our texture now as <var>sampler2D</var> and use the texture coordinates of the rectangle to sample it. 
+</p>
+<p data-blk="53">
+		The vertex and fragment shader are very simple as seen below.
+	</p>
+<h5 data-blk="54">Vertex Shader</h5>
+<pre><code>#version 430 core
+layout (location = 0) in vec3 aPos;
+layout (location = 1) in vec2 aTexCoords;
+	
+out vec2 TexCoords;
+	
+void main()
+{
+    TexCoords = aTexCoords;
+    gl_Position = vec4(aPos, 1.0);
+}
+</code></pre>
+<h5 data-blk="55">Fragment Shader</h5>
+<pre><code>#version 430 core
+out vec4 FragColor;
+	
+in vec2 TexCoords;
+	
+uniform sampler2D tex;
+	
+void main()
+{             
+    vec3 texCol = texture(tex, TexCoords).rgb;      
+    FragColor = vec4(texCol, 1.0);
+}
+</code></pre>
+<h5 data-blk="56">Image Output</h5>
+<img alt="Rendered Image" class="clean" src="/\img\guest\2022\compute_shader\outputColor.jpg" width="400px"/>
+<h3 data-blk="57">Adding Time Variable and Speed Measuring</h3>
+<p data-blk="58">
+		We will now add time to the program for performance measuring to test which settings (<def>work group</def> amount/<def>local size</def>) work best for us.
+</p>
+<pre><code>// timing 
+float deltaTime = 0.0f; // time between current frame and last frame
+float lastFrame = 0.0f; // time of last frame
+int fCounter = 0;
+
+// render loop
+// -----------
+...
+// Set frame time
+float currentFrame = <function id="47">glfwGetTime</function>();
+deltaTime = currentFrame - lastFrame;
+lastFrame = currentFrame;
+if(fCounter &gt; 500) {
+        std::cout &lt;&lt; "FPS: " &lt;&lt; 1 / deltaTime &lt;&lt; std::endl;
+        fCounter = 0;
+} else {
+    fCounter++;
+}		
+</code></pre>
+<p data-blk="59">
+		The code above prints the frames per second limited to one print every 500 frames as too 
+		frequent printing slows the program down. When running our program with this "stopwatch" we will see that it will never get over 60 frames per second as glfw locks the refresh rate by default to 60fps. 
+</p>
+<p data-blk="60">
+		To bypass this lock we can set the swap interval for the current OpenGL Context to 0 to get a bigger refresh rate than 60 fps. We can use the function <fun>glfwSwapInterval</fun> function for this when initializing the glfw context:
+	</p>
+<pre><code><function id="19">glfwMakeContextCurrent</function>(window);
+glfwSetFramebufferSizeCallback(window, framebuffer_size_callback);
+glfwSwapInterval(0);
+</code></pre>
+<p data-blk="61">
+		Now we can get much more frames per seconds rendered/calculated. To be fair this example/hello world program is very easy and actually doesnt have any complex calculations so the calcuation times are very low.
+	</p>
+<p data-blk="62">
+		We can now make our texture animated (moving from left to write) using the time variable. First, we change our computeShader to be animated:
+	</p>
+<pre><code>#version 430 core
+
+layout (local_size_x = 1, local_size_y = 1, local_size_z = 1) in;
+	
+// images 
+layout(rgba32f, binding = 0) uniform image2D imgOutput;
+
+// variables
+layout (location = 0) uniform float t;                 /** Time */
+	
+void main() {
+    vec4 value = vec4(0.0, 0.0, 0.0, 1.0);
+    ivec2 texelCoord = ivec2(gl_GlobalInvocationID.xy);
+    float speed = 100;
+    // the width of the texture
+    float width = 1000;
+
+    value.x = mod(float(texelCoord.x) + t * speed, width) / (gl_NumWorkGroups.x);
+    value.y = float(texelCoord.y)/(gl_NumWorkGroups.y);
+    imageStore(imgOutput, texelCoord, value);
+}
+</code></pre>
+<p data-blk="63">
+		We create a uniform variable <var>t</var>, which will hold the current time. To animate a repeating rolling of the texture from left to right we can use
+		the module operation <fun>%</fun>. We animate the texture using the time variable <var>t</var> multiplied by the a speed value as offset for the x coordinate.
+		Having the offseted x coordinate we can use the width of the texture (which in this case is hard-codeded) as divisor to get the rest which will be the new coordinate.
+		We divide this value by the by the Workgroup size in x to get the ratio value between 0 and 1 we do the same for the y value, where we just simply divide the texel 
+		coordinate by the number of workgroups in the y dimension.
+	</p>
+<p data-blk="64">
+		In the host program, we can assign the variable value the same way as we assign them for any other shader using <fun><function id="44">glUniform</function></fun> functions, which is wrapped in the <fun>setFloat</fun> function of the <var>ComputeShader</var> class. We use <fun>setFloat</fun> to set the value of the variable <var>t</var>.
+	</p>
+<pre><code>computeShader.use();
+computeShader.setFloat("t", currentFrame);
+</code></pre>
+<p data-blk="65">
+		Hence <var>currentFrame</var> is an altering value, we have to do the assignment in the render loop for every iteration.
+	</p>
+<note data-blk="66">
+<p>
+		The <var>layout (location = 0)</var> definition in front of the float variable is in general not necessary as the shader implementation queries the location of every variable on each uniform assignment. This might slow down the program execution speed if executed for multiple variables every render loop.
+      </p>
+<p>
+<fun><function id="44">glUniform</function>1f(<function id="45">glGetUniformLocation</function>(ID, name.c_str()), value);</fun><br/>
+		If you know that the location won't change and you want to increase the performance of the program as much as possible you can either query the location just once before the render loop and save it in the host program or hardcode it in the host program.
+      </p>
+</note>
+<h3 data-blk="67">Altering local size</h3>
+<p data-blk="68">
+		Lastly, we can make use of the <def>local size</def>. As it can be seen in the image below the total amount of n dimensional executions is the product of the amount of <def>work groups</def> times <def>local</def> <def>invocations</def>. (compare the calculation in the compute space section above). Currently one pixel corresponds to one <def>work group</def> as we set the <def>local size</def> to 1 in all dimensions (dark gray boxes).
+</p>
+<p data-blk="69">
+		In this last section, we are going to add some local <def>invocations</def> (small light grey boxes) per <def>work group</def>. In other words, we will split the image in batches of a specific size and run over each of these batches per <def>work group</def>. So we have to alter our shader a little bit to calculate and write to the right <def>texel</def>. You could imagine the final image as an overlay over the <def>work group</def> sheet below where each invocation will then be one pixel of the image:
+	</p>
+<img alt="Model of a Stream Program on the GPU" class="clean" src="/\img\guest\2022\compute_shader\computeShaderLogicalStructure.png" width="400px"/>
+<p data-blk="70">
+		For simplicity, we increase the resolution of our texture to get a number that can be divided by 10 without a rest. Here we will have 1,000,000 pixels though need 1 million shader <def>invocations</def>.
+	</p>
+<pre><code>// texture size
+const unsigned int TEXTURE_WIDTH = 1000, TEXTURE_HEIGHT = 1000;
+</code></pre>
+<p data-blk="71">
+		We can now lower the amount of <def>work groups</def> dispatches by the ratio of 10 for each dimension. This means we will execute 10,000 <def>work groups</def>.
+	</p>
+<pre><code>glDispatchCompute((unsigned int)TEXTURE_WIDTH/10, (unsigned int)TEXTURE_HEIGHT/10, 1);
+</code></pre>
+<p data-blk="72">
+		If we run the program without altering the shader we will see that only 1/100 of the image will be calculated.
+	</p>
+<img alt="Rendered image altered global workgroups" class="clean" src="/\img\guest\2022\compute_shader\outputColorAlteringDispatch.jpg" width="400px"/>
+<p data-blk="73">
+		To calculate the whole image again we have to adjust the <var>local_size</var> of the compute shader accordingly. Here we distribute the <def>invocations</def> as well only in 2 dimensions (X and Y). 
+	</p>
+<pre><code>#version 430 core
+layout (local_size_x = 10, local_size_y = 10, local_size_z = 1) in;
+
+layout(rgba32f, binding = 0) uniform image2D imgOutput;
+
+layout (location = 0) uniform float t;                 /** Time */
+
+void main() {
+    vec4 value = vec4(0.0, 0.0, 0.0, 1.0);
+    ivec2 texelCoord = ivec2(gl_GlobalInvocationID.xy);
+    
+    float speed = 100;
+    // the width of the texture
+    float width = 1000;
+
+    value.x = mod(float(texelCoord.x) + t * speed, width) / (gl_NumWorkGroups.x * gl_WorkGroupSize.x);
+    value.y = float(texelCoord.y)/(gl_NumWorkGroups.y*gl_WorkGroupSize.y);
+    imageStore(imgOutput, texelCoord, value);
+}
+</code></pre>
+<p data-blk="74">
+		As seen above we have to adjust the ratio for the relative <def>texel</def> coordinate calculation. The <var>gl_NumWorkGroups</var> variable gives us the amount of the <def>local size</def> per <def>work group</def>. This makes it obvious that the amount of dimensions is the product of the amount of <def>work groups</def> times the amount of local invocations as stated in the introduction.
+	</p>
+<img src="/img/guest/2022/compute_shader/finalOutput.gif" target="_blank"/>
+<p data-blk="75">
+You can find the full source code for this demo <a href="/code_viewer_gh.php?code=src/8.guest/2022/5.computeshader_helloworld/compute_shader_hello_world.cpp" target="_blank">here</a>.</p>
+<h2 data-blk="76">Final Words</h2>
+<p data-blk="77">
+		The above introduction is meant as a very simple overview of the compute shader and how to make it work. As it is not part of the render pipeline, it can get even more complicated to debug non-working shaders/programs. This implementation only shows one of the ways to manipulate data with the compute shader using <def>image access</def>. Using <def>Uniform Buffers</def> or <def>Shader Storage Buffers</def> is a more common way to manipulate geometry itself like particle or cloth simulations.
+</p>
+<p data-blk="78">
+		In upcoming following articles we will go into creating a particle simulation and deal with buffer objects to work on input data and output data after manipulation. As well as having a look on <def>Shared Memory</def> and <def>atomic operations</def>. The upcoming articles will build on these basics and go more into details of the compute shader and more complex calculations like simulations or image manipulations.
+	</p>
+<h2 data-blk="79">Exercises</h2>
+<p data-blk="80">
+</p><li>Check <a href="https://thebookofshaders.com/" target="_blank">The book of shaders</a> and try to apply some of the 
+		generative designs in the compute shader to get more complex calculations. Compare different ratios between
+		<def>work groups</def> and <def>local sizes</def> and see how the FPS differ.</li>
+<li>Try to add noise/pattern parameters as uniform variables for the implementation in the first excersise.</li>
+<li>In a later article we will go over blurring with compute shaders and compare it with the fragment shader implementations. Feel free to go ahead and try it on your own. Check the GLSL function <fun>imageLoad(image, texelCoordinate)</fun></li>
+<h2 data-blk="81">References</h2>
+<ul>
+<li data-blk="82">
+<a href="https://developer.nvidia.com/gpugems/gpugems/part-vi-beyond-triangles/chapter-37-toolkit-computation-gpus" target="_blank">GPU Gems - A Toolkit for Computation on GPUs</a>
+</li>
+<li data-blk="83">
+<a href="https://antongerdelan.net/opengl/compute.html" target="_blank">Simple Raytracer with Compute Shaders</a>
+</li>
+</ul>
+<author>
+<strong>Article by:</strong>
+		Jonas Sorgenfrei
+      <br/>
+<strong>Contact:</strong>
+<a href="mailto:jonas_sorgenfrei@yahoo.de" target="_blank">mail</a>
+</author> </div>
+<div id="hover">
+        HI
+    </div>
+<!-- 728x90/320x50 sticky footer -->
+
+</div> <!-- container div -->
+</div> <!-- super container div -->
+</body>
+</html>

@@ -1,0 +1,38 @@
+[
+ {
+  "i": 14,
+  "tag": "p",
+  "kind": "text",
+  "html": "Addition of two vectors is defined as <def>component-wise</def> addition, that is each component of one vector is added to the same component of the other vector like so: \\[\\bar{v} = \\begin{pmatrix} \\color{red}1 \\\\ \\color{green}2 \\\\ \\color{blue}3 \\end{pmatrix}, \\bar{k} = \\begin{pmatrix} \\color{red}4 \\\\ \\color{green}5 \\\\ \\color{blue}6 \\end{pmatrix} \\rightarrow \\bar{v} + \\bar{k} = \\begin{pmatrix} \\color{red}1 + \\color{red}4 \\\\ \\color{green}2 + \\color{green}5 \\\\ \\color{blue}3 + \\color{blue}6 \\end{pmatrix} = \\begin{pmatrix} \\color{red}5 \\\\ \\color{green}7 \\\\ \\color{blue}9 \\end{pmatrix} \\] Visually, it looks like this on vectors <code>v=(4,2)</code> and <code>k=(1,2)</code>, where the second vector is added on top of the first vector's end to find the end point of the resulting vector (head-to-tail method):"
+ },
+ {
+  "i": 48,
+  "tag": "p",
+  "kind": "text",
+  "html": "Let's finish the discussion of matrix-matrix multiplication with a larger example. Try to visualize the pattern using the colors. As a useful exercise, see if you can come up with your own answer of the multiplication and then compare them with the resulting matrix (once you try to do a matrix multiplication by hand you'll quickly get the grasp of them). \\[ \\begin{bmatrix} \\color{red}4 &amp; \\color{red}2 &amp; \\color{red}0 \\\\ \\color{green}0 &amp; \\color{green}8 &amp; \\color{green}1 \\\\ \\color{blue}0 &amp; \\color{blue}1 &amp; \\color{blue}0 \\end{bmatrix} \\cdot \\begin{bmatrix} \\color{red}4 &amp; \\color{green}2 &amp; \\color{blue}1 \\\\ \\color{red}2 &amp; \\color{green}0 &amp; \\color{blue}4 \\\\ \\color{red}9 &amp; \\color{green}4 &amp; \\color{blue}2 \\end{bmatrix} = \\begin{bmatrix} \\color{red}4 \\cdot \\color{red}4 + \\color{red}2 \\cdot \\color{red}2 + \\color{red}0 \\cdot \\color{red}9 &amp; \\color{red}4 \\cdot \\color{green}2 + \\color{red}2 \\cdot \\color{green}0 + \\color{red}0 \\cdot \\color{green}4 &amp; \\color{red}4 \\cdot \\color{blue}1 + \\color{red}2 \\cdot \\color{blue}4 + \\color{red}0 \\cdot \\color{blue}2 \\\\ \\color{green}0 \\cdot \\color{red}4 + \\color{green}8 \\cdot \\color{red}2 + \\color{green}1 \\cdot \\color{red}9 &amp; \\color{green}0 \\cdot \\color{green}2 + \\color{green}8 \\cdot \\color{green}0 + \\color{green}1 \\cdot \\color{green}4 &amp; \\color{green}0 \\cdot \\color{blue}1 + \\color{green}8 \\cdot \\color{blue}4 + \\color{green}1 \\cdot \\color{blue}2 \\\\ \\color{blue}0 \\cdot \\color{red}4 + \\color{blue}1 \\cdot \\color{red}2 + \\color{blue}0 \\cdot \\color{red}9 &amp; \\color{blue}0 \\cdot \\color{green}2 + \\color{blue}1 \\cdot \\color{green}0 + \\color{blue}0 \\cdot \\color{green}4 &amp; \\color{blue}0 \\cdot \\color{blue}1 + \\color{blue}1 \\cdot \\color{blue}4 + \\color{blue}0 \\cdot \\color{blue}2 \\end{bmatrix} \\\\ = \\begin{bmatrix} 20 &amp; 8 &amp; 12 \\\\ 25 &amp; 4 &amp; 34 \\\\ 2 &amp; 0 &amp; 4 \\end{bmatrix}\\]"
+ },
+ {
+  "i": 72,
+  "tag": "p",
+  "kind": "text",
+  "html": "Rotation around the X-axis: \\[\\begin{bmatrix} \\color{red}1 &amp; \\color{red}0 &amp; \\color{red}0 &amp; \\color{red}0 \\\\ \\color{green}0 &amp; \\color{green}{\\cos \\theta} &amp; - \\color{green}{\\sin \\theta} &amp; \\color{green}0 \\\\ \\color{blue}0 &amp; \\color{blue}{\\sin \\theta} &amp; \\color{blue}{\\cos \\theta} &amp; \\color{blue}0 \\\\ \\color{purple}0 &amp; \\color{purple}0 &amp; \\color{purple}0 &amp; \\color{purple}1 \\end{bmatrix} \\cdot \\begin{pmatrix} x \\\\ y \\\\ z \\\\ 1 \\end{pmatrix} = \\begin{pmatrix} x \\\\ \\color{green}{\\cos \\theta} \\cdot y - \\color{green}{\\sin \\theta} \\cdot z \\\\ \\color{blue}{\\sin \\theta} \\cdot y + \\color{blue}{\\cos \\theta} \\cdot z \\\\ 1 \\end{pmatrix}\\]"
+ },
+ {
+  "i": 74,
+  "tag": "p",
+  "kind": "text",
+  "html": "Rotation around the Z-axis: \\[\\begin{bmatrix} \\color{red}{\\cos \\theta} &amp; - \\color{red}{\\sin \\theta} &amp; \\color{red}0 &amp; \\color{red}0 \\\\ \\color{green}{\\sin \\theta} &amp; \\color{green}{\\cos \\theta} &amp; \\color{green}0 &amp; \\color{green}0 \\\\ \\color{blue}0 &amp; \\color{blue}0 &amp; \\color{blue}1 &amp; \\color{blue}0 \\\\ \\color{purple}0 &amp; \\color{purple}0 &amp; \\color{purple}0 &amp; \\color{purple}1 \\end{bmatrix} \\cdot \\begin{pmatrix} x \\\\ y \\\\ z \\\\ 1 \\end{pmatrix} = \\begin{pmatrix} \\color{red}{\\cos \\theta} \\cdot x - \\color{red}{\\sin \\theta} \\cdot y \\\\ \\color{green}{\\sin \\theta} \\cdot x + \\color{green}{\\cos \\theta} \\cdot y \\\\ z \\\\ 1 \\end{pmatrix} \\]"
+ },
+ {
+  "i": 79,
+  "tag": "p",
+  "kind": "text",
+  "html": "Now that we've explained all the theory behind transformations, it's time to see how we can actually use this knowledge to our advantage. OpenGL does not have any form of matrix or vector knowledge built in, so we have to define our own mathematics classes and functions. In this book we'd rather abstract from all the tiny mathematical details and simply use pre-made mathematics libraries. Luckily, there is an easy-to-use and tailored-for-OpenGL mathematics library called GLM."
+ },
+ {
+  "i": 102,
+  "tag": "li",
+  "kind": "li",
+  "html": "<a href=\"https://www.youtube.com/playlist?list=PLZHQObOWTQDPD3MizzM2xVFitgF8hE_ab\" target=\"_blank\">Essence of Linear Algebra</a>: great video tutorial series by Grant Sanderson about the underlying mathematics of transformations and linear algebra."
+ }
+]

@@ -1,0 +1,12 @@
+{
+ "blocks": {
+  "24": "<strong>width</strong>：位图的宽度（以像素计），通过 <code>face-&gt;glyph-&gt;bitmap.width</code> 获取。",
+  "25": "<strong>height</strong>：位图的高度（以像素计），通过 <code>face-&gt;glyph-&gt;bitmap.rows</code> 获取。",
+  "26": "<strong>bearingX</strong>：水平承载（bearing），即位图相对于字形原点的水平位置（以像素计），通过 <code>face-&gt;glyph-&gt;bitmap_left</code> 获取。",
+  "27": "<strong>bearingY</strong>：垂直承载，即位图相对于基线的垂直位置（以像素计），通过 <code>face-&gt;glyph-&gt;bitmap_top</code> 获取。",
+  "28": "<strong>advance</strong>：水平步进，即从当前字形原点到下一个字形原点的水平距离（以 1/64 像素为单位），通过 <code>face-&gt;glyph-&gt;advance.x</code> 获取。",
+  "59": "延伸阅读",
+  "60": "<a href=\"https://www.websiteplanet.com/blog/best-free-fonts/\" target=\"_blank\">70+ Best Free Fonts for Designers</a>：一份大量字体的汇总清单，可在你的项目中供个人或商业用途使用。",
+  "61": "<a href=\"https://blog.fantasyonline2.com/blog/devlog-61-pxengine\" target=\"_blank\">Devlog #61 - PxEngine</a>：Fantasy Online 2 的开发者介绍他们通过有符号距离渲染来渲染 TTF 字体的 WebGL 方案。"
+ }
+}

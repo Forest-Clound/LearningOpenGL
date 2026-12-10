@@ -1,0 +1,30 @@
+# 不需要进仓库的文件
+
+# 根目录下的压缩包备份（如 crawl_cn.zip，约 284 MB，超过 GitHub 单文件 100 MB 上限）。
+# 只匹配根目录；site/ 里的模型、贴图等 zip 是站点内容，照常提交。
+/*.zip
+
+# 第三方包的本地解压副本：站点实际使用的是 site/js/mathjax/，构建脚本也不读这里。
+_vendor/
+
+# 抓取残留：原站对 /sitemap.xml 返回的是 404 页面，并不是站点地图，脚本也没用到。
+/sitemap.xml
+
+# 作者印刷版 PDF：扉页声明 ALL RIGHTS RESERVED，不在 CC BY-NC-SA 协议内，不公开分发。
+# 本地镜像仍可直接使用，只是不提交。
+site/book/book_pdf.pdf
+
+# Python
+__pycache__/
+*.pyc
+
+# 系统与编辑器
+Thumbs.db
+Desktop.ini
+.DS_Store
+.vscode/
+.idea/
+
+# 本地环境变量与密钥
+.env
+.env.*

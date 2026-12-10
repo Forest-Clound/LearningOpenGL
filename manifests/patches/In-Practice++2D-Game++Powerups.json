@@ -1,0 +1,6 @@
+{
+ "blocks": {
+  "13": "<strong>纹理</strong>：<a href=\"/img/in-practice/breakout/textures/powerup_speed.png\" target=\"_blank\">Speed</a>、<a href=\"/img/in-practice/breakout/textures/powerup_sticky.png\" target=\"_blank\">Sticky</a>、<a href=\"/img/in-practice/breakout/textures/powerup_passthrough.png\" target=\"_blank\">Pass-Through</a>、<a href=\"/img/in-practice/breakout/textures/powerup_increase.png\" target=\"_blank\">Pad-Size-Increase</a>、<a href=\"/img/in-practice/breakout/textures/powerup_confuse.png\" target=\"_blank\">Confuse</a>、<a href=\"/img/in-practice/breakout/textures/powerup_chaos.png\" target=\"_blank\">Chaos</a>。",
+  "17": "生成道具（PowerUps）"
+ }
+}

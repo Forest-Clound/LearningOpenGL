@@ -1,0 +1,6 @@
+{
+ "blocks": {
+  "14": "函数 <fun>FirstUnusedParticle</fun> 会尝试找到第一个已死亡的粒子，并将其索引返回给调用者。",
+  "22": "<a href=\"/code_viewer_gh.php?code=src/7.in_practice/3.2d_game/0.full_source/particle_generator.h\" target=\"_blank\">头文件</a>，<a href=\"/code_viewer_gh.php?code=src/7.in_practice/3.2d_game/0.full_source/particle_generator.cpp\" target=\"_blank\">源码</a>"
+ }
+}
