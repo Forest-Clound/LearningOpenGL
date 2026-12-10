@@ -15,8 +15,9 @@ import requests
 from bs4 import BeautifulSoup
 
 CN_BASE = "https://learnopengl-cn.github.io"
-OUT = Path(r"F:\workspace\LearnOpenGL\crawl_cn")
-MANI = Path(r"F:\workspace\LearnOpenGL\manifests")
+ROOT = Path(__file__).resolve().parent.parent
+OUT = ROOT / "crawl_cn"
+MANI = ROOT / "manifests"
 
 # EN-segment-normalised -> CN segment (special cases)
 SPECIAL = {"introduction": "intro", "coderepository": "code_repo"}
@@ -54,7 +55,7 @@ def main():
     MANI.mkdir(parents=True, exist_ok=True)
 
     # ---- EN page list (from the raw sample page nav)
-    en_nav_src = Path(r"F:\workspace\LearnOpenGL\crawl_en\_sample.html").read_text(encoding="utf-8", errors="replace")
+    en_nav_src = (ROOT / "crawl_en" / "_sample.html").read_text(encoding="utf-8", errors="replace")
     en_pages = sorted({urlparse(a).path.strip("/") for a in
                        re.findall(r'href="https://learnopengl\.com/([^"]+)"', en_nav_src)})
 

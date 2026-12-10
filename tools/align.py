@@ -14,11 +14,11 @@ from urllib.parse import unquote, urljoin, urlparse
 
 from bs4 import BeautifulSoup, NavigableString, Tag
 
-ROOT = Path(r"F:\workspace\LearnOpenGL")
+ROOT = Path(__file__).resolve().parent.parent
 EN_MANI = ROOT / "manifests" / "en"
 CN_DIR = ROOT / "crawl_cn"
 SITE = ROOT / "site"
-TRANS = SITE / "translations"
+TRANS = SITE / "lang" / "translations"
 CN_BASE = "https://learnopengl-cn.github.io"
 
 TEXTISH = {"title", "text", "note", "li", "heading"}

@@ -15,6 +15,15 @@
   var blocks = [];      // {el, key, en, cn, cur, cnEl}
   var navData = null;
 
+  // site root (with trailing slash), taken from this script's own URL
+  // (<root>/lang/lang.js): works both at a domain root and under a sub-path
+  // such as /LearningOpenGL/ where GitHub Pages serves the site
+  var BASE = '/';
+  try {
+    var self = document.currentScript || qs('script[src*="lang.js"]');
+    if (self) BASE = new URL('../', self.src).pathname;
+  } catch (e) { /* ignore */ }
+
   function qs(sel, root) { return (root || document).querySelector(sel); }
   function qsa(sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); }
   function closest(el, sel) { return el && el.closest ? el.closest(sel) : null; }
@@ -22,7 +31,9 @@
   function getPageId() {
     var u = qs('#content-url');
     if (u && u.textContent.trim()) return u.textContent.trim();
-    return location.pathname.replace(/^\/+|\/+$/g, '');
+    var p = location.pathname;
+    if (p.indexOf(BASE) === 0) p = p.slice(BASE.length);
+    return p.replace(/^\/+|\/+$/g, '');
   }
 
   /* ---------------------------------------------------------------- init */
@@ -31,7 +42,7 @@
     qsa('#content [data-blk]').forEach(function (el) {
       blocks.push({ el: el, key: el.getAttribute('data-blk'), en: el.innerHTML, cn: null, cur: 'en', cnEl: null });
     });
-    loadJson('/translations/' + encodeURIComponent(pageId.replace(/\//g, '++')) + '.json', function (t) {
+    loadJson(BASE + 'lang/translations/' + encodeURIComponent(pageId.replace(/\//g, '++')) + '.json', function (t) {
       t = (t && t.blocks) || {};
       blocks.forEach(function (rec) {
         if (t[rec.key]) rec.cn = t[rec.key];
@@ -39,7 +50,7 @@
       });
       applyAll();
     });
-    loadJson('/lang/nav-cn.json', function (d) { navData = d || {}; applyNav(); });
+    loadJson(BASE + 'lang/nav-cn.json', function (d) { navData = d || {}; applyNav(); });
     buildSwitcher();
     wireSelection();
     wireClicks();
@@ -121,8 +132,11 @@
         if (sp) swapText(sp, sections[id]);
       }
     });
+    var pre = BASE.slice(1);   // '' at a domain root, 'LearningOpenGL/' in a sub-path
     qsa('a[href^="/"]', nav).forEach(function (a) {
-      var pid = a.getAttribute('href').replace(/^\/+|\/+$/g, '');
+      var pid = a.getAttribute('href').slice(1);
+      if (pre && pid.indexOf(pre) === 0) pid = pid.slice(pre.length);
+      pid = pid.replace(/\/+$/, '');
       if (pid && pages[pid]) swapText(a, pages[pid]);
     });
     function swapText(node, cn) {

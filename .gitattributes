@@ -1,0 +1,2 @@
+# Windows 批处理必须用 CRLF 换行：LF 换行在中文代码页下会让 cmd 解析出错（丢首字母等）
+*.bat text eol=crlf

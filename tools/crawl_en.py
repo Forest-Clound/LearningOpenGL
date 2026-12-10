@@ -18,8 +18,9 @@ import requests
 from bs4 import BeautifulSoup, NavigableString, Tag
 
 BASE = "https://learnopengl.com"
-OUT = Path(r"F:\workspace\LearnOpenGL\site")
-META = Path(r"F:\workspace\LearnOpenGL\manifests\en")
+ROOT = Path(__file__).resolve().parent.parent
+OUT = ROOT / "site"
+META = ROOT / "manifests" / "en"
 
 UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) personal-offline-study mirror"}
 AD_SCRIPT = re.compile(r"(ezoic|ezojs|adsbygoogle|googlesyndication|gatekeeper|ethicalads|disqus|googletagmanager|googleanalytics|analytics\.js|ethernalads)", re.I)

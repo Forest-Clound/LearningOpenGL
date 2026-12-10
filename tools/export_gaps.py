@@ -8,9 +8,9 @@ import json
 import re
 from pathlib import Path
 
-ROOT = Path(r"F:\workspace\LearnOpenGL")
+ROOT = Path(__file__).resolve().parent.parent
 EN_MANI = ROOT / "manifests" / "en"
-TRANS = ROOT / "site" / "translations"
+TRANS = ROOT / "site" / "lang" / "translations"
 GAPS = ROOT / "manifests" / "gaps"
 
 def clean(html):

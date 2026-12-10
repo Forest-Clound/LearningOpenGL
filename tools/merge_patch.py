@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Merge manual translation patches into site/translations/*.json.
+"""Merge manual translation patches into site/lang/translations/*.json.
 
 Patch files live in manifests/patches/<pageid ++-sep>.json as
 {"blocks": {"<blk-id>": "<cn html>", ...}} and override existing entries.
@@ -8,9 +8,9 @@ import json
 import re
 from pathlib import Path
 
-ROOT = Path(r"F:\workspace\LearnOpenGL")
+ROOT = Path(__file__).resolve().parent.parent
 PATCH = ROOT / "manifests" / "patches"
-TRANS = ROOT / "site" / "translations"
+TRANS = ROOT / "site" / "lang" / "translations"
 
 def main():
     TRANS.mkdir(parents=True, exist_ok=True)

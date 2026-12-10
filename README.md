@@ -8,10 +8,10 @@
 
 ```
 cd site
-python -m http.server 8000
+python -m http.server 8001 --bind 127.0.0.1
 ```
 
-浏览器打开 <http://127.0.0.1:8000>。
+浏览器打开 <http://127.0.0.1:8001>。端口可以随意换（本机 8000 已被占用，所以默认用 8001）；不加 `--bind` 的话服务会对局域网开放。
 
 > 需要通过 HTTP 访问；直接双击 HTML 文件（file://）时翻译加载不出来。
 
@@ -25,19 +25,28 @@ python -m http.server 8000
   - `翻译`：显示该段落另一种语言的完整内容
 - **公式**：切换段落后自动重新渲染 MathJax。
 
+## 在线访问（GitHub Pages）
+
+站点发布在 <https://forest-clound.github.io/LearningOpenGL/>。推送 `main` 后，`.github/workflows/pages.yml` 会自动构建并发布。
+
+仓库里的 `site/` 使用根相对路径（`/img/...`），只有在域名根路径下才能工作；而 GitHub Pages 的项目站点位于子路径 `/LearningOpenGL/` 下。所以发布前由 `tools/build_pages.py` 把 `site/` 生成为 `dist/`：给所有链接加上该前缀，并补上 `.nojekyll`、`404.html`、`robots.txt`。`dist/` 是构建产物，不进仓库。
+
 ## 目录结构
 
 ```
-site/                 最终站点（直接 HTTP 服务的目录）
-  translations/       每页的段落级中文翻译 JSON（按 data-blk 编号对齐）
-  lang/               交互层（lang.js / lang.css / nav-cn.json）
+site/                 站点源文件（本地预览时直接 HTTP 服务的目录）
+  lang/               自建双语层：lang.js / lang.css / nav-cn.json
+    translations/     每页的段落级中文翻译 JSON（按 data-blk 编号对齐）
   js/mathjax/         MathJax 2.7 本地发行版（离线公式渲染）
+dist/                 发布产物（build_pages.py 生成，不进仓库）
 crawl_en/ crawl_cn/   爬取的原始页面（EN 原站 / LearnOpenGL-CN）
 manifests/            段落清单、对齐映射、翻译覆盖率
 tools/                全部构建脚本（Python）
   crawl_en.py         爬取并镜像 EN 站（剥离广告、注入双语层）
   crawl_cn.py         爬取 CN 翻译源
   align.py            段落级对齐（Needleman-Wunsch，代码块/图片做锚点）
+  build_pages.py      生成 dist/（加子路径前缀，供 GitHub Pages 发布）
+.github/workflows/    GitHub Pages 发布工作流
 ```
 
 重新构建流程：`python -I tools/crawl_en.py && python -I tools/crawl_cn.py && python -I tools/align.py`
@@ -49,6 +58,7 @@ tools/                全部构建脚本（Python）
 - 社区翻译未覆盖的部分（Guest Articles 大部分章节、原站更新新增段落等，约 720 段）为本镜像逐段人工补译，补丁保存在 `manifests/patches/`。
 - **覆盖率：4104/4140 可翻译段（99.1%）**，全部 78 个内容页面均支持双语。剩余未译段落均为纯术语标题（PCF、BRDF、gl_VertexID、GLFW 等专有名词，按惯例保留英文）。
 - 仅作个人学习用途，请勿用于商业分发。
+- `site/book/book_pdf.pdf` 是作者的印刷版（ALL RIGHTS RESERVED，不在上述协议内）：只保留在本地，不提交到仓库，发布时该链接指向原站。
 
 ## 已知限制
 

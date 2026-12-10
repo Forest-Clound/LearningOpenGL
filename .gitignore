@@ -14,6 +14,9 @@ _vendor/
 # 本地镜像仍可直接使用，只是不提交。
 site/book/book_pdf.pdf
 
+# 发布产物：由 tools/build_pages.py 从 site/ 生成（推送后在 GitHub Actions 里自动构建）
+dist/
+
 # Python
 __pycache__/
 *.pyc
