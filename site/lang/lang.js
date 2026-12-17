@@ -7,6 +7,10 @@
 (function () {
   'use strict';
 
+  // marks that the interaction layer is running: responsive.css turns the
+  // chapter nav into an off-canvas drawer only when this class is present
+  document.documentElement.classList.add('lo-js');
+
   var MODE_KEY = 'lo_lang_mode';
   var mode = 'en';
   try { mode = localStorage.getItem(MODE_KEY) || 'en'; } catch (e) { /* ignore */ }
@@ -52,8 +56,10 @@
     });
     loadJson(BASE + 'lang/nav-cn.json', function (d) { navData = d || {}; applyNav(); });
     buildSwitcher();
+    buildNavToggle();
     wireSelection();
     wireClicks();
+    watchMath();
   }
 
   function loadJson(url, cb) {
@@ -115,6 +121,44 @@
     }
   }
 
+  /* ---------------------------------------------------------------- wide inline formulas */
+  // a formula inside running text cannot break, so one that is wider than the
+  // column would push the page wide: it becomes a box that scrolls sideways
+  // instead (class styled in responsive.css). MathJax typesets asynchronously
+  // and again after every language flip, so watch for its changes.
+  var mathTimer = null;
+
+  function markWideMath() {
+    mathTimer = null;
+    qsa('#content span.MathJax').forEach(function (f) {
+      if (closest(f, '.MathJax_Display')) return;       // display ones scroll as a whole
+      var block = f.parentElement;
+      while (block && block !== document.body && /^(inline|contents)$/.test(getComputedStyle(block).display)) {
+        block = block.parentElement;
+      }
+      if (!block || block === document.body) return;
+      var cs = getComputedStyle(block);
+      var avail = block.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+      // an inline box reports no clientWidth/scrollWidth; once it is the scroll
+      // box its own width is clamped, so ask for the content width instead
+      var natural = f.classList.contains('lo-math-wide') ? f.scrollWidth : f.getBoundingClientRect().width;
+      f.classList.toggle('lo-math-wide', natural > avail + 1);
+    });
+  }
+
+  function scheduleWideMath() {
+    clearTimeout(mathTimer);
+    mathTimer = setTimeout(markWideMath, 200);
+  }
+
+  function watchMath() {
+    var content = qs('#content');
+    if (window.MutationObserver && content) {
+      new MutationObserver(scheduleWideMath).observe(content, { childList: true, subtree: true });
+    }
+    window.addEventListener('resize', scheduleWideMath);
+  }
+
   /* ---------------------------------------------------------------- nav translation */
   function applyNav() {
     var nav = qs('#nav');
@@ -174,6 +218,65 @@
     qsa('button', switcher).forEach(function (b) {
       b.classList.toggle('on', b.getAttribute('data-m') === mode);
     });
+  }
+
+  /* ---------------------------------------------------------------- mobile top bar and nav drawer (styled in responsive.css) */
+  var setNavOpen = null;   // set by buildNavToggle()
+
+  function buildNavToggle() {
+    var bar = document.createElement('div');
+    bar.id = 'lo-topbar';
+    var btn = document.createElement('button');
+    btn.id = 'lo-navtoggle';
+    btn.setAttribute('aria-controls', 'nav');
+    btn.setAttribute('aria-label', '目录');
+    btn.innerHTML =
+      '<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">' +
+      '<path d="M1.5 3h13M1.5 8h13M1.5 13h13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>' +
+      '</svg>目录';
+    var veil = document.createElement('div');
+    veil.id = 'lo-navveil';
+    var chapterOpened = false;
+    setNavOpen = function (open) {
+      document.body.classList.toggle('lo-nav-open', open);
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      // the first time the drawer opens, show the chapter being read
+      if (open && !chapterOpened) { chapterOpened = true; openCurrentChapter(); }
+    };
+    btn.addEventListener('click', function () {
+      setNavOpen(!document.body.classList.contains('lo-nav-open'));
+    });
+    veil.addEventListener('click', function () { setNavOpen(false); });
+    // back on the desktop layout the nav is a normal sidebar again
+    window.addEventListener('resize', function () {
+      if (window.innerWidth >= 1180) setNavOpen(false);
+    });
+    document.body.appendChild(bar);
+    document.body.appendChild(btn);
+    document.body.appendChild(veil);
+  }
+
+  // the static pages ship with every chapter collapsed and nothing marked as
+  // the current page (the original site does both in PostContent)
+  function openCurrentChapter() {
+    if (typeof MenuClick !== 'function') return;
+    var pageId = getPageId().replace(/^\/+|\/+$/g, '');
+    var link = null;
+    qsa('#nav a[href^="/"]').forEach(function (a) {
+      var pid = a.getAttribute('href');
+      if (pid.indexOf(BASE) === 0) pid = pid.slice(BASE.length);
+      if (pid.replace(/^\/+|\/+$/g, '') === pageId) link = a;
+    });
+    if (!link) return;
+    link.classList.add('selected');
+    for (var li = closest(link, 'li'); li; li = closest(li.parentNode, 'li')) {
+      var head = qs(':scope > [id^="menu-item"]', li);
+      if (head && head.classList.contains('closed')) MenuClick(head.id.replace(/\D+/g, ''), false);
+    }
+    // bring the current page into view inside the drawer
+    var nav = closest(link, '#nav');
+    var top = link.getBoundingClientRect().top - nav.getBoundingClientRect().top;
+    if (top > nav.clientHeight - 60 || top < 0) nav.scrollTop += top - 120;
   }
 
   /* ---------------------------------------------------------------- click-to-flip */
@@ -239,7 +342,9 @@
       if (pop && pop.contains(e.target)) return;
       setTimeout(function () { checkSelection(); }, 10);
     });
-    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') hidePop(); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') { hidePop(); if (setNavOpen) setNavOpen(false); }
+    });
   }
   function checkSelection() {
     var sel = window.getSelection();

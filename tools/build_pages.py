@@ -41,13 +41,15 @@ NOT_FOUND_PAGE = """<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>404 - LearnOpenGL 双语镜像</title>
 <style>
 body { margin: 0; font: 16px/1.6 "Segoe UI", "Microsoft YaHei", sans-serif; background: #f3f3f3; color: #333; }
-main { max-width: 560px; margin: 14vh auto 0; padding: 28px 36px; background: #fff; border-radius: 6px; box-shadow: 0 1px 4px rgba(0, 0, 0, .15); }
+main { box-sizing: border-box; max-width: 560px; margin: 14vh auto 0; padding: 28px 36px; background: #fff; border-radius: 6px; box-shadow: 0 1px 4px rgba(0, 0, 0, .15); }
 h1 { margin: 0 0 10px; font-size: 26px; font-weight: normal; }
 p { margin: 0 0 18px; color: #666; }
 a { color: #df783c; }
+@media (max-width: 620px) { main { margin: 8vh 12px 0; padding: 20px 18px; } }
 </style>
 </head>
 <body>

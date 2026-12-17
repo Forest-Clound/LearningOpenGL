@@ -1,0 +1,156 @@
+/* LearnOpenGL local bilingual layer - responsive layout
+ *
+ * The mirrored layout.css is a fixed 1420px grid (335px nav + 750px text) with
+ * no media queries, so nothing fits below ~1100px. These rules leave the
+ * original desktop layout alone and, below 1180px, switch to a single centred
+ * column: the chapter nav becomes an off-canvas drawer behind the "目录" button
+ * on a fixed top bar that lang.js adds (without JavaScript the nav simply
+ * stacks above the text). Linked after layout.css and lang.css, so these rules
+ * come last in the cascade and can override both.
+ */
+
+/* every width: the 1420px frame must not open an empty sideways scroll */
+#supercontainer { max-width: 100%; }
+
+/* frame narrower than its fixed design width: centre the 1100px column */
+@media (min-width: 1180px) and (max-width: 1419px) {
+  #container { margin: 0 auto; }
+}
+
+/* the top bar and the drawer controls only exist below the breakpoint */
+#lo-topbar, #lo-navtoggle, #lo-navveil { display: none; }
+
+/* (1179.98px rather than 1179px: browser zoom can give the viewport a
+   fractional width, which must not fall between the two ranges) */
+@media (max-width: 1179.98px) {
+  html { -webkit-text-size-adjust: 100%; }
+
+  /* ---- frame: one centred column ---- */
+  #supercontainer { width: auto; }
+  #container { width: auto; max-width: 750px; margin: 0 auto; padding: 0 20px 40px; }
+  #content { float: none; width: auto; }
+  #loading { display: none; }
+
+  /* logo: in flow, centred, below the fixed top bar */
+  body > a { display: block; width: -moz-fit-content; width: fit-content; margin: 0 auto; padding-top: 56px; }
+  #header { position: relative; left: auto; top: auto; }
+
+  /* ---- chapter nav ---- */
+  /* without lang.js it is simply the first block on the page */
+  #nav { float: none; width: auto; margin: 20px 0 0; }
+  /* with lang.js: an off-canvas drawer behind the "目录" button */
+  html.lo-js #nav {
+    position: fixed; top: 0; bottom: 0; left: 0;
+    width: 335px; max-width: 88vw; height: auto;
+    margin: 0; padding: 58px 10px 30px 14px;
+    box-sizing: border-box; overflow-y: auto; -webkit-overflow-scrolling: touch;
+    background: #1c222e; box-shadow: 2px 0 14px rgba(0, 0, 0, .35);
+    transform: translateX(-100%);
+    transition: transform .25s ease;
+    z-index: 99990;
+  }
+  html.lo-js body.lo-nav-open #nav { transform: none; }
+  html.lo-js #nav ol { padding-left: 0; }
+  html.lo-js #nav ol ol { padding-left: 16px; }
+  html.lo-js #social { float: none; margin: 0 0 14px 10px; }
+  html.lo-js #nav #menu_book { margin: 14px 0 14px 16px; }
+  html.lo-js #nav #donate { margin: 0 0 0 16px; }
+
+  /* ---- fixed top bar: menu button left, language switcher right ---- */
+  #lo-topbar {
+    display: block; position: fixed; top: 0; left: 0; right: 0; height: 44px;
+    background: rgba(28, 34, 46, .96); z-index: 99995;
+  }
+  #lo-navtoggle {
+    display: inline-flex; align-items: center; gap: 6px;
+    position: fixed; top: 0; left: 0; z-index: 99999;
+    height: 44px; padding: 0 14px 0 12px; border: 0; border-radius: 0;
+    background: transparent; color: #c8d3e4; box-shadow: none;
+    font: 13px/1 "Segoe UI", "Microsoft YaHei", Arial, sans-serif;
+    cursor: pointer; user-select: none;
+  }
+  #lo-navtoggle:hover { color: #fff; background: rgba(255, 255, 255, .07); }
+  body.lo-nav-open #lo-navtoggle { color: #fff; background: rgba(61, 111, 180, .35); }
+  #lo-switcher {
+    top: 0; right: 0; height: 44px; padding: 0 12px 0 6px;
+    border: 0; border-radius: 0; box-shadow: none; background: transparent;
+  }
+  #lo-navveil {
+    display: block; position: fixed; top: 0; right: 0; bottom: 0; left: 0; z-index: 99980;
+    background: rgba(0, 0, 0, .45);
+    opacity: 0; visibility: hidden;
+    transition: opacity .25s ease, visibility .25s;
+  }
+  body.lo-nav-open #lo-navveil { opacity: 1; visibility: visible; }
+  body.lo-nav-open { overflow: hidden; }
+
+  /* ---- text and media ---- */
+  /* a word with no break (a long identifier in inline code, a URL) may be
+     wider than the column: let it break rather than widen the page. Chinese
+     punctuation keeps its full width (text-spacing-trim), as it always did:
+     when a browser may squeeze the closing bracket at a line end it decides
+     the line fits, and the line then runs past the column. */
+  #content { overflow-wrap: break-word; text-spacing-trim: space-all; }
+  /* the 3px border is part of the width the image is limited to */
+  #content img { max-width: 100%; box-sizing: border-box; }
+  #content img[width] { height: auto; }
+  #content img[style*="height"] { height: auto !important; }
+  #content img.right, #content img.left { float: none; margin: 12px auto; }
+  #content .box { flex-wrap: wrap; justify-content: center; }
+  #content video { max-width: 100%; height: auto; }
+  #content audio, #content iframe { max-width: 100%; }
+  .video {
+    box-sizing: border-box; max-width: 100%; height: auto;
+    aspect-ratio: 4 / 3; background-size: 100% 100%;
+  }
+  .video video { width: 100%; height: 100%; }
+
+  /* long lines scroll inside their own box instead of widening the page */
+  #content pre { max-width: 100%; }
+  #content .hljs, #content table { -webkit-overflow-scrolling: touch; }
+  #content table {
+    display: block; box-sizing: border-box; width: max-content; max-width: 100%; margin: 0 auto; overflow-x: auto;
+  }
+
+  /* equations keep their size. A display equation wider than the column
+     overflows to the right of its centred block, so that block scrolls; an
+     inline formula wider than the column is turned into such a box by lang.js
+     (.lo-math-wide). The layered backgrounds add a shadow at an edge with more
+     formula beyond it (phones show no scrollbar there): the shadows stay fixed
+     to the box, the page-coloured covers scroll with the formula and hide the
+     shadow at whichever end has been reached. */
+  .MathJax_Display, #content .lo-math-wide {
+    overflow-x: auto; overflow-y: hidden;
+    overflow-y: clip;
+    -webkit-overflow-scrolling: touch;
+    background:
+      linear-gradient(to right, var(--lo-paper, #eee) 40%, transparent) left center / 40px 100% no-repeat local,
+      linear-gradient(to left, var(--lo-paper, #eee) 40%, transparent) right center / 40px 100% no-repeat local,
+      radial-gradient(farthest-side at 0 50%, rgba(0, 0, 0, .2), transparent) left center / 14px 100% no-repeat scroll,
+      radial-gradient(farthest-side at 100% 50%, rgba(0, 0, 0, .2), transparent) right center / 14px 100% no-repeat scroll;
+  }
+  .MathJax_Display { padding: 6px 0; margin: calc(1em - 6px) 0; }
+  #content .lo-math-wide { display: inline-block; max-width: 100%; vertical-align: middle; }
+  /* the colour behind an equation: the page, or the box it sits in (no equation
+     sits in a box today, but one could) */
+  note { --lo-paper: #d8f5d8; }
+  warning { --lo-paper: #ffd2d2; }
+  indepth { --lo-paper: #bbddff; }
+  .lo-cn-note { --lo-paper: #eef5fd; }
+  .lo-cn-warning { --lo-paper: #fdf6e3; }
+
+  /* ---- bilingual layer ---- */
+  #lo-switcher .lo-info { top: 46px; width: 300px; max-width: calc(100vw - 30px); }
+  #lo-selpop { max-width: 460px; max-width: min(460px, calc(100vw - 16px)); }
+  #hover { width: 600px; max-width: calc(100vw - 24px); }
+}
+
+@media (max-width: 600px) {
+  #container { padding: 0 12px 30px; }
+  body > a { padding-top: 52px; }
+  #header { width: 200px; height: 102px; background-size: contain; }
+
+  /* give the text more of the screen */
+  note, warning, indepth, author { margin: 12px 2px; padding: 12px; }
+  #content img.book { float: none; width: auto; height: auto; max-width: 70%; margin: 12px auto; }
+}

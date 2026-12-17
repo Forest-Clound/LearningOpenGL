@@ -1,4 +1,6 @@
-/* LearnOpenGL local bilingual layer - UI styles */
+/* LearnOpenGL local bilingual layer - UI styles
+ * (the narrow-screen layout of the pages is in responsive.css, which the pages
+ * link after this file so that its rules win the cascade) */
 
 /* ---- language switcher pill ---- */
 #lo-switcher {

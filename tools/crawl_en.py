@@ -170,9 +170,16 @@ def process_page(html, path):
         body["data-page"] = path
     head = soup.find("head")
     if head is not None:
+        # the original pages have no viewport: without it phones render the
+        # 1420px layout zoomed out (see site/lang/responsive.css)
+        if soup.find("meta", attrs={"name": "viewport"}) is None:
+            head.insert(0, soup.new_tag("meta", attrs={"name": "viewport",
+                                                       "content": "width=device-width, initial-scale=1"}))
         link = soup.new_tag("link", rel="stylesheet", href="/lang/lang.css")
+        responsive = soup.new_tag("link", rel="stylesheet", href="/lang/responsive.css")
         sc = soup.new_tag("script", src="/lang/lang.js", defer=True)
         head.append(link)
+        head.append(responsive)   # after lang.css: it overrides it on narrow screens
         head.append(sc)
     return soup, manifest
 
